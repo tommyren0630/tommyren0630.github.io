@@ -8,8 +8,8 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta name="format-detection" content="telephone=no">
-<link rel="canonical" href="https://tommyren0630.github.io/nearby/"><link rel="stylesheet" href="/assets/style.css?v=bf018671">
-<script src="/assets/app.js?v=bf018671" defer></script>
+<link rel="canonical" href="https://tommyren0630.github.io/nearby/"><link rel="stylesheet" href="/assets/style.css?v=17715431">
+<script src="/assets/app.js?v=17715431" defer></script>
 </head>
 <body class="">
 <header class="top">
@@ -32,7 +32,7 @@
 </header>
 
 <main>
-<div class="wrap wide" data-nearby-page data-amap-key="" data-amap-sec="">
+<div class="wrap wide" data-nearby-page>
   <div class="lt first">
     <h1>附近</h1>
     <p class="sub">选一座城市看上榜餐厅的分布，或者用你的位置按距离查找。</p>
@@ -54,6 +54,16 @@
     <button class="btn small" type="button" data-locate><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 4L4 11l7 2 2 7z"/></svg><span>使用我的位置</span></button>
   </div>
 
+  <div class="chips" role="group" aria-label="按榜单筛选">
+    <button class="chip" type="button" data-nb-f="all" aria-pressed="true">全部</button>
+    <button class="chip" type="button" data-nb-f="michelin-star" aria-pressed="false">米其林星级</button>
+    <button class="chip" type="button" data-nb-f="bib" aria-pressed="false">必比登</button>
+    <button class="chip" type="button" data-nb-f="selected" aria-pressed="false">米其林入选</button>
+    <button class="chip" type="button" data-nb-f="blackpearl" aria-pressed="false">黑珍珠</button>
+    <button class="chip" type="button" data-nb-f="fifty" aria-pressed="false">50佳</button>
+    <button class="chip" type="button" data-nb-f="consensus" aria-pressed="false">多榜共识</button>
+  </div>
+
   <p class="notice" data-nearby-msg hidden></p>
   <p class="nb-sum" data-nb-sum></p>
 
@@ -61,9 +71,10 @@
     <div class="nb-map-canvas" data-nb-canvas></div>
     <div class="nb-map-off" data-nb-off hidden></div>
   </div>
+  <div class="map-legend" aria-label="图例"><span><i class="pin michelin"></i>米其林星级</span><span><i class="pin bib"></i>必比登</span><span><i class="pin blackpearl"></i>黑珍珠</span><span><i class="pin fifty"></i>50佳</span><span><i class="pin selected"></i>米其林入选</span></div>
   <div class="list" data-nearby-list hidden></div>
 
-  <p class="foot-note">只有点了“使用我的位置”才会请求定位；位置只在你的浏览器里用来计算距离，不会上传，也不会保存。目前 1822 家餐厅里有 1691 家已录入精确位置，其余在列表里标为“暂未上图”。</p>
+  <p class="foot-note">只有点了“使用我的位置”才会请求定位；位置只在你的浏览器里用来计算距离，不会上传，也不会保存。目前 1822 家餐厅里有 1714 家已录入精确位置，其余在列表里标为“暂未上图”。</p>
 </div>
 </main>
 

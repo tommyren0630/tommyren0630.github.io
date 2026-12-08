@@ -326,6 +326,7 @@ section > .sec-h { margin-top: 40px; }
 
 /* ---------- 餐厅列表 ---------- */
 .list { display: flex; flex-direction: column; }
+.list[hidden] { display: none; }
 .row { display: flex; gap: 12px; padding: 12px 0; border-bottom: 0.5px solid var(--sep); }
 .row:last-child { border-bottom: 0; }
 .row[hidden] { display: none; }
@@ -542,30 +543,11 @@ body:not(.grouped) .wide-btn { background: var(--fill); }
   display: block; width: 14px; height: 14px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); margin-bottom: 6px;
   background: var(--label-2); border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
 }
-.pin.michelin, .pin.bib { background: #b42a23; }
+.pin.michelin { background: #b42a23; }
+.pin.bib { background: #e0786f; }
 .pin.blackpearl { background: #1d1d1f; }
 .pin.fifty { background: #a17a1c; }
 .pin.selected { background: #6e6e73; }
-.nb-map-canvas.plain {
-  background-color: var(--fill);
-  background-image: linear-gradient(rgba(127, 127, 127, 0.12) 1px, transparent 1px), linear-gradient(90deg, rgba(127, 127, 127, 0.12) 1px, transparent 1px);
-  background-size: 48px 48px;
-}
-.nb-map-canvas.plain { touch-action: none; cursor: grab; overflow: hidden; }
-.plain-layer { position: absolute; inset: 0; }
-.plain-zoom { position: absolute; right: 12px; top: 12px; display: flex; flex-direction: column; border-radius: 10px; overflow: hidden; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2); }
-.plain-zoom button { width: 34px; height: 34px; border: 0; background: var(--card); color: var(--label); font-size: 20px; line-height: 1; cursor: pointer; }
-.plain-zoom button + button { border-top: 1px solid rgba(127, 127, 127, 0.25); }
-.pin-at { position: absolute; padding: 6px; margin: 0; border: 0; background: none; line-height: 0; cursor: pointer; transform: translate(-50%, -100%); }
-.pin-at .pin { margin-bottom: 0; }
-.pin-at:hover, .pin-at:focus-visible { z-index: 5; }
-.me-at { position: absolute; z-index: 4; transform: translate(-50%, -50%); }
-.pop-at { position: absolute; z-index: 10; }
-.pop-at[hidden] { display: none; }
-.nb-plain-note {
-  position: absolute; left: 12px; bottom: 10px; margin: 0; padding: 3px 8px; border-radius: 8px;
-  background: var(--card); color: var(--label-2); font-size: 12px;
-}
 .me { display: block; width: 16px; height: 16px; border-radius: 50%; background: #0a84ff; border: 3px solid #fff; box-shadow: 0 0 0 6px rgba(10, 132, 255, 0.2); }
 .pop {
   display: flex; flex-direction: column; gap: 4px; width: 240px; padding: 12px 14px; border-radius: 14px;
@@ -576,5 +558,56 @@ body:not(.grouped) .wide-btn { background: var(--fill); }
 .pop .tags { margin-top: 2px; }
 .pop a { display: inline-flex; align-items: center; gap: 2px; margin-top: 4px; font-weight: 600; }
 .pop a .chev { width: 13px; height: 13px; color: inherit; }
+
+/* ---------- 地图（高德 / OpenStreetMap 两用） ---------- */
+.map-box { position: relative; height: 62vh; min-height: 360px; max-height: 640px; border-radius: var(--r-l); overflow: hidden; background: var(--fill); }
+.map-canvas { position: absolute; inset: 0; }
+.r-map { height: 240px; min-height: 0; border-radius: 14px; }
+@media (min-width: 760px) { .r-map { height: 300px; } }
+.city-map { margin-top: 12px; }
+.city-map[hidden] { display: none; }
+.view-seg { width: 168px; margin-top: 12px; }
+.smap { overflow: hidden; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; background: #ece9e3; }
+.smap.coop { touch-action: pan-x pan-y; }
+.smap:active { cursor: grabbing; }
+.smap-tiles, .smap-pins { position: absolute; inset: 0; }
+.smap-tiles { filter: saturate(0.55) contrast(0.95) brightness(1.03); }
+.smap-tiles img { position: absolute; left: 0; top: 0; z-index: 1; width: 256px; height: 256px; max-width: none; transform-origin: 0 0; opacity: 0; transition: opacity 0.18s; pointer-events: none; }
+.smap-tiles img.on { opacity: 1; }
+.smap-tiles img.old { z-index: 0; }
+.smap-tiles img.bad { visibility: hidden; }
+.smap-pin { position: absolute; z-index: 1; padding: 4px; margin: 0; border: 0; background: none; line-height: 0; cursor: pointer; transform: translate(-50%, -100%); }
+.smap-pin .pin { margin-bottom: 4px; }
+.smap-pin:hover, .smap-pin:focus-visible { z-index: 5; }
+.smap-pin.hl { z-index: 4; }
+.pin.hl { width: 22px; height: 22px; border-width: 3px; }
+.smap-cl {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 30px; height: 30px; padding: 0 8px; border-radius: 15px;
+  background: #6e6e73; color: #fff; border: 2px solid #fff; box-shadow: 0 1px 5px rgba(0, 0, 0, 0.35);
+  font: 600 13px/1 var(--font); cursor: pointer;
+}
+.smap .smap-cl { position: absolute; z-index: 2; transform: translate(-50%, -50%); }
+.smap-cl.michelin { background: #b42a23; }
+.smap-cl.bib { background: #e0786f; }
+.smap-cl.blackpearl { background: #1d1d1f; }
+.smap-cl.fifty { background: #a17a1c; }
+.smap-me { position: absolute; z-index: 6; transform: translate(-50%, -50%); }
+.smap-pop { position: absolute; z-index: 10; }
+.smap-pop[hidden] { display: none; }
+.smap-zoom { position: absolute; z-index: 8; right: 12px; top: 12px; display: flex; flex-direction: column; border-radius: 10px; overflow: hidden; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2); }
+.smap-zoom button { width: 34px; height: 34px; border: 0; background: var(--card); color: var(--label); font-size: 20px; line-height: 1; cursor: pointer; }
+.smap-zoom button + button { border-top: 1px solid rgba(127, 127, 127, 0.25); }
+.smap-attr { position: absolute; z-index: 8; right: 0; bottom: 0; padding: 1px 6px; border-top-left-radius: 6px; background: rgba(255, 255, 255, 0.78); color: #333; font-size: 10px; line-height: 15px; }
+.pop-list { list-style: none; margin: 2px 0 0; padding: 0; max-height: 200px; overflow: auto; }
+.pop-list a { display: flex; align-items: center; gap: 8px; padding: 5px 0; margin: 0; font-weight: 500; }
+.pop-list .pin, .map-legend .pin { flex: none; width: 10px; height: 10px; margin: 0 0 0 2px; border-width: 1.5px; box-shadow: none; }
+.map-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 10px 4px 0; font-size: 13px; color: var(--label-2); }
+.map-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.near .row:last-child { border-bottom: 0; }
+@media (prefers-color-scheme: dark) {
+  .smap { background: #202124; }
+  .smap-tiles { filter: invert(1) hue-rotate(180deg) saturate(0.45) brightness(1.05) contrast(0.9); }
+  .smap-attr { background: rgba(0, 0, 0, 0.6); color: #ccc; }
+}
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } .tile .ph { transform: none !important; } }
