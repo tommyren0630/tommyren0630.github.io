@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="zh-CN" data-base="/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>高雄的米其林、黑珍珠与50佳餐厅 · 食单</title>
+<meta name="description" content="高雄共 56 家餐厅获得 米其林 认可，按荣誉层级排列，每条荣誉都可追溯到官方出处。">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="format-detection" content="telephone=no">
+<link rel="canonical" href="https://tommyren0630.github.io/city/kaohsiung/"><link rel="stylesheet" href="/assets/style.css?v=bf018671">
+<script src="/assets/app.js?v=bf018671" defer></script>
+</head>
+<body class="">
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="/">食单</a>
+    <nav aria-label="主导航">
+      <a href="/cities/" aria-current="page">城市</a>
+      <a href="/editions/">发榜动态</a>
+      <a href="/nearby/">附近</a>
+      <a href="/saved/">我的清单</a>
+      <a href="/about/">关于</a>
+    </nav>
+    <div class="search" data-search role="search">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg>
+  <label class="sr" for="q-top">搜索餐厅、城市或菜系</label>
+  <input id="q-top" type="search" placeholder="餐厅、城市、菜系或拼音" autocomplete="off" enterkeyhint="search" role="combobox" aria-autocomplete="list" aria-controls="res-top" aria-expanded="false">
+  <ul class="results" id="res-top" role="listbox" hidden data-results></ul>
+</div>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+  <div class="lt">
+<a class="back" href="/region/taiwan/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>台湾</a>  </div>
+  <header class="city-hero" style="background: #2F5560">
+    <span class="e">Kaohsiung</span>
+    <h1>高雄</h1>
+    <p class="sub">56 家餐厅 · 米其林</p>
+  </header>
+
+  <div class="chips" role="group" aria-label="按榜单筛选" data-chips>
+    <button class="chip" type="button" data-chip="all" aria-pressed="true">全部</button>
+<button class="chip" type="button" data-chip="michelin-star" aria-pressed="false">米其林星级</button><button class="chip" type="button" data-chip="bib" aria-pressed="false">必比登</button><button class="chip" type="button" data-chip="selected" aria-pressed="false">米其林入选</button>  </div>
+
+  <div class="toolbar">
+    <div class="left">
+      <label class="sr" for="sort">排序方式</label>
+      <select id="sort" data-sort>
+        <option value="tier">按荣誉层级</option>
+        <option value="name">按名称拼音</option>
+        <option value="distance">按距离</option>
+      </select>
+      <label class="sr" for="cuisine">菜系</label>
+      <select id="cuisine" data-cuisine>
+        <option value="">全部菜系</option>
+<option value="creative|innovative">创新菜</option><option value="fish-and-seafood|seafood">海鲜</option><option value="dumplings">饺子</option><option value="noodles">面食</option><option value="japanese">日本菜</option><option value="barbecue">烧烤</option><option value="french-contemporary">时尚法国菜</option><option value="european-contemporary">时尚欧陆菜</option><option value="vegetarian">素食</option><option value="thai">泰国菜</option><option value="taiwanese">台湾菜</option><option value="modern-cuisine">现代菜</option><option value="small-eats">小吃</option><option value="cantonese">粤菜</option>      </select>
+      <label class="sr" for="level-m">米其林星级</label>
+      <select id="level-m" data-level="michelin-star" hidden>
+        <option value="">全部星级</option><option value="1">一星</option><option value="2">二星</option><option value="3">三星</option>
+      </select>
+      <label class="sr" for="level-b">黑珍珠钻级</label>
+      <select id="level-b" data-level="blackpearl" hidden>
+        <option value="">全部钻级</option><option value="1">一钻</option><option value="2">二钻</option><option value="3">三钻</option>
+      </select>
+      <label class="sr" for="price">人均价格</label>
+      <select id="price" data-price-sel>
+        <option value="">人均不限</option>
+<option value="1">200 元及以下</option><option value="2">超过 200 至 500 元</option><option value="3">超过 500 至 1,000 元</option><option value="4">超过 1,000 元</option>      </select>
+    </div>
+    <span class="count" data-count>56 家餐厅</span>
+  </div>
+
+  <div class="list" data-rows>
+<a class="row" href="/r/sho/" data-row data-id="sho" data-filters="michelin-star" data-consensus="1" data-cuisines="japanese" data-pinyin="cheng" data-mstar="1" data-bp="" data-price="" data-lat="22.603321" data-lng="120.309377">
+  <span class="thumb none" aria-hidden="true"><i>暂无<br>照片</i></span>
+  <span class="row-b">
+    <span class="row-n">承</span>
+    <span class="row-m">日本菜<span data-dist></span></span>
+    <span class="row-p none">暂无价格</span>
+    <span class="tags"><span class="tag michelin" title="米其林一星（米其林指南 2026 台湾）">★ 米其林</span></span>
+  </span>
+  <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+</a><a class="row" href="/r/the-front-house/" data-row data-id="the-front-house" data-filters="michelin-star" data-consensus="1" data-cuisines="innovative" data-pinyin="fangshi" data-mstar="1" data-bp="" data-price="" data-lat="22.633452" data-lng="120.327555">
+  <span class="thumb none" aria-hidden="true"><i>暂无<br>照片</i></span>
+  <span class="row-b">
+    <span class="row-n">方莳</span>
+    <span class="row-m">创新菜<span data-dist></span></span>
+    <span class="row-p none">暂无价格</span>
+    <span class="tags"><span class="tag michelin" title="米其林一星（米其林指南 2026 台湾）">★ 米其林</span></span>
+  </span>
+  <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+</a><a class="row" href="/r/haili/" data-row data-id="haili" data-filters="michelin-star" data-consensus="1" data-cuisines="modern-cuisine" data-pinyin="haili" data-mstar="1" data-bp="" data-price="" data-lat="22.626406" data-lng="120.295583">
+  <span class="thumb none" aria-hidden="true"><i>暂无<br>照片</i></span>
+  <span class="row-b">
+    <span class="row-n">HAILI</span>
+    <span class="row-m">现代菜<span data-dist></span></span>
+    <span class="row-p none">暂无价格</span>
+    <span class="tags"><span class="tag michelin" title="米其林一星（米其林指南 2026 台湾）">★ 米其林</span></span>
+  </span>
+  <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+</a><a class="row" href="/r/habu/" data-row data-id="habu" data-filters="michelin-star" data-consensus="1" data-cuisines="creative" data-pinyin="hābu" data-mstar="1" data-bp="" data-price="" data-lat="22.599682" data-lng="120.307651">
+  <span class="thumb none" aria-hidden="true"><i>暂无<br>照片</i></span>
+  <span class="row-b">
+    <span class="row-n">Hābu</span>
+    <span class="row-m">创新菜<span data-dist></span></span>
+    <span class="row-p none">暂无价格</span>
+    <span class="tags"><span class="tag michelin" title="米其林一星（米其林指南 2026 台湾）">★ 米其林</span></span>
+  </span>
+  <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+</a><a class="row" href="/r/gen/" data-row data-id="gen" data-filters="michelin-star" data-consensus="1" data-cuisines="cantonese" data-pinyin="juan" data-mstar="1" data-bp="" data-price="" data-lat="22.601426" data-lng="120.302658">
+  <span class="thumb none" aria-hidden="true"><i>暂无<br>照片</i></span>
+  <span class="row-b">
+    <span class="row-n">隽</span>
+    <span class="row-m">粤菜<span data-dist></span></span>
+    <span class="row-p none">暂无价格</span>
+    <span class="tags"><span class="tag michelin" title="米其林一星（米其林指南 2026 台湾）">★ 米其林</span></span>
+  </span>
+  <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+</a><a class="row" href="/r/nibbon/" data-row data-id="nibbon" data-filters="michelin-star" data-consensus="1" data-cuisines="european-contemporary" data-pinyin="nibbon" data-mstar="1" data-bp="" data-price="" data-lat="22.646932" data-lng="120.288252">
+  <span class="thumb none" aria-hidden="true"><i>暂无<br>照片</i></span>
+  <span class="row-b">
+    <span class="row-n">Nibbon</span>
+    <span class="row-m">时尚欧陆菜<span data-dist></span></span>
+    <span class="row-p none">暂无价格</span>
+    <span class="tags"><span class="tag michelin" title="米其林一星（米其林指南 2026 台湾）">★ 米其林</span></span>
+  </span>
+  <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+</a><a class="row" href="/r/ibu-kitchen/" data-row data-id="ibu-kitchen" data-filters="bib" data-consensus="1" data-cuisines="taiwanese" data-pinyin="axiangdechufang" data-mstar="" data-bp="" data-price="" data-lat="22.890970" data-lng="120.517959">
+  <span class="thumb none" aria-hidden="true"><i>暂无<br>照片</i></span>
+  <span class="row-b">
+    <span class="row-n">阿香的厨房</span>
+    <span class="row-m">台湾菜<span data-dist></span></span>
+    <span class="row-p none">暂无价格</span>
+    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2026 台湾）">必比登</span></span>
+  </span>
+  <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+</a><a class="row" href="/r/bei-gang-tsai-rice-tube-yancheng/" data-row data-id="bei-gang-tsai-rice-tube-yancheng" data-filters="bib" data-consensus="1" data-cuisines="small-eats" data-pinyin="beigangcaisandaitongzaimigaoyancheng" data-mstar="" data-bp="" data-price="" data-lat="22.628925" data-lng="120.289073">
+  <span class="thumb none" aria-hidden="true"><i>暂无<br>照片</i></span>
+  <span class="row-b">
+    <span class="row-n">北港蔡三代筒仔米糕 (盐埕)</span>
+    <span class="row-m">小吃<span data-dist></span></span>
+    <span class="row-p none">暂无价格</span>
+    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2026 台湾）">必比登</span></span>
+  </span>
+  <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+</a><a class="row" href="/r/caizong-li/" data-row data-id="caizong-li" data-filters="bib" data-consensus="1" data-cuisines="small-eats" data-pinyin="caizongli" data-mstar="" data-bp="" data-price="" data-lat="22.613170" data-lng="120.300762">
+  <span class="thumb none" aria-hidden="true"><i>暂无<br>照片</i></span>
+  <span class="row-b">
+    <span class="row-n">菜粽李</span>
+    <span class="row-m">小吃<span data-dist></span></span>
+    <span class="row-p none">暂无价格</span>
+    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2026 台湾）">必比登</span></span>
+  </span>
+  <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+</a><a class="row" href="/r/chun-lan-gua-bao/" data-row data-id="chun-lan-gua-bao" data-filters="bib" data-consensus="1" data-cuisines="small-eats" data-pinyin="chunlangebao" data-mstar="" data-bp="" data-price="" data-lat="22.625196" data-lng="120.311628">
+  <span class="thumb none" aria-hidden="true"><i>暂无<br>照片</i></span>
+  <span class="row-b">
+    <span class="row-n">春兰割包</span>
+    <span class="row-m">小吃<span data-dist></span></span>
+    <span class="row-p none">暂无价格</span>
+    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2026 台湾）">必比登</span></span>
+  </span>
+  <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+</a><a class="row" href="/r/erge-shih-tang/" data-row data-id="erge-shih-tang" data-filters="bib" data-consensus="1" data-cuisines="taiwanese" data-pinyin="ergeshitang" data-mstar="" data-bp="" data-price="" data-lat="22.648407" data-lng="120.292248">
+  <span class="thumb none" aria-hidden="true"><i>暂无<br>照片</i></span>
+  <span class="row-b">
+    <span class="row-n">贰哥食堂</span>
+    <span class="row-m">台湾菜<span data-dist></span></span>
+    <span class="row-p none">暂无价格</span>
+    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2026 台湾）">必比登</span></span>
+  </span>
+  <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+</a><a class="row" href="/r/hung-chi-rice-shop/" data-row data-id="hung-chi-rice-shop" data-filters="bib" data-consensus="1" data-cuisines="small-eats" data-pinyin="hongjirouzaofanpu" data-mstar="" data-bp="" data-price="" data-lat="22.661874" data-lng="120.308221">
+  <span class="thumb none" aria-hidden="true"><i>暂无<br>照片</i></span>
+  <span class="row-b">
+    <span class="row-n">弘记肉燥饭铺</span>
+    <span class="row-m">小吃<span data-dist></span></span>
+    <span class="row-p none">暂无价格</span>
+    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2026 台湾）">必比登</span></span>
+  </span>
+  <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+</a><a class="row" href="/r/hou-chi-duck-rice/" data-row data-id="hou-chi-duck-rice" data-filters="bib" data-consensus="1" data-cuisines="small-eats" data-pinyin="houjiyaroufan" data-mstar="" data-bp="" data-price="" data-lat="22.631971" data-lng="120.295476">
+  <span class="thumb none" aria-hidden="true"><i>暂无<br>照片</i></span>
+  <span class="row-b">
+    <span class="row-n">侯记鸭肉饭</span>
+    <span class="row-m">小吃<span data-dist></span></span>
+    <span class="row-p none">暂无价格</span>
+    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2026 台湾）">必比登</span></span>
+  </span>
+  <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+</a><a class="row" href="/r/hu-dong-beef/" data-row data-id="hu-dong-beef" data-filters="bib" data-consensus="1" data-cuisines="taiwanese" data-pinyin="hudongniurouguan" data-mstar="" data-bp="" data-price="" data-lat="22.875019" data-lng="120.255914">
+  <span class="thumb none" aria-hidden="true"><i>暂无<br>照片</i></span>
+  <span class="row-b">
+    <span class="row-n">湖东牛肉馆</span>
+    <span class="row-m">台湾菜<span data-dist></span></span>
+    <span class="row-p none">暂无价格</span>
+    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2026 台湾）">必比登</span></span>
+  </span>
+  <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+</a><a class="row" href="/r/joes-gangshan/" data-row data-id="joes-gangshan" data-filters="bib" data-consensus="1" data-cuisines="taiwanese" data-pinyin="jiushiyangrougangshan" data-mstar="" data-bp="" data-price="" data-lat="22.795840" data-lng="120.288074">
+  <span class="thumb none" aria-hidden="true"><i>暂无<br>照片</i></span>
+  <span class="row-b">
+    <span class="row-n">旧市羊肉 (冈山)</span>
+    <span class="row-m">台湾菜<span data-dist></span></span>
+    <span class="row-p none">暂无价格</span>
+    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2026 台湾）">必比登</span></span>
+  </span>
+  <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+</a><a class="row" href="/r/liang-chia-pig-knuckle/" data-row data-id="liang-chia-pig-knuckle" data-filters="bib" data-consensus="1" data-cuisines="small-eats" data-pinyin="liangjiazhujiao" data-mstar="" data-bp="" data-price="" data-lat="22.639221" data-lng="120.345788">
+  <span class="thumb none" aria-hidden="true"><i>暂无<br>照片</i></span>
+  <span class="row-b">
+    <span class="row-n">良佳猪脚</span>
+    <span class="row-m">小吃<span data-dist></span></span>
+    <span class="row-p none">暂无价格</span>
+    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2026 台湾）">必比登</span></span>
+  </span>
+  <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+</a><a class="row" href="/r/liao-chi-migao/" data-row data-id="liao-chi-migao" data-filters="bib" data-consensus="1" data-cuisines="small-eats" data-pinyin="liaojimigao" data-mstar="" data-bp="" data-price="" data-lat="22.751604" data-lng="120.316300">
+  <span class="thumb none" aria-hidden="true"><i>暂无<br>照片</i></span>
+  <span class="row-b">
+    <span class="row-n">廖记米糕</span>
+    <span class="row-m">小吃<span data-dist></span></span>
+    <span class="row-p none">暂无价格</span>
+    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2026 台湾）">必比登</span></span>
+  </span>
+  <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+</a><a class="row" href="/r/mi-yuan-tzu-steamed-glutinous-rice/" data-row data-id="mi-yuan-tzu-steamed-glutinous-rice" data-filters="bib" data-consensus="1" data-cuisines="small-eats" data-pinyin="miyuanziyoufan" data-mstar="" data-bp="" data-price="" data-lat="22.625585" data-lng="120.314532">
+  <span class="thumb none" aria-hidden="true"><i>暂无<br>照片</i></span>
+  <span class="row-b">
+    <span class="row-n">米院子油饭</span>
+    <span class="row-m">小吃<span data-dist></span></span>
+    <span class="row-p none">暂无价格</span>
+    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2026 台湾）">必比登</span></span>
+  </span>
+  <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+</a><a class="row" href="/r/niu-lao-da/" data-row data-id="niu-lao-da" data-filters="bib" data-consensus="1" data-cuisines="taiwanese" data-pinyin="niulaodashuanniurouziqiangerlu" data-mstar="" data-bp="" data-price="" data-lat="22.619660" data-lng="120.300541">
+  <span class="thumb none" aria-hidden="true"><i>暂无<br>照片</i></span>
+  <span class="row-b">
+    <span class="row-n">牛老大涮牛肉 (自强二路)</span>
+    <span class="row-m">台湾菜<span data-dist></span></span>
+    <span class="row-p none">暂无价格</span>
+    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2026 台湾）">必比登</span></span>
+  </span>
+  <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+</a><a class="row" href="/r/cianjin-brasied-pork-rice/" data-row data-id="cianjin-brasied-pork-rice" data-filters="bib" data-consensus="1" data-cuisines="small-eats" data-pinyin="qianjinrouzaofan" data-mstar="" data-bp="" data-price="" data-lat="22.624442" data-lng="120.299376">
+  <span class="thumb none" aria-hidden="true"><i>暂无<br>照片</i></span>
+  <span class="row-b">
+    <span class="row-n">前金肉燥饭</span>
+    <span class="row-m">小吃<span data-dist></span></span>
+    <span class="row-p none">暂无价格</span>
+    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2026 台湾）">必比登</span></span>
+  </span>
+  <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+</a><a class="row" href="/r/ciao-zai-tou-huang-s-braised-pork-rice-ciaotou/" data-row data-id="ciao-zai-tou-huang-s-braised-pork-rice-ciaotou" data-filters="bib" data-consensus="1" data-cuisines="small-eats" data-pinyin="qiaozaitouhuangjiarouzaofanqiaotou" data-mstar="" data-bp="" data-price="" data-lat="22.752009" data-lng="120.316184">
+  <span class="thumb none" aria-hidden="true"><i>暂无<br>照片</i></span>
+  <span class="row-b">
+    <span class="row-n">桥仔头黄家肉燥饭 (桥头)</span>
+    <span class="row-m">小吃<span data-dist></span></span>
+    <span class="row-p none">暂无价格</span>
+    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2026 台湾）">必比登</span></span>
+  </span>
+  <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+</a><a class="row" href="/r/thai-yuan/" data-row data-id="thai-yuan" data-filters="bib" data-consensus="1" data-cuisines="thai" data-pinyin="taiyuan" data-mstar="" data-bp="" data-price="" data-lat="22.615204" data-lng="120.305342">
+  <span class="thumb none" aria-hidden="true"><i>暂无<br>照片</i></span>
+  <span class="row-b">
+    <span class="row-n">泰元</span>
+    <span class="row-m">泰国菜<span data-dist></span></span>
+    <span class="row-p none">暂无价格</span>
+    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2026 台湾）">必比登</span></span>
+  </span>
+  <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+</a><a class="row" href="/r/simmer-house/" data-row data-id="simmer-house" data-filters="bib" data-consensus="1" data-cuisines="taiwanese" data-pinyin="xiaodunshishi" data-mstar="" data-bp="" data-price="" data-lat="22.612741" data-lng="120.320877">
+  <span class="thumb none" aria-hidden="true"><i>暂无<br>照片</i></span>
+  <span class="row-b">
+    <span class="row-n">小炖食室</span>
+    <span class="row-m">台湾菜<span data-dist></span></span>
+    <span class="row-p none">暂无价格</span>
+    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2026 台湾）">必比登</span></span>
+  </span>
+  <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+</a><a class="row" href="/r/hsiu-ming/" data-row data-id="hsiu-ming" data-filters="bib" data-consensus="1" data-cuisines="small-eats" data-pinyin="xiumingzhuxindongfen" data-mstar="" data-bp="" data-price="" data-lat="22.882895" data-lng="120.485297">
+  <span class="thumb none" aria-hidden="true"><i>暂无<br>照片</i></span>
+  <span class="row-b">
+    <span class="row-n">秀明猪心冬粉</span>
+    <span class="row-m">小吃<span data-dist></span></span>
+    <span class="row-p none">暂无价格</span>
+    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2026 台湾）">必比登</span></span>
+  </span>
+  <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+</a><a class="row" href="/r/yang-bao-bao-nanzih/" data-row data-id="yang-bao-bao-nanzih" data-filters="bib" data-consensus="1" data-cuisines="dumplings" data-pinyin="yangbaobaozhengjiaochaominglu" data-mstar="" data-bp="" data-price="" data-lat="22.721480" data-lng="120.331932">
+  <span class="thumb none" aria-hidden="true"><i>暂无<br>照片</i></span>
+  <span class="row-b">
+    <span class="row-n">杨宝宝蒸饺 (朝明路)</span>
+    <span class="row-m">饺子<span data-dist></span></span>
+    <span class="row-p none">暂无价格</span>
+    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2026 台湾）">必比登</span></span>
+  </span>
+  <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+</a><a class="row" href="/r/yung-yen/" data-row data-id="yung-yen" data-filters="bib" data-consensus="1" data-cuisines="taiwanese" data-pinyin="yongyanxiaoguan" data-mstar="" data-bp="" data-price="" data-lat="22.630257" data-lng="120.294388">
+  <span class="thumb none" aria-hidden="true"><i>暂无<br>照片</i></span>
+  <span class="row-b">
+    <span class="row-n">永筵小馆</span>
+    <span class="row-m">台湾菜<span data-dist></span></span>
+    <span class="row-p none">暂无价格</span>
+    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2026 台湾）">必比登</span></span>
+  </span>
+  <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+</a><a class="row" href="/r/chao-ming/" data-row data-id="chao-ming" data-filters="bib" data-consensus="1" data-cuisines="taiwanese" data-pinyin="zhaominghaichanjiatingliaoli" data-mstar="" data-bp="" data-price="" data-lat="22.627807" data-lng="120.297086">
+  <span class="thumb none" aria-hidden="true"><i>暂无<br>照片</i></span>
+  <span class="row-b">
+    <span class="row-n">昭明海产家庭料理</span>
+    <span class="row-m">台湾菜<span data-dist></span></span>
+    <span class="row-p none">暂无价格</span>
+    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2026 台湾）">必比登</span></span>
+  </span>
+  <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+</a><a class="row" href="/r/apis-grill/" data-row data-id="apis-grill" data-filters="selected" data-consensus="1" data-cuisines="barbecue" data-pinyin="apis grill" data-mstar="" data-bp="" data-price="" data-lat="22.636922" data-lng="120.352814">
+  <span class="thumb none" aria-hidden="true"><i>暂无<br>照片</i></span>
+  <span class="row-b">
+    <span class="row-n">Apis Grill</span>
+    <span class="row-m">烧烤<span data-dist></span></span>
+    <span class="row-p none">暂无价格</span>
+    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 台湾）">米其林入选</span></span>
+  </span>
+  <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+</a><a class="row" href="/r/bo-home/" data-row data-id="bo-home" data-filters="selected" data-consensus="1" data-cuisines="taiwanese" data-pinyin="baihongrouzao" data-mstar="" data-bp="" data-price="" data-lat="22.619155" data-lng="120.312234">
+  <span class="thumb none" aria-hidden="true"><i>暂无<br>照片</i></span>
+  <span class="row-b">
+    <span class="row-n">柏弘肉燥</span>
+    <span class="row-m">台湾菜<span data-dist></span></span>
+    <span class="row-p none">暂无价格</span>
+    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 台湾）">米其林入选</span></span>
+  </span>
+  <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+</a><a class="row" href="/r/paul-s-canteen/" data-row data-id="paul-s-canteen" data-filters="selected" data-consensus="1" data-cuisines="taiwanese" data-pinyin="bojishitang" data-mstar="" data-bp="" data-price="" data-lat="22.616944" data-lng="120.311974">
+  <span class="thumb none" aria-hidden="true"><i>暂无<br>照片</i></span>
+  <span class="row-b">
+    <span class="row-n">波记食堂</span>
+    <span class="row-m">台湾菜<span data-dist></span></span>
+    <span class="row-p none">暂无价格</span>
+    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 台湾）">米其林入选</span></span>
+  </span>
+  <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+</a><a class="row" href="/r/chang-sheng-29/" data-row data-id="chang-sheng-29" data-filters="selected" data-consensus="1" data-cuisines="taiwanese" data-pinyin="changsheng" data-mstar="" data-bp="" data-price="" data-lat="22.618702" data-lng="120.293726">
+  <span class="thumb none" aria-hidden="true"><i>暂无<br>照片</i></span>
+  <span class="row-b">
+    <span class="row-n">长生29</span>
+    <span class="row-m">台湾菜<span data-dist></span></span>
+    <span class="row-p none">暂无价格</span>
+    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 台湾）">米其林入选</span></span>
+  </span>
+  <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+</a><a class="row" href="/r/cratain/" data-row data-id="cratain" data-filters="selected" data-consensus="1" data-cuisines="european-contemporary" data-pinyin="cratain" data-mstar="" data-bp="" data-price="" data-lat="22.661217" data-lng="120.302611">
+  <span class="thumb none" aria-hidden="true"><i>暂无<br>照片</i></span>
+  <span class="row-b">
+    <span class="row-n">CRATAIN</span>
+    <span class="row-m">时尚欧陆菜<span data-dist></span></span>
+    <span class="row-p none">暂无价格</span>
+    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 台湾）">米其林入选</span></span>
+  </span>
+  <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+</a><a class="row" href="/r/kuca-seafood/" data-row data-id="kuca-seafood" data-filters="selected" data-consensus="1" data-cuisines="fish-and-seafood" data-pinyin="gujiahaixian" data-mstar="" data-bp="" data-price="" data-lat="22.659486" data-lng="120.310262">
+  <span class="thumb none" aria-hidden="true"><i>暂无<br>照片</i></span>
+  <span class="row-b">
+    <span class="row-n">古家海鲜</span>
+    <span class="row-m">海鲜<span data-dist></span></span>
+    <span class="row-p none">暂无价格</span>
+    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 台湾）">米其林入选</span></span>
+  </span>
+  <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+</a><a class="row" href="/r/good-crab-house/" data-row data-id="good-crab-house" data-filters="selected" data-consensus="1" data-cuisines="seafood" data-pinyin="haoxunwu" data-mstar="" data-bp="" data-price="" data-lat="22.646003" data-lng="120.324889">
+  <span class="thumb none" aria-hidden="true"><i>暂无<br>照片</i></span>
+  <span class="row-b">
+    <span class="row-n">好蟳屋</span>
+    <span class="row-m">海鲜<span data-dist></span></span>
+    <span class="row-p none">暂无价格</span>
+    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 台湾）">米其林入选</span></span>
+  </span>
+  <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+</a><a class="row" href="/r/j-parc/" data-row data-id="j-parc" data-filters="selected" data-consensus="1" data-cuisines="creative" data-pinyin="j parc" data-mstar="" data-bp="" data-price="" data-lat="22.643888" data-lng="120.294493">
+  <span class="thumb none" aria-hidden="true"><i>暂无<br>照片</i></span>
+  <span class="row-b">
+    <span class="row-n">J Parc</span>
+    <span class="row-m">创新菜<span data-dist></span></span>
+    <span class="row-p none">暂无价格</span>
+    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 台湾）">米其林入选</span></span>
+  </span>
+  <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+</a><a class="row" href="/r/old-new-taiwanese-cuisine-jiuru-2nd-road/" data-row data-id="old-new-taiwanese-cuisine-jiuru-2nd-road" data-filters="selected" data-consensus="1" data-cuisines="taiwanese" data-pinyin="laoxintaicaijiuruerlu" data-mstar="" data-bp="" data-price="" data-lat="22.637988" data-lng="120.311438">
+  <span class="thumb none" aria-hidden="true"><i>暂无<br>照片</i></span>
+  <span class="row-b">
+    <span class="row-n">老新台菜 (九如二路)</span>
+    <span class="row-m">台湾菜<span data-dist></span></span>
+    <span class="row-p none">暂无价格</span>
+    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 台湾）">米其林入选</span></span>
+  </span>
+  <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+</a><a class="row" href="/r/li-nu/" data-row data-id="li-nu" data-filters="selected" data-consensus="1" data-cuisines="creative" data-pinyin="li.nu" data-mstar="" data-bp="" data-price="" data-lat="22.603362" data-lng="120.309105">
+  <span class="thumb none" aria-hidden="true"><i>暂无<br>照片</i></span>
+  <span class="row-b">
+    <span class="row-n">Li.nu</span>
+    <span class="row-m">创新菜<span data-dist></span></span>
+    <span class="row-p none">暂无价格</span>
+    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 台湾）">米其林入选</span></span>
+  </span>
+  <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+</a><a class="row" href="/r/mai-yen-shun/" data-row data-id="mai-yen-shun" data-filters="selected" data-consensus="1" data-cuisines="taiwanese" data-pinyin="maiyanshun" data-mstar="" data-bp="" data-price="" data-lat="22.648485" data-lng="120.290858">
+  <span class="thumb none" aria-hidden="true"><i>暂无<br>照片</i></span>
+  <span class="row-b">
+    <span class="row-n">卖塩顺</span>
+    <span class="row-m">台湾菜<span data-dist></span></span>
+    <span class="row-p none">暂无价格</span>
+    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 台湾）">米其林入选</span></span>
+  </span>
+  <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+</a><a class="row" href="/r/mei-liang-jia/" data-row data-id="mei-liang-jia" data-filters="selected" data-consensus="1" data-cuisines="small-eats" data-pinyin="meiliangjia" data-mstar="" data-bp="" data-price="" data-lat="22.640951" data-lng="120.309147">
+  <span class="thumb none" aria-hidden="true"><i>暂无<br>照片</i></span>
+  <span class="row-b">
+    <span class="row-n">美良家</span>
+    <span class="row-m">小吃<span data-dist></span></span>
+    <span class="row-p none">暂无价格</span>
+    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 台湾）">米其林入选</span></span>
+  </span>
+  <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+</a><a class="row" href="/r/mu/" data-row data-id="mu" data-filters="selected" data-consensus="1" data-cuisines="innovative" data-pinyin="mu" data-mstar="" data-bp="" data-price="" data-lat="22.626626" data-lng="120.313383">
+  <span class="thumb none" aria-hidden="true"><i>暂无<br>照片</i></span>
+  <span class="row-b">
+    <span class="row-n">沐</span>
+    <span class="row-m">创新菜<span data-dist></span></span>
+    <span class="row-p none">暂无价格</span>
+    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 台湾）">米其林入选</span></span>
+  </span>
+  <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+</a><a class="row" href="/r/cho/" data-row data-id="cho" data-filters="selected" data-consensus="1" data-cuisines="modern-cuisine" data-pinyin="qiu" data-mstar="" data-bp="" data-price="" data-lat="22.636970" data-lng="120.324186">
+  <span class="thumb none" aria-hidden="true"><i>暂无<br>照片</i></span>
+  <span class="row-b">
+    <span class="row-n">秋</span>
+    <span class="row-m">现代菜<span data-dist></span></span>
+    <span class="row-p none">暂无价格</span>
+    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 台湾）">米其林入选</span></span>
+  </span>
+  <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+</a><a class="row" href="/r/jui-cuisine/" data-row data-id="jui-cuisine" data-filters="selected" data-consensus="1" data-cuisines="creative" data-pinyin="ruiyuanshitang" data-mstar="" data-bp="" data-price="" data-lat="22.620976" data-lng="120.289258">
+  <span class="thumb none" aria-hidden="true"><i>暂无<br>照片</i></span>
+  <span class="row-b">
+    <span class="row-n">瑞园食堂</span>
+    <span class="row-m">创新菜<span data-dist></span></span>
+    <span class="row-p none">暂无价格</span>
+    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 台湾）">米其林入选</span></span>
+  </span>
+  <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+</a><a class="row" href="/r/three-meals/" data-row data-id="three-meals" data-filters="selected" data-consensus="1" data-cuisines="taiwanese" data-pinyin="sancannuanshilingya" data-mstar="" data-bp="" data-price="" data-lat="22.617381" data-lng="120.307382">
+  <span class="thumb none" aria-hidden="true"><i>暂无<br>照片</i></span>
+  <span class="row-b">
+    <span class="row-n">三餐暖食 (苓雅)</span>
+    <span class="row-m">台湾菜<span data-dist></span></span>
+    <span class="row-p none">暂无价格</span>
+    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 台湾）">米其林入选</span></span>
+  </span>
+  <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+</a><a class="row" href="/r/a-fung-s-harmony-cuisine/" data-row data-id="a-fung-s-harmony-cuisine" data-filters="selected" data-consensus="1" data-cuisines="taiwanese" data-pinyin="sanheqingfeng" data-mstar="" data-bp="" data-price="" data-lat="22.625336" data-lng="120.323656">
+  <span class="thumb none" aria-hidden="true"><i>暂无<br>照片</i></span>
+  <span class="row-b">
+    <span class="row-n">三禾清丰</span>
+    <span class="row-m">台湾菜<span data-dist></span></span>
+    <span class="row-p none">暂无价格</span>
+    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 台湾）">米其林入选</span></span>
+  </span>
+  <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+</a><a class="row" href="/r/three-wheels/" data-row data-id="three-wheels" data-filters="selected" data-consensus="1" data-cuisines="small-eats" data-pinyin="sanlundedian" data-mstar="" data-bp="" data-price="" data-lat="22.636937" data-lng="120.359325">
+  <span class="thumb none" aria-hidden="true"><i>暂无<br>照片</i></span>
+  <span class="row-b">
+    <span class="row-n">三轮的店</span>
+    <span class="row-m">小吃<span data-dist></span></span>
+    <span class="row-p none">暂无价格</span>
+    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 台湾）">米其林入选</span></span>
+  </span>
+  <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+</a><a class="row" href="/r/the-borage/" data-row data-id="the-borage" data-filters="selected" data-consensus="1" data-cuisines="vegetarian" data-pinyin="the borage" data-mstar="" data-bp="" data-price="" data-lat="22.622106" data-lng="120.286335">
+  <span class="thumb none" aria-hidden="true"><i>暂无<br>照片</i></span>
+  <span class="row-b">
+    <span class="row-n">The Borage</span>
+    <span class="row-m">素食<span data-dist></span></span>
+    <span class="row-p none">暂无价格</span>
+    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 台湾）">米其林入选</span></span>
+  </span>
+  <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+</a><a class="row" href="/r/thomas-chien/" data-row data-id="thomas-chien" data-filters="selected" data-consensus="1" data-cuisines="french-contemporary" data-pinyin="thomas chien" data-mstar="" data-bp="" data-price="" data-lat="22.601629" data-lng="120.304770">
+  <span class="thumb none" aria-hidden="true"><i>暂无<br>照片</i></span>
+  <span class="row-b">
+    <span class="row-n">Thomas Chien</span>
+    <span class="row-m">时尚法国菜<span data-dist></span></span>
+    <span class="row-p none">暂无价格</span>
+    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 台湾）">米其林入选</span></span>
+  </span>
+  <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+</a><a class="row" href="/r/tien-shan-sinsing/" data-row data-id="tien-shan-sinsing" data-filters="selected" data-consensus="1" data-cuisines="taiwanese" data-pinyin="tianshancanguanxinxing" data-mstar="" data-bp="" data-price="" data-lat="22.631791" data-lng="120.313131">
+  <span class="thumb none" aria-hidden="true"><i>暂无<br>照片</i></span>
+  <span class="row-b">
+    <span class="row-n">田山餐馆 (新兴)</span>
+    <span class="row-m">台湾菜<span data-dist></span></span>
+    <span class="row-p none">暂无价格</span>
+    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 台湾）">米其林入选</span></span>
+  </span>
+  <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+</a><a class="row" href="/r/anchovy/" data-row data-id="anchovy" data-filters="selected" data-consensus="1" data-cuisines="european-contemporary" data-pinyin="tiyu" data-mstar="" data-bp="" data-price="" data-lat="22.610138" data-lng="120.312413">
+  <span class="thumb none" aria-hidden="true"><i>暂无<br>照片</i></span>
+  <span class="row-b">
+    <span class="row-n">鳀鱼</span>
+    <span class="row-m">时尚欧陆菜<span data-dist></span></span>
+    <span class="row-p none">暂无价格</span>
+    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 台湾）">米其林入选</span></span>
+  </span>
+  <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+</a><a class="row" href="/r/temperature-studio/" data-row data-id="temperature-studio" data-filters="selected" data-consensus="1" data-cuisines="innovative" data-pinyin="wenduji" data-mstar="" data-bp="" data-price="" data-lat="22.796779" data-lng="120.296166">
+  <span class="thumb none" aria-hidden="true"><i>暂无<br>照片</i></span>
+  <span class="row-b">
+    <span class="row-n">温度剂</span>
+    <span class="row-m">创新菜<span data-dist></span></span>
+    <span class="row-p none">暂无价格</span>
+    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 台湾）">米其林入选</span></span>
+  </span>
+  <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+</a><a class="row" href="/r/xiantaosu/" data-row data-id="xiantaosu" data-filters="selected" data-consensus="1" data-cuisines="vegetarian" data-pinyin="xiantaosu" data-mstar="" data-bp="" data-price="" data-lat="22.659260" data-lng="120.310629">
+  <span class="thumb none" aria-hidden="true"><i>暂无<br>照片</i></span>
+  <span class="row-b">
+    <span class="row-n">仙桃素</span>
+    <span class="row-m">素食<span data-dist></span></span>
+    <span class="row-p none">暂无价格</span>
+    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 台湾）">米其林入选</span></span>
+  </span>
+  <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+</a><a class="row" href="/r/syan-syang/" data-row data-id="syan-syang" data-filters="selected" data-consensus="1" data-cuisines="taiwanese" data-pinyin="xianxiangyinshidian" data-mstar="" data-bp="" data-price="" data-lat="23.078721" data-lng="120.591454">
+  <span class="thumb none" aria-hidden="true"><i>暂无<br>照片</i></span>
+  <span class="row-b">
+    <span class="row-n">仙香饮食店</span>
+    <span class="row-m">台湾菜<span data-dist></span></span>
+    <span class="row-p none">暂无价格</span>
+    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 台湾）">米其林入选</span></span>
+  </span>
+  <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+</a><a class="row" href="/r/crab-s-house/" data-row data-id="crab-s-house" data-filters="selected" data-consensus="1" data-cuisines="seafood" data-pinyin="xunzhiwu" data-mstar="" data-bp="" data-price="" data-lat="22.624964" data-lng="120.315773">
+  <span class="thumb none" aria-hidden="true"><i>暂无<br>照片</i></span>
+  <span class="row-b">
+    <span class="row-n">蟳之屋</span>
+    <span class="row-m">海鲜<span data-dist></span></span>
+    <span class="row-p none">暂无价格</span>
+    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 台湾）">米其林入选</span></span>
+  </span>
+  <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+</a><a class="row" href="/r/sushi-mikoshi/" data-row data-id="sushi-mikoshi" data-filters="selected" data-consensus="1" data-cuisines="japanese" data-pinyin="yijiyue" data-mstar="" data-bp="" data-price="" data-lat="22.640561" data-lng="120.354535">
+  <span class="thumb none" aria-hidden="true"><i>暂无<br>照片</i></span>
+  <span class="row-b">
+    <span class="row-n">鮨己越</span>
+    <span class="row-m">日本菜<span data-dist></span></span>
+    <span class="row-p none">暂无价格</span>
+    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 台湾）">米其林入选</span></span>
+  </span>
+  <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+</a><a class="row" href="/r/cheng-s-noodles/" data-row data-id="cheng-s-noodles" data-filters="selected" data-consensus="1" data-cuisines="noodles" data-pinyin="zhengjiaqiezaimian" data-mstar="" data-bp="" data-price="" data-lat="22.622207" data-lng="120.286656">
+  <span class="thumb none" aria-hidden="true"><i>暂无<br>照片</i></span>
+  <span class="row-b">
+    <span class="row-n">郑家切仔面</span>
+    <span class="row-m">面食<span data-dist></span></span>
+    <span class="row-p none">暂无价格</span>
+    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 台湾）">米其林入选</span></span>
+  </span>
+  <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+</a><a class="row" href="/r/cheng-tsung-duck-rice/" data-row data-id="cheng-tsung-duck-rice" data-filters="selected" data-consensus="1" data-cuisines="small-eats" data-pinyin="zhengzongyaroufan" data-mstar="" data-bp="" data-price="" data-lat="22.661881" data-lng="120.313410">
+  <span class="thumb none" aria-hidden="true"><i>暂无<br>照片</i></span>
+  <span class="row-b">
+    <span class="row-n">正宗鸭肉饭</span>
+    <span class="row-m">小吃<span data-dist></span></span>
+    <span class="row-p none">暂无价格</span>
+    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 台湾）">米其林入选</span></span>
+  </span>
+  <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+</a>  </div>
+  <p class="empty" data-empty hidden>没有符合条件的餐厅。</p>
+  <p class="foot-note"><a href="/about/#method">排序规则说明</a> · <a href="/about/#price">人均价格说明</a>（暂无价格的餐厅只在“人均不限”里显示）</p>
+</div>
+</main>
+
+<footer class="foot">
+  <span>食单为独立项目，与米其林、黑珍珠、50 Best 均无关联。荣誉信息以官方发布为准。</span>
+  <nav aria-label="页脚"><a href="/about/#method">数据方法</a><a href="/about/#privacy">隐私</a><a href="/about/#feedback">纠错</a></nav>
+</footer>
+
+<nav class="tabbar" aria-label="标签栏">
+  <a href="/" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z" fill="currentColor"/></svg>发现</a>
+  <a href="/nearby/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 4L4 11l7 2 2 7z"/></svg>附近</a>
+  <a href="/saved/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v16l-5-3.5L7 20z"/></svg>清单</a>
+</nav>
+<div class="toast" role="status" aria-live="polite" data-toast></div>
+</body>
+</html>

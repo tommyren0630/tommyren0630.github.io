@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://tommyren0630.github.io/sitemap.xml

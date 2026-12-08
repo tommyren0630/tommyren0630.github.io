@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN" data-base="/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>我的清单 · 食单</title>
+<meta name="description" content="汇集米其林指南、黑珍珠餐厅指南、世界50佳与亚洲50佳在中国内地的评选结果，每一条荣誉都可追溯到官方出处。">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="format-detection" content="telephone=no">
+<link rel="canonical" href="https://tommyren0630.github.io/saved/"><link rel="stylesheet" href="/assets/style.css?v=bf018671">
+<script src="/assets/app.js?v=bf018671" defer></script>
+</head>
+<body class="">
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="/">食单</a>
+    <nav aria-label="主导航">
+      <a href="/cities/">城市</a>
+      <a href="/editions/">发榜动态</a>
+      <a href="/nearby/">附近</a>
+      <a href="/saved/" aria-current="page">我的清单</a>
+      <a href="/about/">关于</a>
+    </nav>
+    <div class="search" data-search role="search">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg>
+  <label class="sr" for="q-top">搜索餐厅、城市或菜系</label>
+  <input id="q-top" type="search" placeholder="餐厅、城市、菜系或拼音" autocomplete="off" enterkeyhint="search" role="combobox" aria-autocomplete="list" aria-controls="res-top" aria-expanded="false">
+  <ul class="results" id="res-top" role="listbox" hidden data-results></ul>
+</div>
+  </div>
+</header>
+
+<main>
+<div class="wrap" data-saved-page>
+  <div class="lt first">
+    <h1>我的清单</h1>
+    <p class="sub">只保存在这台设备的浏览器里，不需要登录。</p>
+  </div>
+
+  <div class="seg" role="group" aria-label="清单类型" data-seg>
+    <button type="button" data-tab="saved" aria-pressed="true">想去 <span data-n="saved"></span></button>
+    <button type="button" data-tab="visited" aria-pressed="false">去过 <span data-n="visited"></span></button>
+  </div>
+
+  <p class="notice" data-shared hidden>这是朋友分享给你的清单。<button class="btn ghost" type="button" data-import>加入我的清单</button></p>
+
+  <div class="list" data-saved-list></div>
+  <p class="empty" data-saved-empty hidden>还没有餐厅。在餐厅页点“收藏”或“去过”，就会出现在这里。</p>
+
+  <div data-saved-actions hidden>
+    <button class="wide-btn" type="button" data-share-list>分享这份清单</button>
+  </div>
+  <p class="foot-note">清掉浏览器数据会一并清掉清单。分享时只会生成一个包含餐厅编号的链接。</p>
+</div>
+</main>
+
+<footer class="foot">
+  <span>食单为独立项目，与米其林、黑珍珠、50 Best 均无关联。荣誉信息以官方发布为准。</span>
+  <nav aria-label="页脚"><a href="/about/#method">数据方法</a><a href="/about/#privacy">隐私</a><a href="/about/#feedback">纠错</a></nav>
+</footer>
+
+<nav class="tabbar" aria-label="标签栏">
+  <a href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z" fill="currentColor"/></svg>发现</a>
+  <a href="/nearby/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 4L4 11l7 2 2 7z"/></svg>附近</a>
+  <a href="/saved/" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v16l-5-3.5L7 20z"/></svg>清单</a>
+</nav>
+<div class="toast" role="status" aria-live="polite" data-toast></div>
+</body>
+</html>

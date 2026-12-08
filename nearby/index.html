@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN" data-base="/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>附近的上榜餐厅 · 食单</title>
+<meta name="description" content="汇集米其林指南、黑珍珠餐厅指南、世界50佳与亚洲50佳在中国内地的评选结果，每一条荣誉都可追溯到官方出处。">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="format-detection" content="telephone=no">
+<link rel="canonical" href="https://tommyren0630.github.io/nearby/"><link rel="stylesheet" href="/assets/style.css?v=bf018671">
+<script src="/assets/app.js?v=bf018671" defer></script>
+</head>
+<body class="">
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="/">食单</a>
+    <nav aria-label="主导航">
+      <a href="/cities/">城市</a>
+      <a href="/editions/">发榜动态</a>
+      <a href="/nearby/" aria-current="page">附近</a>
+      <a href="/saved/">我的清单</a>
+      <a href="/about/">关于</a>
+    </nav>
+    <div class="search" data-search role="search">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg>
+  <label class="sr" for="q-top">搜索餐厅、城市或菜系</label>
+  <input id="q-top" type="search" placeholder="餐厅、城市、菜系或拼音" autocomplete="off" enterkeyhint="search" role="combobox" aria-autocomplete="list" aria-controls="res-top" aria-expanded="false">
+  <ul class="results" id="res-top" role="listbox" hidden data-results></ul>
+</div>
+  </div>
+</header>
+
+<main>
+<div class="wrap wide" data-nearby-page data-amap-key="" data-amap-sec="">
+  <div class="lt first">
+    <h1>附近</h1>
+    <p class="sub">选一座城市看上榜餐厅的分布，或者用你的位置按距离查找。</p>
+  </div>
+
+  <div class="nb-bar">
+    <div class="seg" role="group" aria-label="显示方式">
+      <button type="button" data-view="map" aria-pressed="true">地图</button>
+      <button type="button" data-view="list" aria-pressed="false">列表</button>
+    </div>
+    <label class="sr" for="nb-city">城市</label>
+    <select id="nb-city" class="nb-city" data-nb-city>
+      <option value="" data-near hidden>我的位置附近</option>
+      <optgroup label="城市">
+<option value="shanghai">上海（179）</option><option value="beijing">北京（117）</option><option value="hong-kong">香港（232）</option><option value="guangzhou">广州（120）</option><option value="shenzhen">深圳（66）</option><option value="chengdu">成都（87）</option><option value="hangzhou">杭州（92）</option><option value="macau">澳门（67）</option><option value="nanjing">南京（41）</option><option value="suzhou">苏州（43）</option><option value="xiamen">厦门（52）</option><option value="fuzhou">福州（36）</option><option value="changsha">长沙（35）</option><option value="tianjin">天津（27）</option><option value="taizhou">台州（30）</option><option value="wenzhou">温州（25）</option><option value="quanzhou">泉州（21）</option><option value="yangzhou">扬州（16）</option><option value="changzhou">常州（17）</option><option value="hengyang">衡阳（16）</option><option value="yiyang">益阳（11）</option><option value="ningde">宁德（10）</option><option value="chongqing">重庆（6）</option><option value="wuhan">武汉（5）</option><option value="xian">西安（5）</option><option value="ningbo">宁波（5）</option><option value="jinan">济南（3）</option><option value="wuxi">无锡（3）</option><option value="kunming">昆明（3）</option><option value="shantou">汕头（3）</option><option value="nanchang">南昌（2）</option><option value="shijiazhuang">石家庄（2）</option><option value="nantong">南通（2）</option><option value="qingdao">青岛（2）</option><option value="shunde">顺德（2）</option><option value="shenyang">沈阳（2）</option><option value="sanya">三亚（2）</option>      </optgroup>
+      <optgroup label="台湾">
+<option value="taipei">台北（157）</option><option value="taichung">台中（63）</option><option value="tainan">台南（61）</option><option value="kaohsiung">高雄（56）</option><option value="new-taipei">新北（44）</option><option value="hsinchu-city">新竹市（27）</option><option value="hsinchu-county">新竹县（27）</option>      </optgroup>
+    </select>
+    <button class="btn small" type="button" data-locate><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 4L4 11l7 2 2 7z"/></svg><span>使用我的位置</span></button>
+  </div>
+
+  <p class="notice" data-nearby-msg hidden></p>
+  <p class="nb-sum" data-nb-sum></p>
+
+  <div class="nb-map" data-nb-map>
+    <div class="nb-map-canvas" data-nb-canvas></div>
+    <div class="nb-map-off" data-nb-off hidden></div>
+  </div>
+  <div class="list" data-nearby-list hidden></div>
+
+  <p class="foot-note">只有点了“使用我的位置”才会请求定位；位置只在你的浏览器里用来计算距离，不会上传，也不会保存。目前 1822 家餐厅里有 1691 家已录入精确位置，其余在列表里标为“暂未上图”。</p>
+</div>
+</main>
+
+<footer class="foot">
+  <span>食单为独立项目，与米其林、黑珍珠、50 Best 均无关联。荣誉信息以官方发布为准。</span>
+  <nav aria-label="页脚"><a href="/about/#method">数据方法</a><a href="/about/#privacy">隐私</a><a href="/about/#feedback">纠错</a></nav>
+</footer>
+
+<nav class="tabbar" aria-label="标签栏">
+  <a href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z" fill="currentColor"/></svg>发现</a>
+  <a href="/nearby/" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 4L4 11l7 2 2 7z"/></svg>附近</a>
+  <a href="/saved/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v16l-5-3.5L7 20z"/></svg>清单</a>
+</nav>
+<div class="toast" role="status" aria-live="polite" data-toast></div>
+</body>
+</html>

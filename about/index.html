@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="zh-CN" data-base="/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>关于与数据方法 · 食单</title>
+<meta name="description" content="汇集米其林指南、黑珍珠餐厅指南、世界50佳与亚洲50佳在中国内地的评选结果，每一条荣誉都可追溯到官方出处。">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="format-detection" content="telephone=no">
+<link rel="canonical" href="https://tommyren0630.github.io/about/"><link rel="stylesheet" href="/assets/style.css?v=bf018671">
+<script src="/assets/app.js?v=bf018671" defer></script>
+</head>
+<body class="">
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="/">食单</a>
+    <nav aria-label="主导航">
+      <a href="/cities/">城市</a>
+      <a href="/editions/">发榜动态</a>
+      <a href="/nearby/">附近</a>
+      <a href="/saved/">我的清单</a>
+      <a href="/about/" aria-current="page">关于</a>
+    </nav>
+    <div class="search" data-search role="search">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg>
+  <label class="sr" for="q-top">搜索餐厅、城市或菜系</label>
+  <input id="q-top" type="search" placeholder="餐厅、城市、菜系或拼音" autocomplete="off" enterkeyhint="search" role="combobox" aria-autocomplete="list" aria-controls="res-top" aria-expanded="false">
+  <ul class="results" id="res-top" role="listbox" hidden data-results></ul>
+</div>
+  </div>
+</header>
+
+<main>
+<div class="wrap prose">
+  <div class="lt">
+    <a class="back" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>发现</a>
+    <h1>关于食单</h1>
+    <p class="sub">汇集米其林指南、黑珍珠餐厅指南、世界50佳与亚洲50佳在中国内地的评选结果，每一条荣誉都可追溯到官方出处。</p>
+  </div>
+
+  <h2 id="what">这是什么</h2>
+  <p>想找一家靠谱的好餐厅时，米其林、黑珍珠、50佳各有各的名单，分散在不同网站，版次和城市也不统一。食单把这些名单放在一起，按城市和荣誉整理好，并标明每条荣誉来自哪一版、哪个页面。</p>
+  <p>食单免费使用，没有广告，不需要注册。</p>
+
+  <h2 id="method">数据方法</h2>
+  <p>每条荣誉都对应一个具体版次和一个出处链接，优先使用各机构的官方网站。没能核实的信息宁可空着，也不会猜。例如官方没有公布中文名的餐厅，就只显示官方英文名。</p>
+  <p>城市页默认按“荣誉层级”排序。层级取一家餐厅现行荣誉里最高的一项：</p>
+  <ol>
+<li>第 1 层：米其林三星、黑珍珠三钻、世界50佳 1–50</li><li>第 2 层：米其林二星、黑珍珠二钻、亚洲50佳 1–50、世界50佳 51–100</li><li>第 3 层：米其林一星、黑珍珠一钻、亚洲50佳 51–100</li><li>第 4 层：米其林必比登推介</li><li>第 5 层：米其林入选餐厅</li>  </ol>
+  <p>同一层级里，被更多机构认可的排在前面，然后按该榜内的名次或星级，最后按名称拼音。这个顺序只是为了方便浏览，并不代表食单认为不同榜单可以直接换算。</p>
+  <p><b>多榜共识</b>：一家餐厅的现行荣誉来自两个及以上不同机构。</p>
+  <p><b>现行荣誉</b>：每个机构覆盖该城市的最新一版里的结果。</p>
+  <p><b>延伸榜</b>：世界50佳和亚洲50佳每年还会公布第 51–100 名，本站收录并标注为“延伸榜”。</p>
+  <p><b>版次与年份</b>：米其林的版次名通常比发布年份晚一年，比如“2027 北京天津”版是 2026 年 10 月发布的。本站的履历按版次名标注年份。</p>
+  <p><b>升降与移出</b>：只和同一机构覆盖同一城市的上一版比较。只有两个版次都已完整录入时，才会显示“移出”，避免把“还没录”误当成“掉榜”。</p>
+
+  <h2 id="coverage">收录进度</h2>
+  <ul>
+    <li>米其林指南 2027 福建（福州、厦门、泉州、宁德）：已收录 113 家，未录全。<small>今天刚发布，官网餐厅列表还在更新：发布时公布 134 家，官网现列出 113 家，已全部收录（星级 11、必比登 73、入选 29）。官网更新后再补齐。</small></li>
+    <li>米其林指南 2027 湖南（长沙、衡阳、益阳）：已收录 61 家，已录全。<small>已按官网列表收录全部 61 家（星级 4、必比登 35、入选 22）。</small></li>
+    <li>世界50佳餐厅 2026（中国内地）：已收录 9 家，已录全。<small>已收录 1–100 名中的全部中国餐厅：内地 5 家、香港 3 家、澳门 1 家。</small></li>
+    <li>米其林指南 2027 北京天津（北京、天津）：已收录 133 家，未录全。<small>发布时公布 134 家；官网餐厅列表（访问于 2026-12-07）现列出 133 家，已全部收录（星级 33、必比登 48、入选 52）。少的餐厅可能已闭店或被移出，待逐家核实。其中北京一星官方文章写 26 家，官网列表只列出 25 家。</small></li>
+    <li>米其林指南 2027 成都（成都）：已收录 82 家，未录全。<small>发布时公布 84 家；官网餐厅列表（访问于 2026-12-07）现列出 82 家，已全部收录（星级 15、必比登 32、入选 35）。少的餐厅可能已闭店或被移出，待逐家核实。</small></li>
+    <li>米其林指南 2026 广州深圳（广州、深圳）：已收录 173 家，未录全。<small>发布时公布 176 家；官网餐厅列表（访问于 2026-12-07）现列出 173 家，已全部收录（星级 26、必比登 72、入选 75）。少的餐厅可能已闭店或被移出，待逐家核实。</small></li>
+    <li>米其林指南 2026 台湾（台北、台中、台南、高雄、新北、新竹市、新竹县）：已收录 434 家，已录全。<small>官方公布 434 家（台北 156、台中 63、台南 61、高雄 56、新北 44、新竹县 27、新竹市 27），已按官网列表全部收录。</small></li>
+    <li>米其林指南 2026 沪苏浙（上海、南京、苏州、扬州、常州、杭州、温州、台州）：已收录 406 家，未录全。<small>发布时公布 409 家；官网餐厅列表（访问于 2026-12-07）现列出 405 家，已全部收录（星级 77、必比登 162、入选 167）。少的餐厅可能已闭店或被移出，待逐家核实。另据官方发布文章补录 102 House（二星），官网列表已不再列出该店。</small></li>
+    <li>亚洲50佳餐厅 2026（中国内地）：已收录 29 家，已录全。<small>已收录 1–100 名中的全部中国餐厅：内地 13 家、香港 10 家、澳门 2 家、台湾 4 家。</small></li>
+    <li>黑珍珠餐厅指南 2026 港澳台（香港、澳门、台北）：已收录 63 家，未录全。<small>官方公布这一榜共 7 城 135 家（含新加坡、东京、曼谷、首尔），没有公布各城家数。本站只收中国的香港、澳门、台北：官网上榜餐厅列表（访问于 2026-12-07）列出 63 家（香港 38、澳门 20、台北 5；三钻 3、二钻 15、一钻 45），已全部收录。官网这一榜合计列出 133 家，比公布少 2 家，少在哪座城市待核实。</small></li>
+    <li>米其林指南 2026 香港澳门（香港、澳门）：已收录 290 家，未录全。<small>发布时公布 278 家（香港 219、澳门 59）；官网餐厅列表（访问于 2026-12-07）现列出 290 家（香港 227、澳门 63），已全部收录：星级 98 家与发布时一致，必比登 82 家（少 1 家），入选 110 家（多 13 家，多为发布后官网陆续增补的入选餐厅）。差异待逐家核实。</small></li>
+    <li>黑珍珠餐厅指南 2026（上海、北京、广州、深圳、成都、杭州、南京、苏州、厦门、福州、长沙、天津、台州、温州、泉州、扬州、常州、重庆、武汉、西安、宁波、济南、无锡、昆明、汕头、南昌、石家庄、南通、青岛、顺德、沈阳、三亚）：已收录 263 家，已录全。<small>官方公布中国内地 32 城 263 家（三钻 6、二钻 25、一钻 232），已全部收录：其中 260 家来自官网上榜餐厅列表（访问于 2026-12-07），另 3 家官网列表已不再列出、据当地媒体报道补录（利苑酒家华熙国际店、无味舒食环岛路店、吴·现代潮菜汕头店）。官网现显示二钻 26 家，比发布时多 1 家，原因待核实。</small></li>
+  </ul>
+
+  <h2 id="sources">出处</h2>
+  <ul>
+    <li><a href="https://guide.michelin.com/en/article/michelin-guide-ceremony/michelin-guide-fujian-2027" target="_blank" rel="noopener">MICHELIN Guide Fujian 2027: Four New One-MICHELIN-Starred Restaurants Join the Selection</a> <small>米其林指南官网 · 访问于 2026 年 12 月 7 日</small></li>
+    <li><a href="https://guide.michelin.com/en/article/michelin-guide-ceremony/michelin-guide-hunan-2027" target="_blank" rel="noopener">The MICHELIN Guide Unveils Its First Hunan Restaurant Selection in China</a> <small>米其林指南官网 · 访问于 2026 年 12 月 7 日</small></li>
+    <li><a href="https://www.the50.com/list/1-50" target="_blank" rel="noopener">The World&#39;s 50 Best Restaurants 2026（1–100）</a> <small>50 Best 官网 · 访问于 2026 年 12 月 7 日</small></li>
+    <li><a href="https://guide.michelin.com/en/article/michelin-guide-ceremony/michelin-guide-beijing-tianjin-2027" target="_blank" rel="noopener">MICHELIN Guide Beijing &amp; Tianjin 2027: New Stars and Tianjin&#39;s Debut</a> <small>米其林指南官网 · 访问于 2026 年 12 月 7 日</small></li>
+    <li><a href="https://guide.michelin.com/en/article/michelin-guide-ceremony/michelin-stars-chengdu-2027" target="_blank" rel="noopener">First Three-Star Restaurant Debuts in the MICHELIN Guide Chengdu 2027 Selection</a> <small>米其林指南官网 · 访问于 2026 年 12 月 7 日</small></li>
+    <li><a href="https://guide.michelin.com/en/article/michelin-guide-ceremony/michelin-stars-guangzhou-shenzhen-2026" target="_blank" rel="noopener">Shenzhen Makes Its Debut in the MICHELIN Guide Guangzhou &amp; Shenzhen 2026 Selection</a> <small>米其林指南官网 · 访问于 2026 年 12 月 7 日</small></li>
+    <li><a href="https://guide.michelin.com/tw/zh_TW/article/michelin-guide-ceremony/michelin-stars-taiwan-2026" target="_blank" rel="noopener">《臺灣米其林指南 2026》完整名單揭曉</a> <small>米其林指南官网 · 访问于 2026 年 12 月 7 日</small></li>
+    <li><a href="https://guide.michelin.com/en/article/michelin-guide-ceremony/michelin-guide-shanghai-jiangsu-zhejiang" target="_blank" rel="noopener">MICHELIN Guide Launches Its First Regional Edition for Shanghai, Jiangsu and Zhejiang</a> <small>米其林指南官网 · 访问于 2026 年 12 月 7 日</small></li>
+    <li><a href="https://www.the50.com/asia/en/list/1-50" target="_blank" rel="noopener">Asia&#39;s 50 Best Restaurants 2026（1–100）</a> <small>50 Best 官网 · 访问于 2026 年 12 月 7 日</small></li>
+    <li><a href="https://blackpearl.meituan.com/home/zh/home/1" target="_blank" rel="noopener">「2026黑珍珠」中國港澳台及海外地區榜單出爐 7城135家餐廳入選</a> <small>香港商报 · 访问于 2026 年 12 月 7 日</small></li>
+    <li><a href="https://guide.michelin.com/hk/zh_HK/article/michelin-guide-ceremony/hong-kong-and-macau-full-selection-release-2026" target="_blank" rel="noopener">第 18 屆《香港澳門米芝蓮指南》公布完整名單</a> <small>米其林指南官网 · 访问于 2026 年 12 月 7 日</small></li>
+    <li><a href="https://blackpearl.meituan.com/home/zh/home/1" target="_blank" rel="noopener">7家升钻！46家新上榜！2026黑珍珠餐厅指南正式发布！</a> <small>美团 · 访问于 2026 年 12 月 7 日</small></li>
+  </ul>
+  <p>每家餐厅页面的“出处”一栏，会链接到这家餐厅对应的官方页面。</p>
+
+  <h2 id="price">人均价格</h2>
+  <p>餐厅卡片和餐厅页上的人均价格只用有出处的数字，目前来自黑珍珠餐厅指南官网，按页面当时显示的金额和币种记录，并注明访问日期。1822 家餐厅里有 323 家有价格，其余标为“暂无价格”。米其林只公布价格符号（例如 ¥¥¥），没有对应金额，所以不用来分档。</p>
+  <p>城市页的“人均价格”筛选按人民币分为四档：200 元及以下、超过 200 至 500 元、超过 500 至 1,000 元、超过 1,000 元。没有价格的餐厅只在“人均不限”里出现。来源用港币、澳门元或新台币标价时，展示仍用原币种，分档时按下面的汇率折成人民币。</p>
+  <ul>
+<li>1 港币（HKD）≈ 0.8562 元人民币，<a href="https://www.boc.cn/sourcedb/whpj/" target="_blank" rel="noopener">中国银行外汇牌价（中行折算价）</a> 2026 年 12 月 8 日，北京时间 05:30 发布；100 港币折 85.62 元</li><li>1 澳门元（MOP）≈ 0.8308 元人民币，<a href="https://www.boc.cn/sourcedb/whpj/" target="_blank" rel="noopener">中国银行外汇牌价（中行折算价）</a> 2026 年 12 月 8 日，北京时间 05:30 发布；100 澳门元折 83.08 元</li><li>1 新台币（TWD）≈ 0.2017 元人民币，<a href="https://www.boc.cn/sourcedb/whpj/" target="_blank" rel="noopener">中国银行外汇牌价（中行折算价）</a> 2026 年 12 月 8 日，北京时间 05:30 发布；100 新台币折 20.17 元</li>  </ul>
+
+  <h2 id="photos">城市照片</h2>
+  <p>城市卡片上的照片来自 Unsplash 和维基共享资源（Wikimedia Commons），按各自的授权使用，本站只做了裁切和压缩。照片仅用于展示城市，与所列餐厅无关。</p>
+  <ul class="credits">
+    <li>上海：<a href="https://unsplash.com/photos/oV9hp8wXkPE" target="_blank" rel="noopener">Freeman Zhou</a> / Unsplash · <a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash License</a> <small>The Bund, Shanghai</small></li>
+    <li>北京：<a href="https://unsplash.com/photos/L7B3VHgOoVM" target="_blank" rel="noopener">Zixi Zhou</a> / Unsplash · <a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash License</a> <small>故宫角楼, Dongcheng, Beijing</small></li>
+    <li>香港：<a href="https://unsplash.com/photos/65TVScFhejc" target="_blank" rel="noopener">K ZHAO</a> / Unsplash · <a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash License</a> <small>Hong Kong</small></li>
+    <li>广州：<a href="https://unsplash.com/photos/86R5UDwvq_0" target="_blank" rel="noopener">SnowyAlex</a> / Unsplash · <a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash License</a> <small>广州大学城, Panyu, Guangzhou</small></li>
+    <li>深圳：<a href="https://unsplash.com/photos/wSKzq2XqztA" target="_blank" rel="noopener">T Y</a> / Unsplash · <a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash License</a> <small>Shenzhen Bay Park, Nanshan, Shenzhen</small></li>
+    <li>成都：<a href="https://unsplash.com/photos/FopsGUPSvr8" target="_blank" rel="noopener">Li Zim</a> / Unsplash · <a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash License</a> <small>安顺廊桥, 成都</small></li>
+    <li>杭州：<a href="https://unsplash.com/photos/u2s8gtUFMZ8" target="_blank" rel="noopener">Mingrui Han</a> / Unsplash · <a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash License</a> <small>West Lake, Hangzhou</small></li>
+    <li>澳门：<a href="https://unsplash.com/photos/qR9JKwEt2dI" target="_blank" rel="noopener">Stephan HK</a> / Unsplash · <a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash License</a> <small>Ruins of Saint Paul&#39;s, Macao</small></li>
+    <li>南京：<a href="https://unsplash.com/photos/QxExGCMQDqU" target="_blank" rel="noopener">Junyao Yang</a> / Unsplash · <a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash License</a> <small>Zijin Mountain, Xuanwu, Nanjing</small></li>
+    <li>苏州：<a href="https://unsplash.com/photos/AaoThlKUHq0" target="_blank" rel="noopener">Jean Carlo Emer</a> / Unsplash · <a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash License</a> <small>Suzhou, Jiangsu</small></li>
+    <li>厦门：<a href="https://unsplash.com/photos/XjHNLadzEjY" target="_blank" rel="noopener">Letian Zhang</a> / Unsplash · <a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash License</a> <small>Xiamen, Fujian, China</small></li>
+    <li>福州：<a href="https://unsplash.com/photos/BZNWcwaUTrQ" target="_blank" rel="noopener">Kilian Murphy</a> / Unsplash · <a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash License</a> <small>Fuzhou, Fujian, China</small></li>
+    <li>长沙：<a href="https://unsplash.com/photos/KRL3Bhzs1IA" target="_blank" rel="noopener">Vincent Tint</a> / Unsplash · <a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash License</a> <small>Changsha</small></li>
+    <li>天津：<a href="https://unsplash.com/photos/kpAfLPhJeO4" target="_blank" rel="noopener">Willem Chan</a> / Unsplash · <a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash License</a> <small>中国天津市河北区天津之眼</small></li>
+    <li>台州：<a href="https://unsplash.com/photos/v32R8pObQdg" target="_blank" rel="noopener">JinHui CHEN</a> / Unsplash · <a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash License</a> <small>石塘, Wenling, Taizhou, Zhejiang</small></li>
+    <li>温州：<a href="https://unsplash.com/photos/BA5opjDxHu4" target="_blank" rel="noopener">Texco Kwok</a> / Unsplash · <a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash License</a> <small>芙蓉镇, Yueqing, Wenzhou, Zhejiang</small></li>
+    <li>泉州：<a href="https://unsplash.com/photos/A6ZnRBp8YLo" target="_blank" rel="noopener">Marko Sun</a> / Unsplash · <a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash License</a> <small>Quanzhou, Fujian, China</small></li>
+    <li>扬州：<a href="https://unsplash.com/photos/4B9-J012peY" target="_blank" rel="noopener">Yi Wei</a> / Unsplash · <a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash License</a> <small>Yangzhou, Jiangsu, China</small></li>
+    <li>常州：<a href="https://commons.wikimedia.org/wiki/File:Tianning_Temple_in_Changzhou.jpg" target="_blank" rel="noopener">Synyan</a> / Wikimedia Commons · <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a> <small>天宁寺, Changzhou</small></li>
+    <li>衡阳：<a href="https://unsplash.com/photos/9ojYxdfrFKs" target="_blank" rel="noopener">wudan3551</a> / Unsplash · <a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash License</a> <small>Hengyang, Hunan, China</small></li>
+    <li>益阳：<a href="https://commons.wikimedia.org/wiki/File:Mount_Mingdeng_in_Xiushan_Town_of_Taojiang_County,_Yiyang,_Hunan,_picture2.jpg" target="_blank" rel="noopener">Huangdan2060</a> / Wikimedia Commons · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a> <small>明灯山, Taojiang, Yiyang</small></li>
+    <li>宁德：<a href="https://unsplash.com/photos/onMbe4FKF5c" target="_blank" rel="noopener">Qoi Ng</a> / Unsplash · <a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash License</a> <small>Xiapu, Ningde, Fujian, China</small></li>
+    <li>重庆：<a href="https://unsplash.com/photos/TCJjobPFBkU" target="_blank" rel="noopener">Filippo Cesarini</a> / Unsplash · <a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash License</a> <small>Chongqing</small></li>
+    <li>武汉：<a href="https://unsplash.com/photos/wgfwYOg_Plo" target="_blank" rel="noopener">Bingqi Huang</a> / Unsplash · <a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash License</a> <small>Wuhan, Hubei, China</small></li>
+    <li>西安：<a href="https://unsplash.com/photos/VdXrn-3ucpI" target="_blank" rel="noopener">Bao Menglong</a> / Unsplash · <a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash License</a> <small>Xi&#39;an bell tower</small></li>
+    <li>宁波：<a href="https://unsplash.com/photos/BwNCwbp99oU" target="_blank" rel="noopener">Yilei (Jerry) Bao</a> / Unsplash · <a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash License</a> <small>Ningbo, China</small></li>
+    <li>济南：<a href="https://unsplash.com/photos/_oXVcpFlIo8" target="_blank" rel="noopener">Xu Ge</a> / Unsplash · <a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash License</a> <small>珍珠泉, Jinan, China</small></li>
+    <li>无锡：<a href="https://unsplash.com/photos/5vsldTinU5U" target="_blank" rel="noopener">Jerry Wang</a> / Unsplash · <a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash License</a> <small>Wuxi, Jiangsu</small></li>
+    <li>昆明：<a href="https://unsplash.com/photos/jfVspR-4rvw" target="_blank" rel="noopener">Yihan Wang</a> / Unsplash · <a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash License</a> <small>Wuhua District, Kunming, Yunnan, China</small></li>
+    <li>汕头：<a href="https://unsplash.com/photos/kj3D05q79PI" target="_blank" rel="noopener">Man Wild</a> / Unsplash · <a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash License</a> <small>汕头, Guangdong, China</small></li>
+    <li>南昌：<a href="https://unsplash.com/photos/uTWN4z9n9wo" target="_blank" rel="noopener">Henry Chen</a> / Unsplash · <a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash License</a> <small>Nanchang, Jiangxi, China</small></li>
+    <li>石家庄：<a href="https://commons.wikimedia.org/wiki/File:Tianning_Temple,_Zhengding_1.jpg" target="_blank" rel="noopener">E2568</a> / Wikimedia Commons · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a> <small>天宁寺, Zhengding, Shijiazhuang</small></li>
+    <li>南通：<a href="https://commons.wikimedia.org/wiki/File:Nantong_skyline_flanking_the_Hao_River.jpg" target="_blank" rel="noopener">Dolly442</a> / Wikimedia Commons · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a> <small>濠河, Nantong</small></li>
+    <li>青岛：<a href="https://unsplash.com/photos/ybxIZX5hPL4" target="_blank" rel="noopener">Xiaolin Zhang</a> / Unsplash · <a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash License</a> <small>Xin Hao mountain, Qingdao</small></li>
+    <li>顺德：<a href="https://unsplash.com/photos/z-Dl1Hj95_8" target="_blank" rel="noopener">SnowyAlex</a> / Unsplash · <a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash License</a> <small>顺峰山公园</small></li>
+    <li>沈阳：<a href="https://unsplash.com/photos/acadDfjTnBM" target="_blank" rel="noopener">Hat Trick</a> / Unsplash · <a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash License</a> <small>Shenyang, Liaoning, China</small></li>
+    <li>三亚：<a href="https://unsplash.com/photos/k9t3aBxuc08" target="_blank" rel="noopener">krzhck</a> / Unsplash · <a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash License</a> <small>Sanya, Hainan, China</small></li>
+    <li>台北：<a href="https://unsplash.com/photos/au3CYbd7vCU" target="_blank" rel="noopener">Thomas Tucker</a> / Unsplash · <a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash License</a> <small>Taipei City, Taiwan</small></li>
+    <li>台湾：<a href="https://unsplash.com/photos/UDv1n0xIpU8" target="_blank" rel="noopener">Y K</a> / Unsplash · <a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash License</a> <small>Jiufen, Taiwan</small></li>
+  </ul>
+
+  <h2 id="restaurant-photos">餐厅照片</h2>
+  <p>餐厅照片只用来源和授权明确的实拍图，目前全部来自维基共享资源（Wikimedia Commons）的自由授权照片：确认拍的是这家店（同名不同分店按拍摄位置分别核对）后才会使用。本站只做了裁切和压缩，每张照片在餐厅页注明作者和授权。找不到合适照片的餐厅显示“暂无照片”。</p>
+  <ul class="credits">
+    <li><a href="/r/nanxiang-steamed-bun-city-god-temple-shanghai/">南翔馒头店</a>（上海）：<a href="https://commons.wikimedia.org/wiki/File:Nanxiang_mantou_dian_by_Matt%27s_Life.jpg" target="_blank" rel="noopener">Matt&#39;s Life</a> / Wikimedia Commons · <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener">CC BY 2.0</a></li>
+    <li><a href="/r/amber/">Amber</a>（香港）：<a href="https://commons.wikimedia.org/wiki/File:Amber_Restaurant_2.JPG" target="_blank" rel="noopener">Theorb</a> / Wikimedia Commons · <a href="https://commons.wikimedia.org/wiki/File:Amber_Restaurant_2.JPG" target="_blank" rel="noopener">公有领域</a></li>
+    <li><a href="/r/caprice/">Caprice</a>（香港）：<a href="https://commons.wikimedia.org/wiki/File:Caprice_Restaurant.JPG" target="_blank" rel="noopener">Theorb</a> / Wikimedia Commons · <a href="https://commons.wikimedia.org/wiki/File:Caprice_Restaurant.JPG" target="_blank" rel="noopener">公有领域</a></li>
+    <li><a href="/r/forum/">富临饭店</a>（香港）：<a href="https://commons.wikimedia.org/wiki/File:Forum_Restaurant_(20190127182317).jpg" target="_blank" rel="noopener">N509FZ</a> / Wikimedia Commons · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
+    <li><a href="/r/fook-lam-moon-wan-chai/">福临门 (湾仔)</a>（香港）：<a href="https://commons.wikimedia.org/wiki/File:Fook_Lam_Moon_night_view_201511.jpg" target="_blank" rel="noopener">Wpcpey</a> / Wikimedia Commons · <a href="https://creativecommons.org/licenses/by/3.0" target="_blank" rel="noopener">CC BY 3.0</a></li>
+    <li><a href="/r/kau-kee/">九记</a>（香港）：<a href="https://commons.wikimedia.org/wiki/File:HK_KauKeeRestaurant.JPG" target="_blank" rel="noopener">Chong Fat</a> / Wikimedia Commons · <a href="https://commons.wikimedia.org/wiki/File:HK_KauKeeRestaurant.JPG" target="_blank" rel="noopener">公有领域</a></li>
+    <li><a href="/r/l-atelier-de-joel-robuchon-hong-kong/">L&#39;Atelier de Joël Robuchon</a>（香港）：<a href="https://commons.wikimedia.org/wiki/File:Atelier_Jo%C3%ABl_Robuchon_in_Hong_Kong.JPG" target="_blank" rel="noopener">Ohconfucius</a> / Wikimedia Commons · <a href="https://creativecommons.org/licenses/by/3.0" target="_blank" rel="noopener">CC BY 3.0</a></li>
+    <li><a href="/r/ying-jee-club/">营致会馆</a>（香港）：<a href="https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_Connaught_Road_%E7%9B%88%E7%BD%AE%E5%A4%A7%E5%BB%88_Nexxus_Building_%E7%87%9F%E8%87%B4%E6%9C%83%E9%A4%A8_Ying_Jee_Club_January_2025_R12S.jpg" target="_blank" rel="noopener">ZEWIA dumlwp TELEAM</a> / Wikimedia Commons · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 1.0</a></li>
+    <li><a href="/r/silks-house/">晶华轩</a>（台北）：<a href="https://commons.wikimedia.org/wiki/File:Silks_House_Taipei_-_April_2021_-_AV4A6847_(51212321380).jpg" target="_blank" rel="noopener">City Foodsters</a> / Wikimedia Commons · <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener">CC BY 2.0</a></li>
+    <li><a href="/r/beiyuan-cuisine-guangzhou/">北园</a>（广州）：<a href="https://commons.wikimedia.org/wiki/File:Beiyuan_Restaurant_Garden-1.jpg" target="_blank" rel="noopener">古海岸遗址</a> / Wikimedia Commons · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
+  </ul>
+
+  <h2 id="rights">版权与声明</h2>
+  <p>食单是独立项目，与米其林、黑珍珠餐厅指南（美团）、The World's 50 Best Restaurants、Asia's 50 Best Restaurants 及其主办方均无关联，也未获其授权或认可。各机构名称和标志归其所有者。</p>
+  <p>本站只整理“哪家餐厅在哪一版获得了什么荣誉”和人均价格这类事实信息，不转载各机构的评语、介绍、图片或标志。城市照片的作者、原始链接与授权集中列在上方“城市照片”。荣誉以官方发布为准，营业时间和是否营业请以餐厅为准。</p>
+
+  <h2 id="privacy">隐私</h2>
+  <p>本站没有账号系统，不收集个人信息。“想去”和“去过”清单只保存在你自己的浏览器里。“附近”功能使用的位置只在你的浏览器里计算距离，不会发送到服务器。</p>
+
+  <h2 id="feedback">纠错</h2>
+  <p>纠错通道即将开放。</p>
+</div>
+</main>
+
+<footer class="foot">
+  <span>食单为独立项目，与米其林、黑珍珠、50 Best 均无关联。荣誉信息以官方发布为准。</span>
+  <nav aria-label="页脚"><a href="/about/#method">数据方法</a><a href="/about/#privacy">隐私</a><a href="/about/#feedback">纠错</a></nav>
+</footer>
+
+<nav class="tabbar" aria-label="标签栏">
+  <a href="/" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z" fill="currentColor"/></svg>发现</a>
+  <a href="/nearby/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 4L4 11l7 2 2 7z"/></svg>附近</a>
+  <a href="/saved/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v16l-5-3.5L7 20z"/></svg>清单</a>
+</nav>
+<div class="toast" role="status" aria-live="polite" data-toast></div>
+</body>
+</html>
