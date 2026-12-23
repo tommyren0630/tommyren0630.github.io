@@ -435,7 +435,7 @@ window.ShidanMap = (function () {
         var was = old[q.kind + q.n];
         if (was) { q.el = was.el; delete old[q.kind + q.n]; }
         else { q.el = document.createElement('span'); q.el.innerHTML = '<em>' + esc(q.n) + '</em>'; marksEl.insertBefore(q.el, marksEl.firstChild); }
-        q.el.className = 'nm ' + q.kind + (q.a == null ? '' : ' road');
+        q.el.className = 'smap-name ' + q.kind + (q.a == null ? '' : ' road');
         if (q.a != null) { // 路名顺着路写；路快竖起来时改成一个字一个字往下写
           var a = Math.atan(Math.tan(q.a)), up = Math.abs(a) > 1.05 && /[\u3400-\u9fff]/.test(q.n);
           if (up) { q.el.className += ' up'; a += a > 0 ? -Math.PI / 2 : Math.PI / 2; }
