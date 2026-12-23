@@ -38,12 +38,16 @@
   }
 
   /* ---------- 本地清单 ---------- */
+  var aliases = JSON.parse(document.documentElement.getAttribute('data-aliases') || '{}');
   var store = {
     key: function (kind) { return 'shidan.' + kind; },
     get: function (kind) {
       try {
         var v = JSON.parse(localStorage.getItem(store.key(kind)) || '[]');
-        return Array.isArray(v) ? v : [];
+        if (!Array.isArray(v)) return [];
+        return Array.from(new Set(v.map(function (id) {
+          return Object.prototype.hasOwnProperty.call(aliases, id) ? aliases[id] : id;
+        })));
       } catch (e) { return []; }
     },
     set: function (kind, ids) {
@@ -263,6 +267,11 @@
   var NO_COORDS = '餐厅的精确坐标还在录入中，暂时没法按距离查找。可以先按城市浏览。';
 
   /* ---------- 城市页：筛选、菜系、排序 ---------- */
+  function priceCompare(x, y, order) {
+    if (!x || !y) return Number(!x) - Number(!y);
+    return order === 'price-asc' ? x - y : y - x;
+  }
+
   function initCityFilters() {
     var wrap = $('[data-rows]');
     if (!wrap) return;
@@ -286,7 +295,7 @@
       var h = new URLSearchParams(location.hash.slice(1));
       if (h.get('f') && chips.some(function (c) { return c.getAttribute('data-chip') === h.get('f'); })) state.f = h.get('f');
       if (h.get('c') && cuisineSel && $('option[value="' + CSS.escape(h.get('c')) + '"]', cuisineSel)) state.c = h.get('c');
-      if (h.get('s') === 'name') state.s = 'name';
+      if (['name', 'price-asc', 'price-desc'].includes(h.get('s'))) state.s = h.get('s');
       if (/^[123]$/.test(h.get('l') || '') && LEVEL_ATTR[state.f]) state.l = h.get('l');
       if (/^[1-4]$/.test(h.get('p') || '')) state.p = h.get('p');
       if (h.get('v') === 'map' && showMap) state.v = 'map';
@@ -295,7 +304,7 @@
       var h = new URLSearchParams();
       if (state.f !== 'all') h.set('f', state.f);
       if (state.c) h.set('c', state.c);
-      if (state.s === 'name') h.set('s', 'name');
+      if (['name', 'price-asc', 'price-desc'].includes(state.s)) h.set('s', state.s);
       if (state.l) h.set('l', state.l);
       if (state.p) h.set('p', state.p);
       if (state.v === 'map') h.set('v', 'map');
@@ -319,6 +328,10 @@
         if (ok) shown++;
       });
       var sorted = rows.slice().sort(function (a, b) {
+        if (state.s === 'price-asc' || state.s === 'price-desc') {
+          var x = a.getAttribute('data-cny'), y = b.getAttribute('data-cny');
+          return priceCompare(x, y, state.s) || a._order - b._order;
+        }
         if (state.s === 'name') return a.getAttribute('data-pinyin').localeCompare(b.getAttribute('data-pinyin'));
         if (state.s === 'distance') return (a._dist == null ? Infinity : a._dist) - (b._dist == null ? Infinity : b._dist) || a._order - b._order;
         return a._order - b._order;
@@ -502,8 +515,15 @@
     return loadAMap.p;
   }
 
-  // 站内坐标统一是 GCJ-02（高德用）；OpenStreetMap 用 WGS-84，画之前换回去（反算误差在 1 米以内）
-  function toWgs(lat, lng) { var g = geo.toGcj(lat, lng); return [lat * 2 - g[0], lng * 2 - g[1]]; }
+  // 和 shidan/geo.py 使用相同的三次迭代，将站内 GCJ-02 转回 OpenStreetMap 的 WGS-84。
+  function toWgs(lat, lng) {
+    var y = lat, x = lng;
+    for (var i = 0; i < 3; i++) {
+      var g = geo.toGcj(y, x);
+      y += lat - g[0]; x += lng - g[1];
+    }
+    return [y, x];
+  }
 
   function pinHTML(p) { return '<span class="pin ' + esc(p.s || '') + (p.hl ? ' hl' : '') + '"></span>'; }
 
@@ -872,6 +892,7 @@
     var canvas = $('[data-nb-canvas]', page);
     var off = $('[data-nb-off]', page);
     var citySel = $('[data-nb-city]', page);
+    var sortSel = $('[data-nb-sort]', page);
     var nearOpt = $('option[data-near]', citySel);
     var views = $$('[data-view]', page);
     var chips = $$('[data-nb-f]', page);
@@ -880,6 +901,7 @@
 
     function say(text) { msg.textContent = text; msg.hidden = !text; }
     function pass(r) {
+      if (r.inactive || r.closed) return false;
       if (state.f === 'all') return true;
       var f = r.f || [];
       if (state.f === 'fifty') return f.indexOf('w50b') !== -1 || f.indexOf('a50b') !== -1;
@@ -889,12 +911,14 @@
     function readHash() {
       var h = new URLSearchParams(location.hash.slice(1));
       if (h.get('v') === 'list') state.view = 'list';
+      if (['price-asc', 'price-desc'].includes(h.get('s'))) sortSel.value = h.get('s');
       if (h.get('city') && $('option[value="' + CSS.escape(h.get('city')) + '"]', citySel)) state.city = h.get('city');
       if (h.get('f') && chips.some(function (c) { return c.getAttribute('data-nb-f') === h.get('f'); })) state.f = h.get('f');
     }
     function writeHash() {
       var h = new URLSearchParams();
       if (state.view === 'list') h.set('v', 'list');
+      if (sortSel.value) h.set('s', sortSel.value);
       if (state.city && !state.here) h.set('city', state.city);
       if (state.f !== 'all') h.set('f', state.f);
       var s = h.toString();
@@ -926,6 +950,9 @@
     }
 
     function renderList(items) {
+      if (sortSel.value) items.sort(function (a, b) {
+        return priceCompare(a.r.cents, b.r.cents, sortSel.value);
+      });
       listEl.innerHTML = items.length ? items.map(function (x) {
         return rowHTML(x.r, x.d != null ? geo.fmt(x.d) : '', x.r.lat == null ? '暂未上图' : '');
       }).join('') : '<p class="empty">没有符合条件的餐厅。</p>';
@@ -945,6 +972,8 @@
       chips.forEach(function (c) { c.setAttribute('aria-pressed', c.getAttribute('data-nb-f') === state.f ? 'true' : 'false'); });
       mapBox.hidden = state.view !== 'map';
       listEl.hidden = state.view !== 'list';
+      sortSel.hidden = listEl.hidden;
+      sortSel.options[0].textContent = state.here ? '按距离' : '按荣誉层级';
       nearOpt.hidden = !state.here;
       citySel.value = state.here ? '' : state.city;
       if (!all) return;
@@ -961,6 +990,7 @@
     chips.forEach(function (c) {
       c.addEventListener('click', function () { state.f = c.getAttribute('data-nb-f'); render(); });
     });
+    sortSel.addEventListener('change', render);
     citySel.addEventListener('change', function () {
       if (!citySel.value) return;
       state.city = citySel.value;

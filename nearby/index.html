@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" data-base="/">
+<html lang="zh-CN" data-base="/" data-aliases='{"fu-1088": "fu-1088-shanghai", "xin-rong-ji-nanyang-road-shanghai": "the-house-of-rong-shanghai"}'>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -8,8 +8,8 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta name="format-detection" content="telephone=no">
-<link rel="canonical" href="https://tommyren0630.github.io/nearby/"><link rel="stylesheet" href="/assets/style.css?v=17715431">
-<script src="/assets/app.js?v=17715431" defer></script>
+<link rel="canonical" href="https://tommyren0630.github.io/nearby/"><link rel="stylesheet" href="/assets/style.css?v=3e72bb29">
+<script src="/assets/app.js?v=3e72bb29" defer></script>
 </head>
 <body class="">
 <header class="top">
@@ -47,7 +47,7 @@
     <select id="nb-city" class="nb-city" data-nb-city>
       <option value="" data-near hidden>我的位置附近</option>
       <optgroup label="城市">
-<option value="shanghai">上海（179）</option><option value="beijing">北京（117）</option><option value="hong-kong">香港（232）</option><option value="guangzhou">广州（120）</option><option value="shenzhen">深圳（66）</option><option value="chengdu">成都（87）</option><option value="hangzhou">杭州（92）</option><option value="macau">澳门（67）</option><option value="nanjing">南京（41）</option><option value="suzhou">苏州（43）</option><option value="xiamen">厦门（52）</option><option value="fuzhou">福州（36）</option><option value="changsha">长沙（35）</option><option value="tianjin">天津（27）</option><option value="taizhou">台州（30）</option><option value="wenzhou">温州（25）</option><option value="quanzhou">泉州（21）</option><option value="yangzhou">扬州（16）</option><option value="changzhou">常州（17）</option><option value="hengyang">衡阳（16）</option><option value="yiyang">益阳（11）</option><option value="ningde">宁德（10）</option><option value="chongqing">重庆（6）</option><option value="wuhan">武汉（5）</option><option value="xian">西安（5）</option><option value="ningbo">宁波（5）</option><option value="jinan">济南（3）</option><option value="wuxi">无锡（3）</option><option value="kunming">昆明（3）</option><option value="shantou">汕头（3）</option><option value="nanchang">南昌（2）</option><option value="shijiazhuang">石家庄（2）</option><option value="nantong">南通（2）</option><option value="qingdao">青岛（2）</option><option value="shunde">顺德（2）</option><option value="shenyang">沈阳（2）</option><option value="sanya">三亚（2）</option>      </optgroup>
+<option value="shanghai">上海（177）</option><option value="beijing">北京（116）</option><option value="hong-kong">香港（233）</option><option value="guangzhou">广州（122）</option><option value="shenzhen">深圳（66）</option><option value="chengdu">成都（89）</option><option value="hangzhou">杭州（92）</option><option value="macau">澳门（67）</option><option value="nanjing">南京（41）</option><option value="suzhou">苏州（43）</option><option value="xiamen">厦门（58）</option><option value="fuzhou">福州（42）</option><option value="changsha">长沙（35）</option><option value="tianjin">天津（27）</option><option value="taizhou">台州（30）</option><option value="wenzhou">温州（25）</option><option value="quanzhou">泉州（25）</option><option value="yangzhou">扬州（16）</option><option value="changzhou">常州（17）</option><option value="hengyang">衡阳（16）</option><option value="yiyang">益阳（11）</option><option value="ningde">宁德（15）</option><option value="chongqing">重庆（6）</option><option value="wuhan">武汉（5）</option><option value="xian">西安（5）</option><option value="ningbo">宁波（5）</option><option value="jinan">济南（3）</option><option value="wuxi">无锡（3）</option><option value="kunming">昆明（3）</option><option value="shantou">汕头（3）</option><option value="nanchang">南昌（2）</option><option value="shijiazhuang">石家庄（2）</option><option value="nantong">南通（2）</option><option value="qingdao">青岛（2）</option><option value="shunde">顺德（2）</option><option value="shenyang">沈阳（2）</option><option value="sanya">三亚（2）</option>      </optgroup>
       <optgroup label="台湾">
 <option value="taipei">台北（157）</option><option value="taichung">台中（63）</option><option value="tainan">台南（61）</option><option value="kaohsiung">高雄（56）</option><option value="new-taipei">新北（44）</option><option value="hsinchu-city">新竹市（27）</option><option value="hsinchu-county">新竹县（27）</option>      </optgroup>
     </select>
@@ -66,6 +66,11 @@
 
   <p class="notice" data-nearby-msg hidden></p>
   <p class="nb-sum" data-nb-sum></p>
+  <select class="nb-city" data-nb-sort aria-label="列表排序" hidden>
+    <option value="">默认排序</option>
+    <option value="price-asc">人均从低到高</option>
+    <option value="price-desc">人均从高到低</option>
+  </select>
 
   <div class="nb-map" data-nb-map>
     <div class="nb-map-canvas" data-nb-canvas></div>
@@ -74,7 +79,7 @@
   <div class="map-legend" aria-label="图例"><span><i class="pin michelin"></i>米其林星级</span><span><i class="pin bib"></i>必比登</span><span><i class="pin blackpearl"></i>黑珍珠</span><span><i class="pin fifty"></i>50佳</span><span><i class="pin selected"></i>米其林入选</span></div>
   <div class="list" data-nearby-list hidden></div>
 
-  <p class="foot-note">只有点了“使用我的位置”才会请求定位；位置只在你的浏览器里用来计算距离，不会上传，也不会保存。目前 1822 家餐厅里有 1714 家已录入精确位置，其余在列表里标为“暂未上图”。</p>
+  <p class="foot-note">只有点了“使用我的位置”才会请求定位；位置只在你的浏览器里用来计算距离，不会上传，也不会保存。目前 1845 家餐厅里有 1736 家已录入精确位置，其余在列表里标为“暂未上图”。</p>
 </div>
 </main>
 
