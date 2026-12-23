@@ -621,6 +621,16 @@ main { padding-bottom: 48px; }
 .d-price b { margin-right: 10px; font-size: 38px; line-height: 46px; font-weight: 700; letter-spacing: -0.5px; color: var(--label); font-variant-numeric: tabular-nums; }
 .d-addr { display: flex; gap: 8px; margin: 6px 0 0; font-size: 16px; line-height: 23px; }
 .d-addr svg { flex: none; width: 20px; height: 20px; margin-top: 1px; color: var(--label-2); }
+.d-hours { margin: 10px 0 0; font-size: 15px; line-height: 22px; }
+.d-hours summary { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; cursor: pointer; list-style: none; }
+.d-hours summary::-webkit-details-marker { display: none; }
+.d-hours summary span { color: var(--label-2); }
+.d-hours summary svg { width: 14px; height: 14px; color: var(--label-2); margin-left: auto; }
+.d-hours[open] summary svg { transform: rotate(90deg); }
+.d-hours dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 16px; margin: 8px 0; }
+.d-hours dt { color: var(--label-2); }
+.d-hours dd { margin: 0; font-variant-numeric: tabular-nums; }
+.d-hours > a { font-size: 12px; color: var(--label-2); text-decoration: underline; }
 .detail .act { height: 72px; background: var(--fill-2); font-size: 15px; gap: 5px; }
 .detail .act svg { width: 22px; height: 22px; }
 .detail .act.primary { color: var(--label); }
