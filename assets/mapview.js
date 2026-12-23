@@ -24,7 +24,7 @@ window.ShidanMapView = function (el, o) {
   function start() {
     if (start.done) return;
     start.done = true;
-    M.make(mapEl, { onTap: tap, onIdle: idle }, function (m) {
+    M.make(mapEl, { onTap: tap, onIdle: idle, onSize: pads }, function (m) {
       map = m;
       pads();
       todo.splice(0).forEach(function (fn) { fn(m); });
@@ -38,7 +38,7 @@ window.ShidanMapView = function (el, o) {
 
   /* ---------- 地图停下来：数一数这一片有几家，记住镜头（从餐厅页返回时还在原处） ---------- */
   function idle() {
-    if (!on || !map) return;
+    if (!on || !map || !map.sized()) return; // 还没有尺寸时镜头是空的，记下来的话返回时就会跳到没有餐厅的地方
     var was = inside;
     inside = map.inView();
     paintHead();

@@ -245,7 +245,8 @@ window.ShidanMap = (function () {
     var W = 0, H = 0, box = null, cx = 0.5, cy = 0.4, z = 11;       // 镜头：中心（0 到 1 的世界坐标）和缩放级别
     var pad = { top: 0, right: 0, bottom: 0, left: 0 };             // 四边被筛选条、卡片挡住的宽度
     var pts = [], byId = {}, shown = [], selected = null, me = null, meEl = null;
-    var levels = [], names = [], raf = 0, idleTimer = 0, nameTimer = 0, anim = null, waitingFit = null;
+    var levels = [], names = [], raf = 0, idleTimer = 0, nameTimer = 0, anim = null;
+    var waiting = [], home = null; // 地图还没有尺寸时先排队的动作；最近一次对准的镜头（用户碰过地图就作废）
     var DPR = window.devicePixelRatio || 1, SHARP = Math.min(2.5, Math.max(1.5, DPR)); // 画布精度；再高肉眼看不出，手机内存吃不消
     var mx = 0.5, my = 0.4, mz = -1, laid = { x: 0, y: 0, z: -1, t: 0 };
 
@@ -264,7 +265,7 @@ window.ShidanMap = (function () {
     function frame(now) {
       raf = 0;
       if (!W && !measure()) return;
-      if (waitingFit) { var f = waitingFit; waitingFit = null; f(); }
+      ready();
       if (anim) step(now);
       var moving = anim || fingers() || idleTimer;
       drawTiles(!moving);
@@ -499,7 +500,7 @@ window.ShidanMap = (function () {
     function mark(x, y) { var now = performance.now(); trail.push([now, x, y]); while (trail.length > 2 && now - trail[0][0] > 90) trail.shift(); }
     function two() { var k = Object.keys(ptrs), a = ptrs[k[0]], b = ptrs[k[1]]; return { d: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, x: (a[0] + b[0]) / 2, y: (a[1] + b[1]) / 2 }; }
     el.addEventListener('pointerdown', function (e) {
-      if (!e.target.closest('.smap-attr')) tuck();
+      if (!e.target.closest('.smap-attr')) { tuck(); home = null; }
       if (e.target.closest('.smap-zoom, .smap-attr') || (e.pointerType === 'mouse' && e.button)) return;
       if (o.small && e.pointerType === 'touch') return;
       measure();
@@ -586,6 +587,7 @@ window.ShidanMap = (function () {
     window.addEventListener('pointercancel', lift);
     el.addEventListener('wheel', function (e) {
       tuck();
+      home = null;
       e.preventDefault();
       measure();
       anim = null;
@@ -601,12 +603,20 @@ window.ShidanMap = (function () {
       else if (mk && !e.detail && o.onTap) o.onTap(mk._p.id); // 键盘回车；手指和鼠标在 lift 里处理
     });
     if (DARK.addEventListener) DARK.addEventListener('change', function () { levels.forEach(drop); levels = []; schedule(); });
-    if (window.ResizeObserver) new ResizeObserver(function () { if (measure()) touched(); }).observe(el);
-    else window.addEventListener('resize', function () { if (measure()) touched(); });
+    function resized() {
+      if (!measure()) return;
+      if (o.onSize) o.onSize();
+      if (home) home(); // 还没碰过地图：按新的大小重新对准
+      touched();
+    }
+    if (window.ResizeObserver) new ResizeObserver(resized).observe(el);
+    else window.addEventListener('resize', resized);
 
     // ----- 给外面用的 -----
     function centre(x, y, nz) { var s = size(nz); return [x + (pad.right - pad.left) / 2 / s, y + (pad.bottom - pad.top) / 2 / s]; }
-    function whenSized(fn) { if (W || measure()) fn(); else waitingFit = fn; }
+    function ready() { waiting.splice(0).forEach(function (fn) { fn(); }); }
+    function whenSized(fn) { if (W || measure()) { ready(); fn(); } else waiting.push(fn); } // 页面在后台打开时尺寸是 0，等有了尺寸再按顺序做
+    this.sized = function () { return W > 0; };
     this.setPoints = function (list) {
       var keep = {};
       list.forEach(function (p) { keep[p.id] = p; if (!p.w) p.w = norm(geo.toWgs(p.lat, p.lng)); });
@@ -626,25 +636,26 @@ window.ShidanMap = (function () {
     this.select = function (id) { selected = id; layout(); schedule(); };
     this.setPad = function (p) { pad = p; };
     this.view = function () { var c = unnorm(cx, cy), g = geo.toGcj(c[0], c[1]); return { lat: +g[0].toFixed(6), lng: +g[1].toFixed(6), z: +z.toFixed(2) }; };
-    this.jump = function (v) { whenSized(function () { var c = norm(geo.toWgs(v.lat, v.lng)); moveTo(c[0], c[1], v.z, 0); }); };
-    this.fly = function (lat, lng, nz) { whenSized(function () { var w = norm(geo.toWgs(lat, lng)), q = clampZ(nz || z), c = centre(w[0], w[1], q); moveTo(c[0], c[1], q, 420); }); };
+    this.jump = function (v) { whenSized(function () { home = null; var c = norm(geo.toWgs(v.lat, v.lng)); moveTo(c[0], c[1], v.z, 0); }); };
+    this.fly = function (lat, lng, nz) { whenSized(function () { home = null; var w = norm(geo.toWgs(lat, lng)), q = clampZ(nz || z), c = centre(w[0], w[1], q); moveTo(c[0], c[1], q, 420); }); };
     this.fit = function (list, maxZ, smooth) {
       if (!list.length) return;
-      whenSized(function () {
+      whenSized(function () { aim(smooth); home = function () { aim(false); }; });
+      function aim(smooth) {
         var x0 = 1, x1 = 0, y0 = 1, y1 = 0;
         list.forEach(function (p) { var w = p.w || norm(geo.toWgs(p.lat, p.lng)); x0 = Math.min(x0, w[0]); x1 = Math.max(x1, w[0]); y0 = Math.min(y0, w[1]); y1 = Math.max(y1, w[1]); });
         var w = Math.max(60, W - pad.left - pad.right - 56), h = Math.max(60, H - pad.top - pad.bottom - 56);
         var nz = Math.min(maxZ || 16, Math.log2(Math.min(w / Math.max(x1 - x0, 1e-9), h / Math.max(y1 - y0, 1e-9)) / 256));
         var c = centre((x0 + x1) / 2, (y0 + y1) / 2, nz);
         moveTo(c[0], c[1], nz, smooth ? 420 : 0);
-      });
+      }
     };
     this.reveal = function (id) { // 选中的店被挡住或在屏幕外，才把地图挪过去
       var p = byId[id], s = size(z);
       if (!p || !W) return;
       var a = px(p), l = pad.left + 56, r = W - pad.right - 56, t = pad.top + 34, b = H - pad.bottom - (a[0] > W - 125 ? 124 : 52); // 右下角还有“回到我的位置”按钮，要让开
       var dx = a[0] < l ? a[0] - l : a[0] > r ? a[0] - r : 0, dy = a[1] < t ? a[1] - t : a[1] > b ? a[1] - b : 0;
-      if (dx || dy) moveTo(cx + dx / s, cy + dy / s, z, 320);
+      if (dx || dy) { home = null; moveTo(cx + dx / s, cy + dy / s, z, 320); }
     };
     this.inView = function () {
       if (!W) return [];
@@ -709,6 +720,7 @@ window.ShidanMap = (function () {
     };
     this.select = function (id) { selected = id; layout(); };
     this.setPad = function (p) { pad = p; };
+    this.sized = function () { return true; };
     this.view = function () { var c = map.getCenter(); return { lat: +c.lat.toFixed(6), lng: +c.lng.toFixed(6), z: +map.getZoom().toFixed(2) }; };
     this.jump = function (v) { map.setZoomAndCenter(v.z, [v.lng, v.lat], true); };
     this.fly = function (lat, lng, z) { map.setZoomAndCenter(z || map.getZoom(), [lng, lat]); };
