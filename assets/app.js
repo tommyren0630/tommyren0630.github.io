@@ -1080,10 +1080,16 @@
         window.scrollTo(0, 0);
         initSaveButtons(main);
         initShareButtons(main);
+        initMatrix(main);
       }, function () { say('数据暂时加载不了，请稍后再试。'); });
     }
     window.addEventListener('hashchange', show);
     show();
+  }
+
+  /* 历年荣誉表年份太多时，先停在最近几年，往左滑看更早的 */
+  function initMatrix(root) {
+    $$('[data-end]', root).forEach(function (box) { box.scrollLeft = box.scrollWidth; });
   }
 
   /* ---------- 启动 ---------- */
@@ -1098,6 +1104,7 @@
     initNearbyPage();
     initRestaurantMap();
     initStrips();
+    initMatrix();
     initRestaurantShell();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
