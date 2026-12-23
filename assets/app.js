@@ -1,5 +1,5 @@
 /* 食单前端的公共部分：读数据、收藏与打卡、分享、纠错、返回、餐厅行。无依赖；不开 JS 也能看全部内容。
-   其他脚本：search.js 搜索，hours.js 营业状态，lists.js 城市页筛选和附近，map.js 地图，visits.js 打卡统计，archive.js 美食档案。
+   其他脚本：search.js 搜索，hours.js 营业状态，lists.js 城市页筛选和附近，map.js 地图，basemap.js 画底图，mapview.js 全屏地图，visits.js 打卡统计，archive.js 美食档案。
    它们都从 window.Shidan 取用这里的函数。 */
 (function () {
   'use strict';
@@ -131,17 +131,17 @@
   }
   function paintSaveButtons() { $$('[data-save]').forEach(paintSaveButton); }  // 餐厅页右上角和下面各有一个收藏按钮，一起更新
 
-  function initSaveButtons() {
-    $$('[data-save]').forEach(function (btn) {
-      paintSaveButton(btn);
-      btn.addEventListener('click', function () {
-        var id = btn.getAttribute('data-save');
-        if (btn.getAttribute('data-kind') === 'visited') { openVisit(id, btn.getAttribute('data-name'), paintSaveButtons); return; }
-        var added = store.toggleSaved(id);
-        if (added === null) { toast(CANT_SAVE); return; }
-        paintSaveButtons();
-        toast(added ? '已加入心愿清单' : '已从心愿清单移除');
-      });
+  function initSaveButtons() { // 地图卡片上的收藏按钮是后来才画出来的，所以统一在这里接
+    paintSaveButtons();
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-save]');
+      if (!btn) return;
+      var id = btn.getAttribute('data-save');
+      if (btn.getAttribute('data-kind') === 'visited') { openVisit(id, btn.getAttribute('data-name'), paintSaveButtons); return; }
+      var added = store.toggleSaved(id);
+      if (added === null) { toast(CANT_SAVE); return; }
+      paintSaveButtons();
+      toast(added ? '已加入心愿清单' : '已从心愿清单移除');
     });
   }
 
@@ -292,7 +292,7 @@
   window.Shidan = {
     BASE: BASE, $: $, $$: $$, esc: esc, CHEV: CHEV, aliases: aliases, getData: getData, toast: toast, store: store, CANT_SAVE: CANT_SAVE, share: share, copy: copy,
     openVisit: openVisit, openSheet: openSheet, closeSheet: closeSheet, starsHTML: starsHTML,
-    url: url, meta: meta, priceHTML: priceHTML, tagsHTML: tagsHTML, thumbHTML: thumbHTML, rowHTML: rowHTML, paintHours: paintHours,
+    url: url, meta: meta, priceHTML: priceHTML, tagsHTML: tagsHTML, thumbHTML: thumbHTML, rowHTML: rowHTML, paintHours: paintHours, paintSaveButtons: paintSaveButtons,
     setHash: setHash, remember: remember, recall: recall, restoreScroll: restoreScroll
   };
 

@@ -1,5 +1,5 @@
 /* 我的美食档案：主页和六个子页面（打卡记录、城市进度、地图、心愿清单、年度报告、备份），都在 /saved/ 这一个页面里，按网址里的 # 切换。
-   记录只在浏览器里。统计和备份的算法在 visits.js，存储、打卡弹窗在 app.js，地图在 map.js。 */
+   记录只在浏览器里。统计和备份的算法在 visits.js，存储、打卡弹窗在 app.js，地图在 map.js 和 mapview.js。 */
 (function () {
   'use strict';
 
@@ -35,6 +35,7 @@
     var changed = next !== view;
     view = next;
     $$('[data-view]', page).forEach(function (el) { el.hidden = el.getAttribute('data-view') !== view; });
+    if (map && view !== 'map') map.show(false);
     render();
     if (first || !changed) return;
     window.scrollTo(0, view === 'home' ? scrolls.home || 0 : 0);
@@ -151,27 +152,18 @@
 
   /* ---------- 地图 ---------- */
   function drawMap() {
-    var visits = V.stats(store.visits(), byId).visits;
-    var saved = known(store.saved()).map(function (id) { return { id: id }; });
-    var list = mapKind === 'visited' ? visits : saved;
+    var list = mapKind === 'visited' ? V.stats(store.visits(), byId).visits : known(store.saved()).map(function (id) { return { id: id }; });
     $$('[data-map-k]', page).forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-map-k') === mapKind ? 'true' : 'false'); });
     var pts = list.filter(function (v) { return byId[v.id].lat != null; }).map(function (v) {
-      var p = ShidanMap.litePoint(byId[v.id]);
-      if (mapKind === 'visited') {
-        p.html = p.html.replace('<span class="tags">', '<span class="pop-v">' + V.monthText(v.d) + (v.r ? ' <span class="stars" role="img" aria-label="' + v.r + ' 星">' + S.starsHTML(v.r) + '</span>' : '') + '</span><span class="tags">');
-      }
-      return p;
+      return ShidanMap.litePoint(byId[v.id], mapKind === 'saved' ? '' : '<span class="pop-v">' + V.monthText(v.d) +
+        (v.r ? ' <span class="stars" role="img" aria-label="' + v.r + ' 星">' + S.starsHTML(v.r) + '</span>' : '') + '</span>');
     });
-    var word = mapKind === 'visited' ? '打卡' : '想去', off = list.length - pts.length, seen = {};
-    list.forEach(function (v) { seen[byId[v.id].ci] = 1; });
-    put('[data-map-sum]', !list.length ? (mapKind === 'visited' ? '还没有打卡记录。' : '心愿清单还是空的。')
-      : word + ' ' + list.length + ' 家，分布在 ' + Object.keys(seen).length + ' 座城市' + (off ? '。其中 ' + off + ' 家没有坐标，不在图上' : ''));
-    show('[data-map-box]', pts.length > 0);
-    if (!pts.length) return;
-    if (!map) map = ShidanMap.make($('[data-map-canvas]', page));
+    if (!map) map = ShidanMapView($('[data-map-view]', page), { top: $('[data-filters]', page), what: mapKind === 'saved' ? '想去的餐厅' : '去过的餐厅' });
+    map.show(true);
     var key = mapKind + JSON.stringify(list);
-    if (key !== mapDrawn) { mapDrawn = key; map.set(pts, { maxZoom: 15 }); }
-    map.refresh();
+    if (key === mapDrawn) return;
+    mapDrawn = key;
+    map.set(pts, { fit: pts, empty: list.length ? '这几家餐厅还没有精确位置，暂时不能上图' : mapKind === 'visited' ? '还没有打卡记录' : '心愿清单还是空的' });
   }
   $$('[data-map-k]', page).forEach(function (b) {
     b.addEventListener('click', function () { mapKind = b.getAttribute('data-map-k'); drawMap(); });

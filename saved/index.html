@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" data-base="/" data-v="53ecdc00" data-aliases='{"fu-1088": "fu-1088-shanghai", "xin-rong-ji-nanyang-road-shanghai": "the-house-of-rong-shanghai"}'>
+<html lang="zh-CN" data-base="/" data-v="f08f95ff" data-aliases='{"fu-1088": "fu-1088-shanghai", "xin-rong-ji-nanyang-road-shanghai": "the-house-of-rong-shanghai"}'>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -18,13 +18,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/icon.png" type="image/png">
 <link rel="apple-touch-icon" href="/assets/icon.png">
-<link rel="stylesheet" href="/assets/style.css?v=53ecdc00">
-<script src="/assets/visits.js?v=53ecdc00" defer></script>
-<script src="/assets/hours.js?v=53ecdc00" defer></script>
-<script src="/assets/app.js?v=53ecdc00" defer></script>
-<script src="/assets/search.js?v=53ecdc00" defer></script>
-<script src="/assets/map.js?v=53ecdc00" defer></script>
-<script src="/assets/archive.js?v=53ecdc00" defer></script></head>
+<link rel="stylesheet" href="/assets/style.css?v=f08f95ff">
+<script src="/assets/visits.js?v=f08f95ff" defer></script>
+<script src="/assets/hours.js?v=f08f95ff" defer></script>
+<script src="/assets/app.js?v=f08f95ff" defer></script>
+<script src="/assets/search.js?v=f08f95ff" defer></script>
+<script src="/assets/map.js?v=f08f95ff" defer></script>
+<script src="/assets/mapview.js?v=f08f95ff" defer></script>
+<script src="/assets/archive.js?v=f08f95ff" defer></script></head>
 <body class="">
 <header class="top">
   <div class="top-in">
@@ -157,14 +158,15 @@
   </div>
 
   <div data-view="map" hidden>
-    <div class="a-top"><a class="back" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>美食档案</a><h1 tabindex="-1">我的美食地图</h1></div>
+    <h1 class="sr" tabindex="-1">我的美食地图</h1>
+    <div class="filters one" data-filters>
+    <a class="map-back" href="#" aria-label="回到美食档案"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
     <div class="seg" role="group" aria-label="地图上显示">
       <button type="button" data-map-k="visited" aria-pressed="true">去过</button>
       <button type="button" data-map-k="saved" aria-pressed="false">想去</button>
     </div>
-    <p class="nb-sum" data-map-sum aria-live="polite"></p>
-    <div class="map-box" data-map-box><div class="map-canvas" data-map-canvas></div></div>
-    <div class="map-legend" aria-label="图例"><span><i class="pin michelin"></i>米其林星级</span><span><i class="pin bib"></i>必比登</span><span><i class="pin blackpearl"></i>黑珍珠</span><span><i class="pin fifty"></i>50佳</span><span><i class="pin selected"></i>米其林入选</span></div>
+    </div>
+    <div data-map-view hidden></div>
   </div>
 
   <div data-view="wish" hidden>

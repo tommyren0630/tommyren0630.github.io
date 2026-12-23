@@ -1,8 +1,8 @@
-/* 地图：坐标换算、标记和卡片、OpenStreetMap 底图（自己画瓦片，不依赖别的库）；在 config/site.json 填了高德 key 就改用高德地图。
-   城市、附近、餐厅、美食档案页用。对外只用 ShidanMap 里的几个函数。 */
+/* 地图：坐标换算、手势、标记和地名怎么摆。底图是矢量的，由 basemap.js 按屏幕精度现画；在 config/site.json 填了高德 key 就改用高德地图。
+   餐厅页的小地图直接在这里建；城市、附近、美食档案的全屏地图（底部卡片、列表）在 mapview.js。 */
 window.ShidanMap = (function () {
   'use strict';
-  var S = window.Shidan, $ = S.$, esc = S.esc;
+  var S = window.Shidan, $ = S.$, esc = S.esc, SELF = (document.currentScript || {}).src || '';
 
   /* ---------- 坐标：站内一律是 GCJ-02（国内地图），浏览器定位和 OpenStreetMap 用 WGS-84 ---------- */
   var geo = (function () {
@@ -51,52 +51,616 @@ window.ShidanMap = (function () {
     return { toGcj: toGcj, toWgs: toWgs, meters: meters, fmt: fmt };
   })();
 
-  function pinHTML(p) { return '<span class="pin ' + esc(p.s || '') + (p.hl ? ' hl' : '') + '"></span>'; }
-
-  // 地图上的一个点：{ id, lat, lng（GCJ-02）, s（颜色：michelin/bib/blackpearl/fifty/selected）, n（店名）, u（链接）, html（点开后的卡片）, hl（当前这家） }
-  function litePoint(r) {
-    return { id: r.id, lat: r.lat, lng: r.lng, s: (r.t && r.t[0] && r.t[0].s) || '', n: r.n, u: S.url(r), html: popupHTML(r) };
+  /* ---------- 地图上的一个点 ----------
+     { id, lat, lng（GCJ-02）, s（颜色：michelin/bib/blackpearl/fifty/selected）, b（牌子上的字：★★、◆、50佳、必比登、入选）, n（店名）, u（链接）, off（闭店等，不给导航）, gps（港澳台：Apple 地图要用 GPS 坐标）, card()（底部卡片）, row()（列表里的一行） } */
+  function badge(style, text) {
+    var marks = /^[★◆]+/.exec(text || '');
+    return marks ? marks[0] : style === 'fifty' ? '50佳' : style === 'bib' ? '必比登' : '入选';
   }
-  function popupHTML(r) {
-    return '<div class="pop"><b>' + esc(r.n) + '</b><span>' + esc(S.meta(r)) + '</span><span>' + S.priceHTML(r) + '</span>' +
-      '<span class="tags">' + S.tagsHTML(r) + '</span><a href="' + esc(S.url(r)) + '">查看详情' + S.CHEV + '</a></div>';
+  // 荣誉层级，和 config/levels.json 一致：三星三钻 1、二星二钻 2、一星一钻 3、50佳排在它们后面、必比登 4、入选 5。同级时米其林在前
+  function tier(t) {
+    var marks = /^[★◆]+/.exec(t[1] || '');
+    return marks ? 4 - marks[0].length : t[0] === 'fifty' ? 3.5 : t[0] === 'bib' ? 4 : 5;
+  }
+  /* 牌子上写哪份荣誉：平时写最高的那份；只看某个榜单时写那个榜单的（筛黑珍珠就写 ◆） */
+  function dress(p, filter) {
+    var want = { 'michelin-star': 'michelin', w50b: 'fifty', a50b: 'fifty', 'w50b|a50b': 'fifty' }[filter] || filter;
+    var t = p.tags.filter(function (x) { return x[0] === want; })[0] || p.tags.slice().sort(function (a, b) { return tier(a) - tier(b); })[0] || ['', ''], b = badge(t[0], t[1]);
+    if (p.b !== b && p.el) p.el.firstChild.textContent = b;
+    p.s = t[0]; p.b = b; p.k = tier(t); p.nw = null;
+    return p;
+  }
+  function litePoint(r, note) {
+    return dress({
+      tags: (r.t || []).map(function (t) { return [t.s, t.x]; }),
+      id: r.id, lat: r.lat, lng: r.lng, n: r.n, u: S.url(r), ci: r.ci, off: !r.on, gps: !!r.g,
+      row: function (extra) { return S.rowHTML(r, extra); },
+      card: function () { return cardHTML(S.url(r), S.thumbHTML(r), r.n, esc(S.meta(r)), S.priceHTML(r), S.tagsHTML(r), note); }
+    });
   }
   // 城市页：直接用页面上的餐厅行生成点
   function rowPoint(a) {
-    var tags = $('.tags', a), first = tags && tags.firstElementChild;
-    var n = $('.row-n', a).textContent;
-    return {
+    var tags = $('.tags', a);
+    return dress({
+      tags: S.$$('.tag', a).map(function (t) { return [t.className.replace(/\btag\b/, '').trim(), t.textContent]; }),
       id: a.getAttribute('data-id'), lat: parseFloat(a.getAttribute('data-lat')), lng: parseFloat(a.getAttribute('data-lng')),
-      s: first ? first.className.replace(/\btag\b/, '').trim() : '', n: n, u: a.getAttribute('href'),
-      html: '<div class="pop"><b>' + esc(n) + '</b><span>' + esc($('.row-m', a).textContent.trim()) + '</span><span>' + $('.row-p', a).innerHTML + '</span>' +
-        (tags ? '<span class="tags">' + tags.innerHTML + '</span>' : '') +
-        '<a href="' + esc(a.getAttribute('href')) + '">查看详情' + S.CHEV + '</a></div>',
+      n: $('.row-n', a).textContent, u: a.getAttribute('href'), gps: a.hasAttribute('data-gps'),
+      row: function () { var el = a.cloneNode(true); el.hidden = false; el.removeAttribute('data-row'); return el.outerHTML; },
+      card: function () { return cardHTML(a.getAttribute('href'), $('.thumb', a).outerHTML, $('.row-n', a).textContent, $('.row-m', a).innerHTML, $('.row-p', a).innerHTML, tags ? tags.innerHTML : ''); }
+    });
+  }
+  function cardHTML(url, thumb, name, meta, price, tags, note) {
+    return '<a class="mv-card-a" href="' + esc(url) + '">' + thumb + '<span class="row-b"><span class="row-n">' + esc(name) + '</span><span class="row-m">' + meta + '</span>' +
+      '<span class="row-p">' + price + '</span>' + (note || (tags ? '<span class="tags">' + tags + '</span>' : '')) + '</span></a>'; // 有打卡日期和评分时就不再写荣誉标签，牌子上已经有了
+  }
+
+  /* 第一次打开时镜头对准哪里：离中心最近的三分之二。偏远的（例如上海的崇明）点还在，缩小就能看到 */
+  function core(pts) {
+    if (pts.length < 8) return pts;
+    function middle(k) { return pts.map(function (p) { return p[k]; }).sort(function (a, b) { return a - b; })[pts.length >> 1]; }
+    var lat = middle('lat'), lng = middle('lng');
+    return pts.map(function (p) { return [geo.meters(lat, lng, p.lat, p.lng), p]; }).sort(function (a, b) { return a[0] - b[0]; })
+      .slice(0, Math.ceil(pts.length * 0.66)).map(function (x) { return x[1]; });
+  }
+
+  /* ---------- 标记怎么摆：所有榜单、所有城市同一个标准 ----------
+     每家店都是“牌子 + 店名”；地方不够就变成同样大小的圆点，放大后再变回牌子。荣誉高的先占位置，但一块牌子最多盖住两家店，再多就让出来画圆点；也不能盖住荣誉比自己高的店。
+     list：[{ p, x, y }]，x、y 是屏幕上的位置，荣誉高的排在前面。结果写在 p.m：0 不画（压在牌子底下，或和别家几乎重合），1 圆点，2 牌子加店名。
+     返回占用的格子 [x0, y0, x1, y1, …]，地名要让开。 */
+  var CLOSE = 17, COVER = 2, SAME = 5; // 放大到 17 级，所有的店都画出来；牌子最多盖住几家；相距几个像素以内算重合
+  function textWidth(s, wide, thin) {
+    var w = 0;
+    for (var i = 0; i < s.length; i++) w += s.charCodeAt(i) > 0x24ff ? wide : thin;
+    return w;
+  }
+  function free(boxes, x0, y0, x1, y1) {
+    for (var j = 0; j < boxes.length; j += 4) if (x0 < boxes[j + 2] && x1 > boxes[j] && y0 < boxes[j + 3] && y1 > boxes[j + 1]) return false;
+    return true;
+  }
+  function place(list, z, selected) {
+    var boxes = [], tags = [], dots = [], j;
+    function under(o, q) { // q 是不是压在 o 的牌子或店名底下
+      var dx = Math.abs(q.x - o.x), dy = q.y - o.y;
+      return dy > -14 && dy < 31 && dx < (dy < 14 ? o.p.bw / 2 + 2 : o.p.nw / 2 + 3);
+    }
+    function same(o, q) { return Math.abs(q.x - o.x) < SAME && Math.abs(q.y - o.y) < SAME; }
+    function label(o) {
+      var p = o.p, n = 0;
+      if (p.nw == null) { p.nw = Math.min(104, textWidth(p.n, 12, 7)); p.bw = textWidth(p.b, 12, 8) + 18; }
+      var w = Math.max(p.nw, p.bw) / 2 + 3;
+      if (p.id !== selected) {
+        if (!free(boxes, o.x - w, o.y - 14, o.x + w, o.y + 31)) return;
+        if (z < CLOSE) for (j = 0; j < list.length; j++) if (under(o, list[j]) && (list[j].p.k < p.k || (!same(o, list[j]) && ++n > COVER))) return;
+      }
+      boxes.push(o.x - w, o.y - 14, o.x + w, o.y + 31);
+      tags.push(o);
+      p.m = 2;
+    }
+    list.forEach(function (o) { o.p.m = 0; if (o.p.id === selected) label(o); });
+    list.forEach(function (o) { if (!o.p.m) label(o); });
+    list.forEach(function (o) {
+      if (o.p.m || (z < CLOSE && (tags.some(function (t) { return under(t, o); }) || dots.some(function (d) { return same(d, o); })))) return;
+      o.p.m = 1;
+      dots.push(o);
+    });
+    dots.forEach(function (d) { boxes.push(d.x - 9, d.y - 9, d.x + 9, d.y + 9); });
+    return boxes;
+  }
+
+  /* ---------- 地名和路名：只留认路用得上的几个 ----------
+     list：[{ n, c（种类）, k（级别，越小越大）, x, y, a（路的方向）, l（路有多长，像素） }]；taken 是标记占用的格子。返回要写出来的那几个。 */
+  var SHOWN = { city: [3, 12.2], district: [9.6, 14.6], town: [10.8, 15.2], suburb: [12.6, 19], quarter: [12.6, 19], neighbourhood: [13.2, 19], village: [13.2, 19],
+    primary: [15.2, 19], motorway: [15.2, 19], secondary: [15.6, 19], tertiary: [16.4, 19], minor: [17, 19] };
+  var KINDS = Object.keys(SHOWN);
+  function pickNames(list, z, taken, W, H) {
+    var out = [], seen = {}, left = Math.min(16, Math.round(W * H / 34000)), roads = Math.min(8, Math.round(W * H / 60000)); // 手机一屏大约 8 个地名、5 个路名
+    list.forEach(function (o) { o.kind = o.c === 'city' && o.k > 10 ? 'district' : o.c; });
+    list.filter(function (o) { var r = SHOWN[o.kind]; return r && z >= r[0] && z < r[1]; })
+      .sort(function (a, b) { return KINDS.indexOf(a.kind) - KINDS.indexOf(b.kind) || (a.a == null ? a.k - b.k : b.l - a.l); })
+      .forEach(function (o) {
+        var road = o.a != null, w = textWidth(o.n, 12.5, 7.5), inside = o.x > 0 && o.x < W && o.y > 0 && o.y < H;
+        if (seen[o.n] || (inside && (road ? roads : left) < 1) || (road && o.l < w * 1.4)) return;
+        var hx = road ? Math.abs(Math.cos(o.a)) * w / 2 + 8 : w / 2 + 2, hy = road ? Math.abs(Math.sin(o.a)) * w / 2 + 8 : 9;
+        if (!free(taken, o.x - hx, o.y - hy, o.x + hx, o.y + hy)) return;
+        if (!out.every(function (q) { return Math.abs(q.x - o.x) > hx + q.hx + 26 || Math.abs(q.y - o.y) > hy + q.hy + 22; })) return;
+        o.hx = hx; o.hy = hy;
+        seen[o.n] = 1;
+        if (inside) { if (road) roads--; else left--; }
+        out.push(o);
+      });
+    return out;
+  }
+  // 同一栋楼里的几家店坐标一样，放大后围成一圈摆开，不然永远点不到下面那几家
+  function spread(pts) {
+    var spots = {};
+    pts.forEach(function (p) {
+      var k = p.lat.toFixed(4) + ',' + p.lng.toFixed(4);
+      p.dx = p.dy = 0;
+      (spots[k] = spots[k] || []).push(p);
+    });
+    Object.keys(spots).forEach(function (k) {
+      var g = spots[k], r = Math.max(26, g.length * 6);
+      if (g.length > 1) g.forEach(function (p, i) { var a = 2 * Math.PI * i / g.length; p.dx = r * Math.sin(a); p.dy = -r * Math.cos(a); });
+    });
+  }
+  function markHTML(p) { return '<i>' + esc(p.b || '') + '</i><b>' + esc(p.n) + '</b>'; }
+  function markClass(p, selected) { return 'mk ' + (p.s || 'selected') + ' m' + p.m + (selected ? ' sel' : ''); }
+
+  /* ---------- 底图：交给后台线程画（basemap.js），整页共用一个；浏览器太旧就在页面里画 ---------- */
+  var DARK = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : { matches: false };
+  var base = null;
+  function basemap() {
+    if (base) return base;
+    var seq = 0, asked = {}, early = [], send = null, url = SELF.replace('map.js', 'basemap.js'), alive = false;
+    base = {
+      names: {}, // 数据块 → 里面的地名
+      draw: function (job, fn) { job.id = ++seq; asked[job.id] = { fn: fn, job: job }; if (send) send(job); else early.push(job); return job.id; },
+      drop: function (id) { if (!asked[id]) return; delete asked[id]; if (send) send({ drop: id }); }
+    };
+    function got(m) {
+      var a = asked[m.id];
+      alive = true;
+      if (m.names) base.names[m.key] = m.names;
+      delete asked[m.id];
+      if (a) a.fn(m); else if (m.img) m.img.close();
+    }
+    function local() {
+      var s = document.createElement('script');
+      s.src = url;
+      s.onload = function () {
+        send = window.ShidanBase.serve(got, function (px) { var c = document.createElement('canvas'); c.width = c.height = px; return c; });
+        early.splice(0).forEach(function (j) { if (asked[j.id]) send(j); });
+      };
+      document.head.appendChild(s);
+    }
+    if (!window.Worker || !window.OffscreenCanvas) { local(); return base; }
+    var w;
+    try { w = new Worker(url); } catch (err) { local(); return base; }
+    send = function (j) { w.postMessage(j); };
+    w.onmessage = function (e) { got(e.data); };
+    w.onerror = function () { // 线程没起来：没画完的活拿回页面里做
+      if (alive) return;
+      alive = true; send = null;
+      early = Object.keys(asked).map(function (k) { return asked[k].job; });
+      local();
+    };
+    return base;
+  }
+
+  /* ---------- 地图本体（手势自己写，不依赖别的库） ----------
+     跟手的关键：手指一动，只移动整层图片和整层标记（交给显卡），不重新生成内容；
+     松手后按手指的速度滑一段再停；标记怎么摆放在空当里做，底图在后台线程画。
+     缩放时先把旧图放大缩小顶着，停下来再按当前的级别重画一遍，所以停住时线条总是清晰的。
+     o：{ small（餐厅页小地图：单指留给页面滚动）, onTap(id 或 null), onIdle(), onMove() } */
+  function TileMap(el, o) {
+    var MINZ = 3, MAXZ = 18, still = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    el.classList.add('smap');
+    if (o.small) el.classList.add('small');
+    el.innerHTML = '<div class="smap-tiles"></div><div class="smap-marks"></div>' +
+      '<div class="smap-zoom"><button type="button" data-z="1" aria-label="放大">+</button><button type="button" data-z="-1" aria-label="缩小">−</button></div>' +
+      '<a class="smap-attr" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener"><span>OpenFreeMap © OpenMapTiles © OpenStreetMap</span></a>';
+    var tilesEl = el.children[0], marksEl = el.children[1], attr = el.children[3];
+    function tuck() { attr.classList.add('min'); } // 来源说明（数据方要求写）：一碰地图或过 5 秒就缩成一个小圆标，点它再展开
+    setTimeout(tuck, 5000);
+    var W = 0, H = 0, box = null, cx = 0.5, cy = 0.4, z = 11;       // 镜头：中心（0 到 1 的世界坐标）和缩放级别
+    var pad = { top: 0, right: 0, bottom: 0, left: 0 };             // 四边被筛选条、卡片挡住的宽度
+    var pts = [], byId = {}, shown = [], selected = null, me = null, meEl = null;
+    var levels = [], names = [], raf = 0, idleTimer = 0, nameTimer = 0, anim = null, waitingFit = null;
+    var DPR = window.devicePixelRatio || 1, SHARP = Math.min(2.5, Math.max(1.5, DPR)); // 画布精度；再高肉眼看不出，手机内存吃不消
+    var mx = 0.5, my = 0.4, mz = -1, laid = { x: 0, y: 0, z: -1, t: 0 };
+
+    function norm(w) { // 经纬度 → 世界坐标
+      var sin = Math.max(-0.9999, Math.min(0.9999, Math.sin(w[0] * Math.PI / 180)));
+      return [(w[1] + 180) / 360, 0.5 - Math.log((1 + sin) / (1 - sin)) / (4 * Math.PI)];
+    }
+    function unnorm(x, y) { return [180 / Math.PI * Math.atan(Math.sinh(Math.PI * (1 - 2 * y))), x * 360 - 180]; }
+    function size(zz) { return 256 * Math.pow(2, zz); }
+    function clampZ(v) { return Math.max(MINZ, Math.min(MAXZ, v)); }
+    function px(p) { var s = size(z), far = z >= CLOSE ? 1 : 0; return [(p.w[0] - cx) * s + W / 2 + p.dx * far, (p.w[1] - cy) * s + H / 2 + p.dy * far]; }
+    function measure() { box = el.getBoundingClientRect(); W = box.width; H = box.height; return W && H; }
+
+    // ----- 画一帧：只改几个 transform -----
+    function schedule() { if (!raf) raf = requestAnimationFrame(frame); }
+    function frame(now) {
+      raf = 0;
+      if (!W && !measure()) return;
+      if (waitingFit) { var f = waitingFit; waitingFit = null; f(); }
+      if (anim) step(now);
+      var moving = anim || fingers() || idleTimer;
+      drawTiles(!moving);
+      drawMarks(now, !moving);
+      if (o.onMove) o.onMove();
+      if (anim) schedule();
+    }
+    function touched() { // 停下来 120 毫秒后再做整理工作
+      schedule();
+      clearTimeout(idleTimer);
+      idleTimer = setTimeout(function () {
+        idleTimer = 0;
+        if (anim || fingers()) { touched(); return; }
+        schedule();
+        layout(true);
+        if (o.onIdle && W) o.onIdle();
+      }, 120);
+    }
+
+    // ----- 底图：levels 最后一个是正在用的，前面留一层旧的垫底，新的画齐了才拿掉，缩放时不会闪空白 -----
+    function snap(v) { return Math.round(v * DPR) / DPR; }
+    function level() {
+      var fixed = anim && anim.z1 != null, goal = clampZ(fixed ? anim.z1 : z), loose = !fixed && (anim || fingers() || idleTimer), cur = levels[levels.length - 1];
+      if (cur && Math.abs(goal - cur.q) < (loose ? 0.6 : 0.015)) return cur;
+      var q = loose ? clampZ(Math.round(goal * 4) / 4) : goal, r = Math.min(MAXZ, Math.floor(q + 1e-6)), n = Math.pow(2, r);
+      var under = levels.filter(function (v) { return v.full; }).pop() || cur;
+      levels.forEach(function (v) { if (v !== under) drop(v); });
+      cur = { q: q, r: r, s: size(q) / n, el: document.createElement('div'), ox: Math.floor(cx * n), oy: Math.floor(cy * n), tiles: {}, full: false };
+      cur.el.className = 'smap-level';
+      tilesEl.appendChild(cur.el);
+      levels = under ? [under, cur] : [cur];
+      return cur;
+    }
+    function drawTiles(settled) {
+      var lv = level(), n = Math.pow(2, lv.r), s = lv.s * Math.pow(2, z - lv.q), edge = o.small ? 0.1 : 0.4, fresh = [], waiting = 0, tx, ty, key, t;
+      var x0 = cx * n - W / 2 / s, y0 = cy * n - H / 2 / s, x1 = x0 + W / s, y1 = y0 + H / s;
+      for (tx = Math.floor(x0 - edge); tx <= Math.floor(x1 + edge); tx++) {
+        for (ty = Math.max(0, Math.floor(y0 - edge)); ty <= Math.min(n - 1, Math.floor(y1 + edge)); ty++) {
+          t = lv.tiles[key = tx + '/' + ty];
+          if (!t) { t = lv.tiles[key] = { x: tx, y: ty, ok: false, el: null, job: 0 }; fresh.push(t); }
+          if (!t.ok && tx + 1 > x0 && tx < x1 && ty + 1 > y0 && ty < y1) waiting++;
+        }
+      }
+      fresh.map(function (t) { return [Math.hypot(t.x + 0.5 - cx * n, t.y + 0.5 - cy * n), t]; }).sort(function (a, b) { return a[0] - b[0]; }) // 先画中间的
+        .forEach(function (a) { load(lv, a[1], n); });
+      for (key in lv.tiles) { // 离屏幕远的拿掉，省内存
+        t = lv.tiles[key];
+        if (t.x + 1 < x0 - 1.2 || t.x > x1 + 1.2 || t.y + 1 < y0 - 1.2 || t.y > y1 + 1.2) { wipe(t); delete lv.tiles[key]; }
+      }
+      if (!waiting) {
+        lv.full = true;
+        if (levels.length > 1) { drop(levels[0]); levels = [lv]; }
+      }
+      levels.forEach(function (v) {
+        var m = Math.pow(2, v.r), x = (v.ox / m - cx) * size(z) + W / 2, y = (v.oy / m - cy) * size(z) + H / 2;
+        if (settled) { x = snap(x); y = snap(y); }
+        v.el.style.transform = 'translate3d(' + x.toFixed(3) + 'px,' + y.toFixed(3) + 'px,0) scale(' + (Math.abs(z - v.q) < 0.015 ? 1 : Math.pow(2, z - v.q).toFixed(5)) + ')';
+      });
+    }
+    function wipe(t) {
+      if (t.job) basemap().drop(t.job);
+      if (t.el) { t.el.remove(); t.el.width = t.el.height = 0; } // 手机浏览器要这样才马上归还内存
+      t.job = 0; t.el = null; t.gone = true;
+    }
+    function drop(v) { for (var k in v.tiles) wipe(v.tiles[k]); v.el.remove(); }
+    function dataZoom(r) { return r > 15 ? 14 : Math.min(13, r - 1); } // 一块数据管 4 张以上的图；再细的数据又大又没有必要
+    function load(lv, t, n) {
+      var v = dataZoom(lv.r), f = Math.pow(2, lv.r - v), wx = ((t.x % n) + n) % n, s = lv.s * SHARP;
+      t.job = basemap().draw({ q: lv.q, v: v, tx: Math.floor(wx / f), ty: Math.floor(t.y / f), x: (wx % f) * s, y: (t.y % f) * s, k: s * f / 4096, px: Math.ceil(s + SHARP), d: SHARP, dark: DARK.matches }, function (m) {
+        t.job = 0;
+        if (m.fail) { setTimeout(function () { if (!t.gone) { delete lv.tiles[t.x + '/' + t.y]; schedule(); } }, 3000); return; }
+        var cv = m.cv || document.createElement('canvas'), px = m.cv ? cv.width : m.img.width;
+        if (m.img) {
+          cv.width = cv.height = px;
+          var ctx = cv.getContext('bitmaprenderer');
+          if (ctx) ctx.transferFromImageBitmap(m.img); else { cv.getContext('2d').drawImage(m.img, 0, 0); m.img.close(); }
+        }
+        cv.className = levels.length > 1 ? '' : 'in';
+        cv.style.cssText = 'left:' + (t.x - lv.ox) * lv.s + 'px;top:' + (t.y - lv.oy) * lv.s + 'px;width:' + px / SHARP + 'px;height:' + px / SHARP + 'px';
+        t.el = cv; t.ok = true;
+        lv.el.appendChild(cv);
+        if (m.names && !nameTimer) nameTimer = setTimeout(function () { nameTimer = 0; layout(); }, 80);
+        schedule();
+      });
+    }
+
+    // ----- 标记 -----
+    function drawMarks(now, settled) {
+      if (mz !== z) { // 缩放：逐个挪位置（只有画出来的几十个）
+        mx = cx; my = cy; mz = z;
+        shown.forEach(spot);
+        names.forEach(spotName);
+        spotMe();
+      }
+      var x = (mx - cx) * size(z) + W / 2, y = (my - cy) * size(z) + H / 2;
+      if (settled) { x = Math.round(x); y = Math.round(y); }
+      marksEl.style.transform = 'translate3d(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px,0)';
+      var s = size(z), moved = Math.abs(laid.x - cx) * s + Math.abs(laid.y - cy) * s;
+      if (laid.z !== z ? now - laid.t > (Math.abs(laid.z - z) > 0.25 ? 30 : 140) : moved > 110) layout(); // 缩放得快就马上重排，不然牌子会叠成一团
+    }
+    function spot(p) {
+      var s = size(mz), far = mz >= CLOSE ? 1 : 0;
+      p.el.style.transform = 'translate(' + ((p.w[0] - mx) * s + p.dx * far).toFixed(1) + 'px,' + ((p.w[1] - my) * s + p.dy * far).toFixed(1) + 'px)';
+    }
+    function spotName(q) {
+      var s = size(mz);
+      q.el.style.transform = 'translate(' + ((q.w[0] - mx) * s).toFixed(1) + 'px,' + ((q.w[1] - my) * s).toFixed(1) + 'px)';
+    }
+    function spotMe() {
+      if (!me) return;
+      var s = size(mz);
+      meEl.style.transform = 'translate(' + ((me[0] - mx) * s).toFixed(1) + 'px,' + ((me[1] - my) * s).toFixed(1) + 'px)';
+    }
+    function layout() {
+      if (!W) return;
+      laid = { x: cx, y: cy, z: z, t: performance.now() };
+      var list = [];
+      pts.forEach(function (p) {
+        var a = px(p);
+        p.m = 0;
+        if (a[0] > -170 && a[0] < W + 170 && a[1] > -170 && a[1] < H + 170) list.push({ p: p, x: a[0], y: a[1] });
+      });
+      layoutNames(place(list, z, selected));
+      var next = [], fresh = document.createDocumentFragment();
+      list.forEach(function (it) {
+        var p = it.p;
+        if (!p.m) return;
+        next.push(p);
+        if (!p.el) {
+          p.el = document.createElement('button');
+          p.el.type = 'button';
+          p.el.tabIndex = o.small ? -1 : 0;
+          p.el.setAttribute('aria-label', p.n);
+          p.el.innerHTML = markHTML(p);
+          p.el._p = p;
+        }
+        if (!p.up) { p.up = true; spot(p); fresh.appendChild(p.el); }
+        var c = markClass(p, p.id === selected);
+        if (p.el.className !== c) p.el.className = c;
+        p.el.style.zIndex = p.id === selected ? 9999 : p.m * 3000 - next.length; // 挨得近时荣誉高的压在上面
+      });
+      shown.forEach(function (p) { if (!p.m) { p.up = false; p.el.remove(); } });
+      shown = next;
+      marksEl.appendChild(fresh);
+    }
+    /* 地名：从眼前这几块数据里挑几个，写在标记之间的空当里 */
+    function layoutNames(taken) {
+      var lv = levels[levels.length - 1];
+      if (!lv) return;
+      var v = dataZoom(lv.r), n = Math.pow(2, v), s = size(z), all = [], tx, ty, late = false;
+      var left = cx - (W / 2 + 60) / s, top = cy - (H / 2 + 30) / s, right = cx + (W / 2 + 60) / s, bottom = cy + (H / 2 + 30) / s;
+      function add(o, wx, wy) {
+        if (wx < left || wx > right || wy < top || wy > bottom) return;
+        if (z < 10 && !pts.some(function (p) { return Math.abs(p.w[0] - wx) < 0.004 && Math.abs(p.w[1] - wy) < 0.004; })) return; // 远看时只写上榜餐厅附近（约 150 公里内）的城市
+        all.push({ n: o.n, c: o.c, k: o.k, a: o.a, l: o.l && o.l * s, len: o.l, w: [wx, wy], x: (wx - cx) * s + W / 2, y: (wy - cy) * s + H / 2 });
+      }
+      for (tx = Math.floor(left * n); tx <= Math.floor(right * n); tx++) for (ty = Math.max(0, Math.floor(top * n)); ty <= Math.min(n - 1, Math.floor(bottom * n)); ty++) {
+        var d = basemap().names[v + '/' + (((tx % n) + n) % n) + '/' + ty];
+        if (!d) { late = true; continue; }
+        d.places.forEach(function (o) { add(o, (tx + o.x) / n, (ty + o.y) / n); });
+        if (z > 15) d.roads.forEach(function (o) { add({ n: o.n, c: o.c, a: o.a, l: o.l / n }, (tx + o.x) / n, (ty + o.y) / n); });
+      }
+      if (late) names.forEach(function (q) { add({ n: q.n, c: q.c, k: q.k, a: q.a, l: q.len }, q.w[0], q.w[1]); }); // 新数据还在路上：已经写出来的先留着
+      var old = {}, next = pickNames(all, z, taken, W, H);
+      names.forEach(function (q) { old[q.kind + q.n] = q; });
+      names = next.map(function (q) {
+        var was = old[q.kind + q.n];
+        if (was) { q.el = was.el; delete old[q.kind + q.n]; }
+        else { q.el = document.createElement('span'); q.el.innerHTML = '<em>' + esc(q.n) + '</em>'; marksEl.insertBefore(q.el, marksEl.firstChild); }
+        q.el.className = 'nm ' + q.kind + (q.a == null ? '' : ' road');
+        if (q.a != null) { // 路名顺着路写；路快竖起来时改成一个字一个字往下写
+          var a = Math.atan(Math.tan(q.a)), up = Math.abs(a) > 1.05 && /[\u3400-\u9fff]/.test(q.n);
+          if (up) { q.el.className += ' up'; a += a > 0 ? -Math.PI / 2 : Math.PI / 2; }
+          q.el.firstChild.style.transform = 'translate(-50%,-50%) rotate(' + a.toFixed(3) + 'rad)';
+        }
+        spotName(q);
+        return q;
+      });
+      Object.keys(old).forEach(function (k) { old[k].el.remove(); });
+    }
+    function hit(x, y) { // 手指点得不准也能点中：牌子按整块算，圆点放宽到 24 像素
+      var best = null, near = 24;
+      shown.forEach(function (p) {
+        var a = px(p), dx = Math.abs(a[0] - x), dy = y - a[1], d;
+        if (p.m > 1) {
+          d = Math.max(0, dx - Math.max(p.nw, p.bw) / 2) + Math.max(0, -13 - dy, dy - 29);
+          if (!d) d = Math.hypot(dx, dy) / 100;
+        } else d = Math.hypot(dx, dy);
+        if (d < near) { near = d; best = p; }
+      });
+      return best;
+    }
+
+    // ----- 动画：松手后的惯性、平滑移动和缩放 -----
+    function step(now) {
+      var a = anim, t = now - a.t0;
+      if (t < 0) t = 0;
+      if (a.vx != null) { // 惯性：越来越慢，剩不到半个像素就停
+        var left = Math.exp(-t / 325);
+        cx = a.x0 - a.vx * 325 * (1 - left) / a.s;
+        cy = clampY(a.y0 - a.vy * 325 * (1 - left) / a.s);
+        if (Math.hypot(a.vx, a.vy) * 325 * left < 0.5) anim = null;
+      } else {
+        var u = Math.min(1, t / a.ms), e = 1 - Math.pow(1 - u, 3);
+        z = a.z0 + (a.z1 - a.z0) * e;
+        var k0 = Math.pow(2, -a.z0), k1 = Math.pow(2, -a.z1), r = Math.abs(a.z1 - a.z0) < 0.01 ? 1 - e : (Math.pow(2, -z) - k1) / (k0 - k1);
+        cx = a.x1 + (a.x0 - a.x1) * r;
+        cy = a.y1 + (a.y0 - a.y1) * r;
+        if (u === 1) anim = null;
+      }
+      if (!anim) touched();
+    }
+    function clampY(y) { return Math.max(0.02, Math.min(0.98, y)); }
+    function moveTo(x, y, nz, ms) {
+      nz = clampZ(nz); y = clampY(y);
+      var far = Math.hypot(x - cx, y - cy) * size(Math.min(z, nz)) > 4 * Math.max(W, H);
+      if (still || !ms || far) { anim = null; cx = x; cy = y; z = nz; touched(); return; }
+      anim = { t0: performance.now(), ms: ms, x0: cx, y0: cy, z0: z, x1: x, y1: y, z1: nz };
+      touched();
+    }
+    function around(sx, sy, nz) { // 缩放到 nz 时，屏幕上 (sx, sy) 那一点不动，镜头中心应该在哪
+      nz = clampZ(nz);
+      var wx = cx + (sx - W / 2) / size(z), wy = cy + (sy - H / 2) / size(z);
+      return [wx - (sx - W / 2) / size(nz), clampY(wy - (sy - H / 2) / size(nz)), nz];
+    }
+    function zoomBy(d, sx, sy) { var a = around(sx, sy, d % 1 ? z + d : Math.round((anim && anim.z1 != null ? anim.z1 : z) + d)); moveTo(a[0], a[1], a[2], 260); }
+
+    // ----- 手势：一指拖、两指缩放、双击放大、双击按住上下滑缩放、滚轮 -----
+    var ptrs = {}, trail = [], drag = null, pinch = null, quick = null, far = 0, wasMoving = false, downAt = 0, lastTap = { t: 0, x: 0, y: 0 };
+    function fingers() { return Object.keys(ptrs).length; }
+    function startDrag(x, y) { drag = { x: x, y: y, cx: cx, cy: cy, s: size(z) }; trail = []; }
+    function mark(x, y) { var now = performance.now(); trail.push([now, x, y]); while (trail.length > 2 && now - trail[0][0] > 90) trail.shift(); }
+    function two() { var k = Object.keys(ptrs), a = ptrs[k[0]], b = ptrs[k[1]]; return { d: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, x: (a[0] + b[0]) / 2, y: (a[1] + b[1]) / 2 }; }
+    el.addEventListener('pointerdown', function (e) {
+      if (!e.target.closest('.smap-attr')) tuck();
+      if (e.target.closest('.smap-zoom, .smap-attr') || (e.pointerType === 'mouse' && e.button)) return;
+      if (o.small && e.pointerType === 'touch') return;
+      measure();
+      var x = e.clientX - box.left, y = e.clientY - box.top;
+      if (!fingers()) { wasMoving = !!anim; far = 0; downAt = performance.now(); }
+      anim = null; // 手指按下，立刻停住
+      ptrs[e.pointerId] = [x, y];
+      if (fingers() === 1) {
+        startDrag(x, y);
+        mark(x, y);
+        if (downAt - lastTap.t < 300 && Math.hypot(x - lastTap.x, y - lastTap.y) < 36) quick = { x: x, y: y, z: z };
+      } else if (fingers() === 2) {
+        var g = two();
+        quick = drag = null;
+        far = 99;
+        pinch = { d: g.d, z: z, wx: cx + (g.x - W / 2) / size(z), wy: cy + (g.y - H / 2) / size(z), v: [] };
+      }
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!(e.pointerId in ptrs)) return;
+      var x = e.clientX - box.left, y = e.clientY - box.top;
+      ptrs[e.pointerId] = [x, y];
+      if (pinch) {
+        var g = two(), now = performance.now();
+        z = clampZ(pinch.z + Math.log2(g.d / pinch.d));
+        cx = pinch.wx - (g.x - W / 2) / size(z);
+        cy = clampY(pinch.wy - (g.y - H / 2) / size(z));
+        pinch.x = g.x; pinch.y = g.y;
+        pinch.v.push([now, z]);
+        while (pinch.v.length > 2 && now - pinch.v[0][0] > 90) pinch.v.shift();
+      } else if (drag) {
+        far = Math.max(far, Math.hypot(x - drag.x, y - drag.y));
+        if (quick) {
+          if (far < 6) return;
+          var a = around(quick.x, quick.y, quick.z + (y - quick.y) / 110);
+          cx = a[0]; cy = a[1]; z = a[2];
+        } else {
+          cx = drag.cx - (x - drag.x) / drag.s;
+          cy = clampY(drag.cy - (y - drag.y) / drag.s);
+          mark(x, y);
+        }
+      }
+      touched();
+    });
+    function lift(e) {
+      if (!(e.pointerId in ptrs)) return;
+      var at = ptrs[e.pointerId], now = performance.now();
+      delete ptrs[e.pointerId];
+      if (pinch) {
+        var v = pinch.v, dz = v.length > 1 && now - v[v.length - 1][0] < 60 ? (v[v.length - 1][1] - v[0][1]) / Math.max(16, v[v.length - 1][0] - v[0][0]) : 0;
+        var px0 = pinch.x, py0 = pinch.y;
+        pinch = null;
+        if (fingers() === 1) { var rest = ptrs[Object.keys(ptrs)[0]]; startDrag(rest[0], rest[1]); }
+        if (Math.abs(dz) > 0.0012 && px0 != null) { var a = around(px0, py0, z + Math.max(-0.7, Math.min(0.7, dz * 110))); ptrs = {}; drag = null; moveTo(a[0], a[1], a[2], 280); }
+        touched();
+        return;
+      }
+      if (fingers() || !drag) return;
+      drag = null;
+      if (e.type === 'pointercancel') { quick = null; touched(); return; }
+      if (quick) {
+        if (far < 6) zoomBy(1, quick.x, quick.y);
+        quick = null; lastTap.t = 0;
+        touched();
+        return;
+      }
+      if (far < 8) { // 没怎么动，算点一下
+        if (now - downAt < 600 && !wasMoving && o.onTap) {
+          var p = hit(at[0], at[1]);
+          if (!p) lastTap = { t: now, x: at[0], y: at[1] };
+          o.onTap(p ? p.id : null);
+        }
+        touched();
+        return;
+      }
+      var first = trail[0], last = trail[trail.length - 1], dt = trail.length > 1 ? last[0] - first[0] : 0; // 双指松开后剩下的那根手指可能一动没动
+      if (dt > 8 && now - last[0] < 50 && !still) {
+        var vx = (last[1] - first[1]) / dt, vy = (last[2] - first[2]) / dt, v0 = Math.hypot(vx, vy), cap = Math.min(1, 3.5 / (v0 || 1));
+        if (v0 > 0.12) anim = { t0: now, vx: vx * cap, vy: vy * cap, x0: cx, y0: cy, s: size(z) };
+      }
+      touched();
+    }
+    window.addEventListener('pointerup', lift);
+    window.addEventListener('pointercancel', lift);
+    el.addEventListener('wheel', function (e) {
+      tuck();
+      e.preventDefault();
+      measure();
+      anim = null;
+      var a = around(e.clientX - box.left, e.clientY - box.top, z - e.deltaY * (e.deltaMode ? 0.06 : e.ctrlKey ? 0.012 : 0.0026));
+      cx = a[0]; cy = a[1]; z = a[2];
+      touched();
+    }, { passive: false });
+    ['gesturestart', 'gesturechange'].forEach(function (n) { el.addEventListener(n, function (e) { e.preventDefault(); }); });
+    el.addEventListener('click', function (e) {
+      if (attr.contains(e.target) && attr.classList.contains('min')) { e.preventDefault(); attr.classList.remove('min'); return; }
+      var zb = e.target.closest('[data-z]'), mk = e.target.closest('.mk');
+      if (zb) zoomBy(Number(zb.getAttribute('data-z')), W / 2, H / 2);
+      else if (mk && !e.detail && o.onTap) o.onTap(mk._p.id); // 键盘回车；手指和鼠标在 lift 里处理
+    });
+    if (DARK.addEventListener) DARK.addEventListener('change', function () { levels.forEach(drop); levels = []; schedule(); });
+    if (window.ResizeObserver) new ResizeObserver(function () { if (measure()) touched(); }).observe(el);
+    else window.addEventListener('resize', function () { if (measure()) touched(); });
+
+    // ----- 给外面用的 -----
+    function centre(x, y, nz) { var s = size(nz); return [x + (pad.right - pad.left) / 2 / s, y + (pad.bottom - pad.top) / 2 / s]; }
+    function whenSized(fn) { if (W || measure()) fn(); else waitingFit = fn; }
+    this.setPoints = function (list) {
+      var keep = {};
+      list.forEach(function (p) { keep[p.id] = p; if (!p.w) p.w = norm(geo.toWgs(p.lat, p.lng)); });
+      shown = shown.filter(function (p) { if (keep[p.id] === p) return true; p.up = false; p.el.remove(); return false; });
+      pts = list; byId = keep;
+      spread(pts);
+      if (!byId[selected]) selected = null;
+      laid.z = -1;
+      whenSized(function () { layout(); touched(); });
+    };
+    this.setMe = function (pos) {
+      me = norm(geo.toWgs(pos[0], pos[1]));
+      if (!meEl) { meEl = document.createElement('span'); meEl.className = 'smap-me'; meEl.innerHTML = '<span class="me"></span>'; marksEl.appendChild(meEl); }
+      if (mz >= 0) spotMe();
+      touched();
+    };
+    this.select = function (id) { selected = id; layout(); schedule(); };
+    this.setPad = function (p) { pad = p; };
+    this.view = function () { var c = unnorm(cx, cy), g = geo.toGcj(c[0], c[1]); return { lat: +g[0].toFixed(6), lng: +g[1].toFixed(6), z: +z.toFixed(2) }; };
+    this.jump = function (v) { whenSized(function () { var c = norm(geo.toWgs(v.lat, v.lng)); moveTo(c[0], c[1], v.z, 0); }); };
+    this.fly = function (lat, lng, nz) { whenSized(function () { var w = norm(geo.toWgs(lat, lng)), q = clampZ(nz || z), c = centre(w[0], w[1], q); moveTo(c[0], c[1], q, 420); }); };
+    this.fit = function (list, maxZ, smooth) {
+      if (!list.length) return;
+      whenSized(function () {
+        var x0 = 1, x1 = 0, y0 = 1, y1 = 0;
+        list.forEach(function (p) { var w = p.w || norm(geo.toWgs(p.lat, p.lng)); x0 = Math.min(x0, w[0]); x1 = Math.max(x1, w[0]); y0 = Math.min(y0, w[1]); y1 = Math.max(y1, w[1]); });
+        var w = Math.max(60, W - pad.left - pad.right - 56), h = Math.max(60, H - pad.top - pad.bottom - 56);
+        var nz = Math.min(maxZ || 16, Math.log2(Math.min(w / Math.max(x1 - x0, 1e-9), h / Math.max(y1 - y0, 1e-9)) / 256));
+        var c = centre((x0 + x1) / 2, (y0 + y1) / 2, nz);
+        moveTo(c[0], c[1], nz, smooth ? 420 : 0);
+      });
+    };
+    this.reveal = function (id) { // 选中的店被挡住或在屏幕外，才把地图挪过去
+      var p = byId[id], s = size(z);
+      if (!p || !W) return;
+      var a = px(p), l = pad.left + 56, r = W - pad.right - 56, t = pad.top + 34, b = H - pad.bottom - (a[0] > W - 125 ? 124 : 52); // 右下角还有“回到我的位置”按钮，要让开
+      var dx = a[0] < l ? a[0] - l : a[0] > r ? a[0] - r : 0, dy = a[1] < t ? a[1] - t : a[1] > b ? a[1] - b : 0;
+      if (dx || dy) moveTo(cx + dx / s, cy + dy / s, z, 320);
+    };
+    this.inView = function () {
+      if (!W) return [];
+      return pts.filter(function (p) { var a = px(p); return a[0] > pad.left && a[0] < W - pad.right && a[1] > pad.top && a[1] < H - pad.bottom; });
     };
   }
 
-  /* 离大家太远的少数几家（例如上海的崇明）不参与定镜头，免得整张图被拉得很小。点还在图上，缩小就能看到 */
-  function focus(pts) {
-    if (pts.length < 8) return pts;
-    function middle(list) { return list.sort(function (a, b) { return a - b; })[list.length >> 1]; }
-    var lat = middle(pts.map(function (p) { return p.lat; })), lng = middle(pts.map(function (p) { return p.lng; }));
-    var far = pts.map(function (p) { return geo.meters(lat, lng, p.lat, p.lng); });
-    var limit = Math.max(8000, 2.5 * far.slice().sort(function (a, b) { return a - b; })[Math.floor(far.length * 0.85)]);
-    var near = pts.filter(function (p, i) { return far[i] <= limit; });
-    return near.length >= pts.length * 0.88 ? near : pts;
-  }
-
-  /* ---------- 地图：配置了高德 key 用高德地图；没有就用 OpenStreetMap 底图（自己画瓦片，不依赖别的库） ---------- */
+  /* ---------- 配置了高德 key：底图换成高德，标记、卡片和列表照旧 ---------- */
   var AMAP_KEY = document.documentElement.getAttribute('data-amap-key') || '';
   var AMAP_SEC = document.documentElement.getAttribute('data-amap-sec') || '';
-  var DARK = !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
-
-  function loadAMap(key, sec) {
-    if (window.AMap) return Promise.resolve(window.AMap);
+  function loadAMap() {
     if (loadAMap.p) return loadAMap.p;
-    if (sec) window._AMapSecurityConfig = { securityJsCode: sec };
+    if (AMAP_SEC) window._AMapSecurityConfig = { securityJsCode: AMAP_SEC };
     loadAMap.p = new Promise(function (resolve, reject) {
       var s = document.createElement('script');
-      s.src = 'https://webapi.amap.com/maps?v=2.0&key=' + encodeURIComponent(key) + '&plugin=AMap.MarkerCluster';
+      s.src = 'https://webapi.amap.com/maps?v=2.0&key=' + encodeURIComponent(AMAP_KEY);
       s.async = true;
       s.onload = function () { window.AMap ? resolve(window.AMap) : reject(new Error('no AMap')); };
       s.onerror = function () { loadAMap.p = null; reject(new Error('load failed')); };
@@ -104,290 +668,95 @@ window.ShidanMap = (function () {
     });
     return loadAMap.p;
   }
-
-  // 没有高德 key 时的地图：OpenStreetMap 瓦片 + 自己画的标记、聚合、弹出卡片
-  function TileMap(el, opts) {
-    var coop = !!opts.coop; // 小地图：触屏上单指留给页面滚动，用 +/− 缩放
-    el.classList.add('smap');
-    if (coop) el.classList.add('coop');
-    el.innerHTML = '<div class="smap-tiles"></div><div class="smap-pins"></div><div class="smap-pop" hidden></div>' +
-      '<div class="smap-zoom"><button type="button" data-z="1" aria-label="放大">+</button><button type="button" data-z="-1" aria-label="缩小">−</button></div>' +
-      '<a class="smap-attr" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>';
-    var tilesEl = el.children[0], pinsEl = el.children[1], pop = el.children[2];
-    var W = 0, H = 0, z = 11, c = [31.23, 121.47];
-    var pts = [], here = null, tiles = {}, groups = [], openId = null, raf = 0, pendingFit = null;
-    var MINZ = 3, MAXZ = 18;
-
-    function ws(zz) { return 256 * Math.pow(2, zz); }
-    function proj(lat, lng, zz) {
-      var s = ws(zz), sin = Math.max(-0.9999, Math.min(0.9999, Math.sin(lat * Math.PI / 180)));
-      return [(lng + 180) / 360 * s, (0.5 - Math.log((1 + sin) / (1 - sin)) / (4 * Math.PI)) * s];
-    }
-    function unproj(x, y, zz) {
-      var s = ws(zz), n = Math.PI - 2 * Math.PI * y / s;
-      return [180 / Math.PI * Math.atan(0.5 * (Math.exp(n) - Math.exp(-n))), x / s * 360 - 180];
-    }
-    function screen(w) { var p = proj(w[0], w[1], z), q = proj(c[0], c[1], z); return [p[0] - q[0] + W / 2, p[1] - q[1] + H / 2]; }
-    function schedule() { if (!raf) raf = requestAnimationFrame(function () { raf = 0; draw(); }); }
-
-    function placeTile(img) {
-      var t = img._t, sc = Math.pow(2, z - t[0]), cp = proj(c[0], c[1], t[0]);
-      var x = (t[1] * 256 - (cp[0] - W / 2 / sc)) * sc, y = (t[2] * 256 - (cp[1] - H / 2 / sc)) * sc;
-      img.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) scale(' + (sc * 256 + 0.6) / 256 + ')';
-    }
-    function draw() {
-      W = el.clientWidth; H = el.clientHeight;
-      if (!W || !H) return;
-      if (pendingFit) { var f = pendingFit; pendingFit = null; fit(f.list, f.maxZ); }
-      var tz = Math.max(MINZ, Math.min(MAXZ, Math.round(z))), sc = Math.pow(2, z - tz), n = Math.pow(2, tz);
-      var cp = proj(c[0], c[1], tz), x0 = cp[0] - W / 2 / sc, y0 = cp[1] - H / 2 / sc;
-      var need = {}, waiting = 0;
-      for (var tx = Math.floor(x0 / 256); tx <= Math.floor((x0 + W / sc) / 256); tx++) {
-        for (var ty = Math.max(0, Math.floor(y0 / 256)); ty <= Math.min(n - 1, Math.floor((y0 + H / sc) / 256)); ty++) {
-          var k = tz + '/' + tx + '/' + ty, img = tiles[k];
-          need[k] = 1;
-          if (!img) {
-            img = tiles[k] = document.createElement('img');
-            img._t = [tz, tx, ty];
-            img.alt = ''; img.draggable = false; img.decoding = 'async';
-            img.onload = function () { this.classList.add('on'); schedule(); };
-            img.onerror = function () { this.classList.add('on', 'bad'); };
-            img.src = 'https://tile.openstreetmap.org/' + tz + '/' + (((tx % n) + n) % n) + '/' + ty + '.png';
-            tilesEl.appendChild(img);
-          }
-          img.classList.remove('old');
-          if (!img.classList.contains('on')) waiting++;
-          placeTile(img);
-        }
-      }
-      // 别的缩放级别的瓦片：新瓦片还没加载完时先垫在下面，加载完再移走，避免缩放时闪白
-      Object.keys(tiles).forEach(function (k) {
-        if (need[k]) return;
-        var img = tiles[k];
-        if (waiting && img._t[0] !== tz && img.classList.contains('on') && Math.abs(img._t[0] - tz) <= 2) { img.classList.add('old'); placeTile(img); }
-        else { img.remove(); delete tiles[k]; }
-      });
-      drawPins();
-    }
-
-    function drawPins() {
-      var R = z >= 16.5 ? 0 : 30;
-      groups = [];
+  function AMapMap(el, o, AMap) {
+    var map = new AMap.Map(el, { zoom: 11, zooms: [3, 18], resizeEnable: true, features: ['bg', 'road', 'point'], mapStyle: DARK.matches ? 'amap://styles/dark' : 'amap://styles/whitesmoke' });
+    var pts = [], byId = {}, selected = null, me = null, pad = { top: 0, right: 0, bottom: 0, left: 0 };
+    function px(p) { var a = map.lngLatToContainer([p.lng, p.lat]), far = map.getZoom() >= CLOSE ? 1 : 0; return [a.x + p.dx * far, a.y + p.dy * far]; }
+    function layout() {
+      var s = map.getSize(), far = map.getZoom() >= CLOSE ? 1 : 0, list = [];
+      pts.forEach(function (p) { var a = px(p); p.m = 0; if (a[0] > -170 && a[0] < s.width + 170 && a[1] > -170 && a[1] < s.height + 170) list.push({ p: p, x: a[0], y: a[1] }); });
+      place(list, map.getZoom(), selected);
       pts.forEach(function (p) {
-        var s = screen(p.w);
-        if (s[0] < -80 || s[0] > W + 80 || s[1] < -80 || s[1] > H + 80) return;
-        var hit = null;
-        if (R && !p.hl) {
-          for (var j = 0; j < groups.length; j++) {
-            var g = groups[j];
-            if (!g.hl && Math.abs(g.x - s[0]) < R && Math.abs(g.y - s[1]) < R) { hit = g; break; }
-          }
-        }
-        if (hit) hit.items.push(p);
-        else groups.push({ x: s[0], y: s[1], items: [p], hl: !!p.hl });
+        if (!p.m) { if (p.mk) { map.remove(p.mk); p.mk = null; } return; }
+        var html = '<span class="' + markClass(p, p.id === selected) + '">' + markHTML(p) + '</span>';
+        if (!p.mk) {
+          p.mk = new AMap.Marker({ position: [p.lng, p.lat], anchor: 'top-left', content: html });
+          p.mk.on('click', function () { if (o.onTap) o.onTap(p.id); });
+          map.add(p.mk);
+        } else if (p.html !== html) p.mk.setContent(html);
+        p.html = html;
+        p.mk.setOffset(new AMap.Pixel(p.dx * far, p.dy * far));
+        p.mk.setzIndex(p.id === selected ? 200 : 100 + p.m);
       });
-      var html = '';
-      for (var j = groups.length - 1; j >= 0; j--) { // 荣誉高的排在前面，最后画，压在上面
-        var g = groups[j], p0 = g.items[0], pos = 'left:' + g.x.toFixed(1) + 'px;top:' + g.y.toFixed(1) + 'px';
-        html += g.items.length === 1
-          ? '<button type="button" class="smap-pin' + (p0.hl ? ' hl' : '') + '" data-g="' + j + '" style="' + pos + '" aria-label="' + esc(p0.n) + '">' + pinHTML(p0) + '</button>'
-          : '<button type="button" class="smap-cl ' + esc(p0.s || '') + '" data-g="' + j + '" style="' + pos + '" aria-label="' + g.items.length + ' 家餐厅">' + g.items.length + '</button>';
-      }
-      if (here) { var m = screen(here); html += '<span class="smap-me" style="left:' + m[0].toFixed(1) + 'px;top:' + m[1].toFixed(1) + 'px"><span class="me"></span></span>'; }
-      pinsEl.innerHTML = html;
-      if (openId != null) placePop();
     }
-
-    function openPop(html, id) { openId = id; pop.innerHTML = html; pop.hidden = false; placePop(); }
-    function closePop() { openId = null; pop.hidden = true; }
-    function placePop() {
-      var p = null;
-      for (var i = 0; i < pts.length; i++) if (pts[i].id === openId) { p = pts[i]; break; }
-      if (!p) { closePop(); return; }
-      var s = screen(p.w), pw = pop.offsetWidth, ph = pop.offsetHeight;
-      pop.style.left = Math.max(8, Math.min(W - pw - 8, s[0] - pw / 2)) + 'px';
-      pop.style.top = (s[1] - ph - 32 >= 8 ? s[1] - ph - 32 : Math.max(8, Math.min(H - ph - 8, s[1] + 10))) + 'px';
-    }
-
-    function zoomAt(nz, sx, sy) {
-      nz = Math.max(MINZ, Math.min(MAXZ, nz));
-      var q = proj(c[0], c[1], z), f = Math.pow(2, nz - z);
-      var wx = q[0] + sx - W / 2, wy = q[1] + sy - H / 2;
-      z = nz;
-      c = unproj(wx * f - (sx - W / 2), wy * f - (sy - H / 2), z);
-      schedule();
-    }
-    function fit(list, maxZ) {
+    function idle() { layout(); if (o.onIdle) o.onIdle(); }
+    map.on('click', function () { if (o.onTap) o.onTap(null); });
+    map.on('moveend', idle);
+    map.on('zoomend', idle);
+    map.on('complete', idle);
+    this.setPoints = function (list) {
+      pts.forEach(function (p) { if (p.mk && list.indexOf(p) === -1) { map.remove(p.mk); p.mk = null; } });
+      pts = list; byId = {};
+      pts.forEach(function (p) { byId[p.id] = p; });
+      spread(pts);
+      if (!byId[selected]) selected = null;
+      idle();
+    };
+    this.setMe = function (pos) {
+      if (me) map.remove(me);
+      me = new AMap.Marker({ position: [pos[1], pos[0]], anchor: 'center', content: '<span class="me"></span>', zIndex: 90 });
+      map.add(me);
+    };
+    this.select = function (id) { selected = id; layout(); };
+    this.setPad = function (p) { pad = p; };
+    this.view = function () { var c = map.getCenter(); return { lat: +c.lat.toFixed(6), lng: +c.lng.toFixed(6), z: +map.getZoom().toFixed(2) }; };
+    this.jump = function (v) { map.setZoomAndCenter(v.z, [v.lng, v.lat], true); };
+    this.fly = function (lat, lng, z) { map.setZoomAndCenter(z || map.getZoom(), [lng, lat]); };
+    this.fit = function (list, maxZ, smooth) {
       if (!list.length) return;
-      var x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
-      list.forEach(function (w) { var p = proj(w[0], w[1], 0); x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); });
-      var pad = Math.min(56, W / 6), nz = Math.log(Math.min((W - 2 * pad) / Math.max(x1 - x0, 1e-9), (H - 2 * pad - 30) / Math.max(y1 - y0, 1e-9))) / Math.LN2;
-      z = Math.max(MINZ, Math.min(maxZ || 16, nz));
-      var s = Math.pow(2, z);
-      c = unproj((x0 + x1) / 2 * s, (y0 + y1) / 2 * s - 14, z); // 往下挪一点，给标记的尖头和卡片留地方
-    }
-
-    // ----- 拖动、双指缩放、滚轮、双击 -----
-    var ptrs = {}, drag = null, pinch = null, moved = false;
-    function ptrCount() { return Object.keys(ptrs).length; }
-    function startDrag(x, y) { drag = { x: x, y: y, q: proj(c[0], c[1], z) }; }
-    el.addEventListener('pointerdown', function (e) {
-      if (e.target.closest('.smap-pop, .smap-zoom, .smap-attr')) return;
-      if (coop && e.pointerType === 'touch') return;
-      ptrs[e.pointerId] = [e.clientX, e.clientY];
-      moved = false;
-      if (ptrCount() === 1) startDrag(e.clientX, e.clientY);
-      else if (ptrCount() === 2) {
-        var a = ptrs[Object.keys(ptrs)[0]], b = ptrs[Object.keys(ptrs)[1]];
-        pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1 };
-        drag = null;
-      }
-    });
-    window.addEventListener('pointermove', function (e) {
-      if (!(e.pointerId in ptrs)) return;
-      ptrs[e.pointerId] = [e.clientX, e.clientY];
-      var box = el.getBoundingClientRect();
-      if (pinch && ptrCount() >= 2) {
-        var ids = Object.keys(ptrs), a = ptrs[ids[0]], b = ptrs[ids[1]];
-        var d = Math.hypot(a[0] - b[0], a[1] - b[1]) || 1;
-        zoomAt(z + Math.log(d / pinch.d) / Math.LN2, (a[0] + b[0]) / 2 - box.left, (a[1] + b[1]) / 2 - box.top);
-        pinch.d = d;
-        moved = true;
-      } else if (drag) {
-        var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
-        if (!moved && Math.abs(dx) + Math.abs(dy) < 5) return;
-        moved = true;
-        c = unproj(drag.q[0] - dx, drag.q[1] - dy, z);
-        schedule();
-      }
-    });
-    function up(e) {
-      if (!(e.pointerId in ptrs)) return;
-      delete ptrs[e.pointerId];
-      if (ptrCount() < 2) pinch = null;
-      if (ptrCount() === 1) { var p = ptrs[Object.keys(ptrs)[0]]; startDrag(p[0], p[1]); }
-      else if (!ptrCount()) drag = null;
-    }
-    window.addEventListener('pointerup', up);
-    window.addEventListener('pointercancel', up);
-    el.addEventListener('wheel', function (e) {
-      e.preventDefault();
-      var box = el.getBoundingClientRect();
-      zoomAt(z - e.deltaY * (e.deltaMode ? 0.06 : 0.0022), e.clientX - box.left, e.clientY - box.top);
-    }, { passive: false });
-    el.addEventListener('dblclick', function (e) {
-      if (e.target.closest('.smap-pop, .smap-zoom')) return;
-      var box = el.getBoundingClientRect();
-      zoomAt(z + 1, e.clientX - box.left, e.clientY - box.top);
-    });
-    el.addEventListener('click', function (e) {
-      if (moved) { moved = false; return; }
-      var zb = e.target.closest('[data-z]');
-      if (zb) { zoomAt(Math.round(z) + Number(zb.getAttribute('data-z')), W / 2, H / 2); return; }
-      if (e.target.closest('.smap-pop, .smap-attr')) return;
-      var gb = e.target.closest('[data-g]');
-      if (!gb) { closePop(); return; }
-      var g = groups[Number(gb.getAttribute('data-g'))];
-      if (!g) return;
-      if (g.items.length === 1) { openPop(g.items[0].html, g.items[0].id); return; }
-      // 聚合点：放大到能分开；已经最大或者叠在同一处，就列出店名
-      var ws_ = g.items.map(function (p) { return p.w; });
-      var span = 0;
-      ws_.forEach(function (w) { span = Math.max(span, Math.abs(w[0] - ws_[0][0]) + Math.abs(w[1] - ws_[0][1])); });
-      if (z >= MAXZ - 0.5 || span < 0.0003) {
-        openPop('<div class="pop"><b>' + g.items.length + ' 家餐厅</b><ul class="pop-list">' + g.items.map(function (p) {
-          return '<li><a href="' + esc(p.u) + '">' + pinHTML(p) + esc(p.n) + '</a></li>';
-        }).join('') + '</ul></div>', g.items[0].id);
-        return;
-      }
-      closePop();
-      fit(ws_, Math.min(MAXZ, z + 3));
-      schedule();
-    });
-
-    if (window.ResizeObserver) new ResizeObserver(function () { schedule(); }).observe(el);
-    else window.addEventListener('resize', schedule);
-
-    this.set = function (list, o) {
-      o = o || {};
-      pts = list.filter(function (p) { return !isNaN(p.lat) && p.lat != null; });
-      pts.forEach(function (p) { p.w = geo.toWgs(p.lat, p.lng); });
-      here = o.here ? geo.toWgs(o.here[0], o.here[1]) : null;
-      closePop();
-      var frame = (o.focus || pts).map(function (p) { return p.w; });
-      if (here) frame.push(here);
-      if (frame.length) pendingFit = { list: frame, maxZ: o.maxZoom || 16 };
-      schedule();
+      var x = list.map(function (p) { return p.lng; }), y = list.map(function (p) { return p.lat; });
+      map.setBounds(new AMap.Bounds([Math.min.apply(null, x), Math.min.apply(null, y)], [Math.max.apply(null, x), Math.max.apply(null, y)]), !smooth, [pad.top + 28, pad.bottom + 28, pad.left + 28, pad.right + 28], maxZ || 16);
     };
-    this.refresh = schedule;
-  }
-
-  // 配置了高德 key：用高德地图（同样的点、颜色、卡片），点多时用高德的聚合插件
-  function AMapMap(el, AMap) {
-    var map = new AMap.Map(el, { zoom: 12, resizeEnable: true, mapStyle: DARK ? 'amap://styles/dark' : 'amap://styles/whitesmoke' });
-    var info = new AMap.InfoWindow({ isCustom: true, offset: new AMap.Pixel(0, -30), autoMove: true });
-    map.on('click', function () { info.close(); });
-    var cluster = null, markers = [], me = null, pts = [];
-    function open(p) { info.setContent(p.html); info.open(map, [p.lng, p.lat]); }
-    this.set = function (list, o) {
-      o = o || {};
-      pts = list.filter(function (p) { return !isNaN(p.lat) && p.lat != null; });
-      info.close();
-      if (cluster) { cluster.setMap(null); cluster = null; }
-      if (markers.length) { map.remove(markers); markers = []; }
-      if (me) { map.remove(me); me = null; }
-      if (pts.length > 12 && AMap.MarkerCluster) {
-        cluster = new AMap.MarkerCluster(map, pts.map(function (p, i) { return { lnglat: [p.lng, p.lat], i: i }; }), {
-          gridSize: 48,
-          renderMarker: function (ctx) {
-            var p = pts[ctx.data[0].i];
-            ctx.marker.setContent(pinHTML(p));
-            ctx.marker.setAnchor('bottom-center');
-            ctx.marker.setTitle(p.n);
-            ctx.marker.on('click', function () { open(p); });
-          },
-          renderClusterMarker: function (ctx) {
-            var p = pts[ctx.clusterData[0].i];
-            ctx.marker.setContent('<span class="smap-cl ' + esc(p.s || '') + '">' + ctx.count + '</span>');
-            ctx.marker.setAnchor('center');
-          },
-        });
-      } else {
-        markers = pts.map(function (p) {
-          var mk = new AMap.Marker({ position: [p.lng, p.lat], title: p.n, anchor: 'bottom-center', content: pinHTML(p), zIndex: p.hl ? 150 : 100 });
-          mk.on('click', function () { open(p); });
-          return mk;
-        });
-        if (markers.length) map.add(markers);
-      }
-      if (o.here) { me = new AMap.Marker({ position: [o.here[1], o.here[0]], anchor: 'center', content: '<span class="me"></span>', zIndex: 200 }); map.add(me); }
-      var all = (o.focus || pts).map(function (p) { return [p.lng, p.lat]; });
-      if (o.here) all.push([o.here[1], o.here[0]]);
-      if (all.length === 1) { map.setZoomAndCenter(o.maxZoom || 16, all[0]); return; }
-      if (!all.length) return;
-      var lngs = all.map(function (a) { return a[0]; }), lats = all.map(function (a) { return a[1]; });
-      map.setBounds(new AMap.Bounds([Math.min.apply(null, lngs), Math.min.apply(null, lats)], [Math.max.apply(null, lngs), Math.max.apply(null, lats)]), false, [56, 56, 56, 56]);
-      if (map.getZoom() > (o.maxZoom || 16)) map.setZoom(o.maxZoom || 16);
+    this.reveal = function (id) {
+      var p = byId[id], s = map.getSize();
+      if (!p) return;
+      var a = px(p), l = pad.left + 56, r = s.width - pad.right - 56, t = pad.top + 34, b = s.height - pad.bottom - (a[0] > s.width - 125 ? 124 : 52);
+      var dx = a[0] < l ? a[0] - l : a[0] > r ? a[0] - r : 0, dy = a[1] < t ? a[1] - t : a[1] > b ? a[1] - b : 0;
+      if (dx || dy) map.panBy(-dx, -dy);
     };
-    this.refresh = function () { if (map.resize) map.resize(); };
+    this.inView = function () {
+      var s = map.getSize();
+      return pts.filter(function (p) { var a = px(p); return a[0] > pad.left && a[0] < s.width - pad.right && a[1] > pad.top && a[1] < s.height - pad.bottom; });
+    };
   }
 
-  function makeMap(el, opts) {
-    opts = opts || {};
-    var api = { impl: null, last: null };
-    function useTiles() { el.innerHTML = ''; api.impl = new TileMap(el, opts); if (api.last) api.impl.set(api.last[0], api.last[1]); }
-    if (AMAP_KEY) {
-      loadAMap(AMAP_KEY, AMAP_SEC).then(function (AMap) {
-        try { api.impl = new AMapMap(el, AMap); if (api.last) api.impl.set(api.last[0], api.last[1]); }
-        catch (err) { useTiles(); }
-      }, useTiles);
-    } else useTiles();
-    api.set = function (list, o) { api.last = [list, o]; if (api.impl) api.impl.set(list, o); };
-    api.refresh = function () { if (api.impl) api.impl.refresh(); };
-    return api;
+  // 建一张地图，拿到后交给 ready。高德加载不了就用自己画的
+  function make(el, o, ready) {
+    function own() { el.innerHTML = ''; ready(new TileMap(el, o)); }
+    if (!AMAP_KEY) { own(); return; }
+    loadAMap().then(function (AMap) {
+      var map;
+      try { map = new AMapMap(el, o, AMap); } catch (err) { own(); return; }
+      ready(map);
+    }, own);
   }
 
-  // 只在地图滚到眼前时才创建（省流量，餐厅页大多数人不往下翻）
+  /* ---------- 定位：只在用户点了按钮后调用 ---------- */
+  function locate() {
+    return new Promise(function (resolve, reject) {
+      if (!navigator.geolocation) { reject({ code: 0 }); return; }
+      navigator.geolocation.getCurrentPosition(function (p) {
+        resolve(geo.toGcj(p.coords.latitude, p.coords.longitude));
+      }, reject, { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 });
+    });
+  }
+  function locateError(err) {
+    if (err && err.code === 1) return '没有获得定位权限。可以在浏览器设置里允许本站使用位置，或者按城市浏览。';
+    if (err && err.code === 0) return '这个浏览器不支持定位，可以按城市浏览。';
+    return '暂时没能获取位置，请稍后再试，或者按城市浏览。';
+  }
+
+  /* ---------- 餐厅页：小地图。滚到眼前才创建，省流量 ---------- */
   function whenVisible(el, fn) {
     if (!window.IntersectionObserver) { fn(); return; }
     var io = new IntersectionObserver(function (es) {
@@ -395,21 +764,12 @@ window.ShidanMap = (function () {
     }, { rootMargin: '200px' });
     io.observe(el);
   }
-
-  /* ---------- 餐厅页：小地图 ---------- */
-  function initRestaurantMap(el) {
-    var name = el.getAttribute('data-name') || '';
-    var self = {
-      id: '_self', lat: parseFloat(el.getAttribute('data-lat')), lng: parseFloat(el.getAttribute('data-lng')),
-      s: el.getAttribute('data-style') || '', n: name, hl: true,
-      html: '<div class="pop"><b>' + esc(name) + '</b><span>' + esc(el.getAttribute('data-addr') || '这家餐厅') + '</span></div>',
-    };
-    whenVisible(el, function () {
-      makeMap(el, { coop: true }).set([self], { maxZoom: 16 });
-    });
-  }
   var small = $('[data-rmap]');
-  if (small) initRestaurantMap(small);
+  if (small) whenVisible(small, function () {
+    var self = { id: '_self', lat: parseFloat(small.getAttribute('data-lat')), lng: parseFloat(small.getAttribute('data-lng')), tags: (small.getAttribute('data-tags') || '').split('|').filter(Boolean).map(function (t) { return t.split(','); }), n: small.getAttribute('data-name') || '' };
+    dress(self);
+    make(small, { small: true }, function (map) { map.setPoints([self]); map.select('_self'); map.fit([self], 15); });
+  });
 
-  return { geo: geo, make: makeMap, focus: focus, litePoint: litePoint, rowPoint: rowPoint };
+  return { geo: geo, make: make, place: place, pickNames: pickNames, core: core, dress: dress, litePoint: litePoint, rowPoint: rowPoint, locate: locate, locateError: locateError };
 })();

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" data-base="/" data-v="53ecdc00" data-aliases='{"fu-1088": "fu-1088-shanghai", "xin-rong-ji-nanyang-road-shanghai": "the-house-of-rong-shanghai"}'>
+<html lang="zh-CN" data-base="/" data-v="f08f95ff" data-aliases='{"fu-1088": "fu-1088-shanghai", "xin-rong-ji-nanyang-road-shanghai": "the-house-of-rong-shanghai"}'>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -18,13 +18,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/icon.png" type="image/png">
 <link rel="apple-touch-icon" href="/assets/icon.png">
-<link rel="stylesheet" href="/assets/style.css?v=53ecdc00">
-<script src="/assets/visits.js?v=53ecdc00" defer></script>
-<script src="/assets/hours.js?v=53ecdc00" defer></script>
-<script src="/assets/app.js?v=53ecdc00" defer></script>
-<script src="/assets/search.js?v=53ecdc00" defer></script>
-<script src="/assets/map.js?v=53ecdc00" defer></script>
-<script src="/assets/lists.js?v=53ecdc00" defer></script></head>
+<link rel="stylesheet" href="/assets/style.css?v=f08f95ff">
+<script src="/assets/visits.js?v=f08f95ff" defer></script>
+<script src="/assets/hours.js?v=f08f95ff" defer></script>
+<script src="/assets/app.js?v=f08f95ff" defer></script>
+<script src="/assets/search.js?v=f08f95ff" defer></script>
+<script src="/assets/map.js?v=f08f95ff" defer></script>
+<script src="/assets/mapview.js?v=f08f95ff" defer></script>
+<script src="/assets/lists.js?v=f08f95ff" defer></script></head>
 <body class="">
 <header class="top">
   <div class="top-in">
@@ -55,6 +56,8 @@
     <p class="sub">116 家餐厅 · 米其林 · 黑珍珠 · 世界50佳 · 亚洲50佳</p>
   </header>
 
+  <div class="filters" data-filters>
+  <button class="map-back" type="button" data-map-back aria-label="回到列表"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
   <div class="chips" role="group" aria-label="按榜单筛选" data-chips>
     <button class="chip" type="button" data-chip="all" aria-pressed="true">全部</button>
 <button class="chip" type="button" data-chip="michelin-star" aria-pressed="false">米其林星级</button><button class="chip" type="button" data-chip="bib" aria-pressed="false">必比登</button><button class="chip" type="button" data-chip="selected" aria-pressed="false">米其林入选</button><button class="chip" type="button" data-chip="blackpearl" aria-pressed="false">黑珍珠</button><button class="chip" type="button" data-chip="w50b" aria-pressed="false">世界50佳</button><button class="chip" type="button" data-chip="a50b" aria-pressed="false">亚洲50佳</button><button class="chip" type="button" data-chip="consensus" aria-pressed="false">多榜共识</button>  </div>
@@ -90,16 +93,13 @@
     </div>
     <span class="count" data-count>116 家餐厅</span>
   </div>
+  </div>
 
   <div class="seg view-seg" role="group" aria-label="显示方式">
     <button type="button" data-cview="list" aria-pressed="true">列表</button>
     <button type="button" data-cview="map" aria-pressed="false">地图</button>
   </div>
-  <div class="city-map" data-city-map hidden>
-    <div class="map-box"><div class="map-canvas" data-city-canvas></div></div>
-    <div class="map-legend" aria-label="图例"><span><i class="pin michelin"></i>米其林星级</span><span><i class="pin bib"></i>必比登</span><span><i class="pin blackpearl"></i>黑珍珠</span><span><i class="pin fifty"></i>50佳</span><span><i class="pin selected"></i>米其林入选</span></div>
-    <p class="foot-note" data-city-map-note></p>
-  </div>
+  <div data-map-view hidden></div>
 
   <div class="list" data-rows>
 <a class="row" href="/r/xin-rong-ji-xinyuan-south-road/" data-row data-id="xin-rong-ji-xinyuan-south-road" data-codes="a50b blackpearl michelin-star michelin:3star blackpearl:2 consensus cu:taizhou" data-pinyin="xinrongjixinyuannanlu" data-cny="1017" data-price="4" data-lat="39.947736" data-lng="116.456330">

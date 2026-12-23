@@ -1,31 +1,21 @@
-/* 城市页的筛选、排序和地图；附近页。要先加载 map.js。 */
+/* 城市页的筛选、排序和地图；附近页。要先加载 map.js 和 mapview.js。 */
 (function () {
   'use strict';
   var S = window.Shidan, M = window.ShidanMap, $ = S.$, $$ = S.$$, geo = M.geo;
   var SORTS = ['name', 'price-asc', 'price-desc'], TIMES = ['now', 'lunch', 'dinner'];
 
   function press(buttons, attr, value) {
-    buttons.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute(attr) === value ? 'true' : 'false'); });
+    buttons.forEach(function (b) {
+      var on = b.getAttribute(attr) === value, bar = b.parentNode;
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (on && (b.offsetLeft < bar.scrollLeft || b.offsetLeft + b.offsetWidth > bar.scrollLeft + bar.clientWidth)) bar.scrollLeft = b.offsetLeft - 60; // 选中的筛选滑到看得见的地方
+    });
   }
   /* 没有价格的不管怎么排都在最后 */
   function byPrice(x, y, order) {
     if (!x || !y) return Number(!x) - Number(!y);
     return order === 'price-asc' ? x - y : y - x;
   }
-  function locate() {
-    return new Promise(function (resolve, reject) {
-      if (!navigator.geolocation) { reject({ code: 0 }); return; }
-      navigator.geolocation.getCurrentPosition(function (p) {
-        resolve(geo.toGcj(p.coords.latitude, p.coords.longitude));
-      }, reject, { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 });
-    });
-  }
-  function locateError(err) {
-    if (err && err.code === 1) return '没有获得定位权限。可以在浏览器设置里允许本站使用位置，或者按城市浏览。';
-    if (err && err.code === 0) return '这个浏览器不支持定位，可以按城市浏览。';
-    return '暂时没能获取位置，请稍后再试，或者按城市浏览。';
-  }
-
   /* ---------- 城市页 ---------- */
   function initCity(wrap) {
     var rows = $$('[data-row]', wrap).map(function (el, i) {
@@ -38,7 +28,8 @@
     var chips = $$('[data-chip]'), views = $$('[data-cview]'), levels = $$('[data-level]');
     var sortSel = $('[data-sort]'), cuisineSel = $('[data-cuisine]'), priceSel = $('[data-price-sel]'), timeSel = $('[data-time]');
     var countEl = $('[data-count]'), emptyEl = $('[data-empty]');
-    var mapBox = $('[data-city-map]'), map = null;
+    var mapBox = $('[data-map-view]'), aimed = false;
+    var map = mapBox && window.ShidanMapView(mapBox, { top: $('[data-filters]'), all: closeMap, what: '这座城市的上榜餐厅' });
     var state = { f: 'all', c: '', s: 'tier', l: '', p: '', t: '', v: 'list' }, here = null;
 
     function hasOption(sel, value) { return !!sel && Array.prototype.some.call(sel.options, function (o) { return o.value === value; }); }
@@ -87,24 +78,31 @@
       timeSel.value = state.t;
       countEl.textContent = shown.length + ' 家餐厅';
       emptyEl.hidden = shown.length > 0;
-      wrap.hidden = state.v === 'map';
-      if (mapBox) mapBox.hidden = state.v !== 'map' || !shown.length;
-      if (mapBox && !mapBox.hidden) drawMap(shown);
+      wrap.inert = state.v === 'map';
+      if (map) map.show(state.v === 'map');
+      if (map && state.v === 'map') drawMap(shown);
       writeHash();
     }
     function drawMap(shown) {
-      var pts = shown.filter(function (r) { return !isNaN(r.lat); }).map(function (r) { return M.rowPoint(r.el); });
-      var focus = M.focus(pts), off = shown.length - pts.length, far = pts.length - focus.length;
-      if (!map) map = M.make($('[data-city-canvas]', mapBox));
-      map.set(pts, { here: here, focus: focus });
-      map.refresh();
-      $('[data-city-map-note]', mapBox).textContent = shown.length + ' 家餐厅' + (far ? '，其中 ' + far + ' 家离市区较远，缩小地图可以看到' : '') +
-        (off ? (far ? '，' : '，其中 ') + off + ' 家暂未上图' : '');
+      var pts = shown.filter(function (r) { return !isNaN(r.lat); }).map(function (r) { return M.dress(r.pt || (r.pt = M.rowPoint(r.el)), state.f); });
+      map.set(pts, { fit: aimed ? null : M.core(pts), all: '全部 ' + shown.length + ' 家' });
+      aimed = true;
+    }
+    /* 进地图时在浏览器历史里多记一步，手机上往回滑就是回到列表 */
+    function openMap() {
+      history.pushState({ pushed: 1 }, '', location.href);
+      state.v = 'map';
+      apply();
+    }
+    function closeMap() {
+      if (S.recall('pushed')) { history.back(); return; }
+      state.v = 'list';
+      apply();
     }
     function sortByDistance() {
       if (!rows.some(function (r) { return !isNaN(r.lat); })) { S.toast('这里的餐厅还没有精确坐标，暂时不能按距离排。'); apply(); return; }
       if (!here) S.toast('正在获取位置…');
-      (here ? Promise.resolve(here) : locate()).then(function (pos) {
+      (here ? Promise.resolve(here) : M.locate()).then(function (pos) {
         here = pos;
         rows.forEach(function (r) {
           r.dist = isNaN(r.lat) ? null : geo.meters(pos[0], pos[1], r.lat, r.lng);
@@ -113,7 +111,7 @@
         state.s = 'distance';
         apply();
         S.restoreScroll();
-      }, function (err) { S.toast(locateError(err)); state.s = 'tier'; apply(); });
+      }, function (err) { S.toast(M.locateError(err)); state.s = 'tier'; apply(); });
     }
 
     chips.forEach(function (c) {
@@ -123,7 +121,12 @@
         apply();
       });
     });
-    views.forEach(function (b) { b.addEventListener('click', function () { state.v = b.getAttribute('data-cview'); apply(); }); });
+    views.forEach(function (b) { b.addEventListener('click', function () { if (b.getAttribute('data-cview') === 'map' && state.v !== 'map') openMap(); }); });
+    if (map) $('[data-map-back]').addEventListener('click', closeMap);
+    window.addEventListener('popstate', function () {
+      state.v = map && new URLSearchParams(location.hash.slice(1)).get('v') === 'map' ? 'map' : 'list';
+      apply();
+    });
     [[cuisineSel, 'c'], [priceSel, 'p'], [timeSel, 't']].concat(levels.map(function (s) { return [s, 'l']; })).forEach(function (x) {
       if (x[0]) x[0].addEventListener('change', function () { state[x[1]] = x[0].value; apply(); });
     });
@@ -138,14 +141,19 @@
     if (S.recall('near')) sortByDistance();
   }
 
-  /* ---------- 附近：城市地图 / 列表，按榜单筛选，点了按钮才定位 ---------- */
+  /* ---------- 附近：全屏地图上是所有城市的餐厅，选城市就是把镜头挪过去；也可以看列表 ---------- */
   function initNearby(page) {
     var btn = $('[data-locate]', page), msg = $('[data-nearby-msg]', page), sum = $('[data-nb-sum]', page), listEl = $('[data-nearby-list]', page);
-    var mapBox = $('[data-nb-map]', page), offEl = $('[data-nb-off]', page);
     var citySel = $('[data-nb-city]', page), sortSel = $('[data-nb-sort]', page), timeSel = $('[data-nb-time]', page), nearOpt = $('option[data-near]', citySel);
     var views = $$('[data-view]', page), chips = $$('[data-nb-f]', page);
     var state = { view: 'map', city: '', here: null, f: 'all' };
-    var all = null, map = null;
+    var all = null, points = {}, aim = true; // aim：下次画地图时把镜头对准所选城市
+    var map = window.ShidanMapView($('[data-map-view]', page), {
+      top: $('[data-filters]', page),
+      all: function () { state.view = 'list'; render(); window.scrollTo(0, 0); },
+      onHere: function (pos, close) { if (close) { state.here = pos; render(); } },
+      onIdle: follow
+    });
 
     function say(text) { msg.textContent = text; msg.hidden = !text; }
     function readHash() {
@@ -171,7 +179,7 @@
       return !!r.on && (state.f === 'all' || state.f.split('|').some(function (c) { return f.indexOf(c) !== -1; })) &&
         (!timeSel.value || window.ShidanHours.match(r.h, timeSel.value));
     }
-    /* 定位后按距离取最近 50 家；否则是所选城市的全部餐厅（按荣誉层级） */
+    /* 列表：定位后按距离取最近 50 家；否则是所选城市的全部餐厅（按荣誉层级） */
     function current() {
       var rows = all.filter(pass);
       if (!state.here) return rows.filter(function (r) { return r.ci === state.city; }).map(function (r) { return { r: r, d: null }; });
@@ -196,45 +204,63 @@
       }).join('') : '<p class="empty">没有符合条件的餐厅。</p>';
       S.paintHours(listEl);
     }
-    function drawMap(items) {
-      var pts = items.filter(function (x) { return x.r.lat != null; }).map(function (x) { return M.litePoint(x.r); });
-      offEl.hidden = !!pts.length;
-      if (!pts.length) offEl.innerHTML = '<b>这里没有可以上图的餐厅</b><span>' + (items.length ? '这些餐厅还没有录入精确坐标，请切换到列表查看。' : '换一个榜单、时间或城市试试。') + '</span>';
-      if (!map) map = M.make($('[data-nb-canvas]', page));
-      map.set(pts, { here: state.here, focus: state.here ? null : M.focus(pts) });
-      map.refresh();
+    function allText(n) { return (state.here ? '最近 ' : '全部 ') + n + ' 家'; }
+    function drawMap(count) {
+      var pts = all.filter(function (r) { return r.lat != null && pass(r); }).map(function (r) { return M.dress(points[r.id] || (points[r.id] = M.litePoint(r)), state.f); });
+      var town = pts.filter(function (p) { return p.ci === state.city; });
+      map.set(pts, { fit: aim && !state.here && town.length ? M.core(town) : null, stay: true, all: allText(count) });
+      var go = aim && state.here;
+      aim = false;
+      if (go) map.goHere(go);
     }
-    function render() {
+    /* 地图拖到别的城市，上面的城市名跟着换 */
+    function follow(view, inside) {
+      if (!all || !inside.length || view.z < 8) return;
+      var best = inside[0], min = Infinity;
+      inside.forEach(function (p) { var d = geo.meters(view.lat, view.lng, p.lat, p.lng); if (d < min) { min = d; best = p; } });
+      var at = state.here && geo.meters(state.here[0], state.here[1], view.lat, view.lng) < 20000;
+      if (best.ci === state.city && !!at === !!state.here) return;
+      state.city = best.ci;
+      if (!at) state.here = null;
+      paintBars();
+      map.total(allText(current().length));
+      writeHash();
+    }
+    function paintBars() {
       press(views, 'data-view', state.view);
       press(chips, 'data-nb-f', state.f);
-      mapBox.hidden = $('.map-legend', page).hidden = state.view !== 'map';
       listEl.hidden = sortSel.hidden = state.view !== 'list';
       sortSel.options[0].textContent = state.here ? '按距离' : '按荣誉层级';
       nearOpt.hidden = !state.here;
       citySel.value = state.here ? '' : state.city;
+      btn.classList.toggle('ghost', !!state.here);
+      $('span', btn).textContent = state.here ? '重新定位' : '使用我的位置';
+    }
+    function render() {
+      paintBars();
+      map.show(state.view === 'map');
       if (!all) return;
       var items = current();
       sum.textContent = summary(items);
-      if (state.view === 'list') drawList(items); else drawMap(items);
+      if (state.view === 'list') drawList(items); else drawMap(items.length);
       writeHash();
     }
     function useHere() {
       btn.disabled = true;
       say('正在获取位置…');
-      return locate().then(function (pos) {
+      return M.locate().then(function (pos) {
         state.here = pos;
-        btn.classList.add('ghost');
-        $('span', btn).textContent = '重新定位';
+        aim = true;
         btn.disabled = false;
         render();
-      }, function (err) { btn.disabled = false; say(locateError(err)); });
+      }, function (err) { btn.disabled = false; say(M.locateError(err)); });
     }
 
     views.forEach(function (v) { v.addEventListener('click', function () { state.view = v.getAttribute('data-view'); render(); }); });
     chips.forEach(function (c) { c.addEventListener('click', function () { state.f = c.getAttribute('data-nb-f'); render(); }); });
     sortSel.addEventListener('change', render);
     timeSel.addEventListener('change', render);
-    citySel.addEventListener('change', function () { state.city = citySel.value; state.here = null; render(); });
+    citySel.addEventListener('change', function () { state.city = citySel.value; state.here = null; aim = true; render(); });
     btn.addEventListener('click', useHere);
 
     readHash();
@@ -242,9 +268,9 @@
     render();
     S.getData().then(function (data) {
       all = data.rows;
-      if (S.recall('near')) useHere().then(S.restoreScroll); // 从餐厅页返回，之前是按距离看的
+      if (S.recall('near') && state.view === 'list') useHere().then(S.restoreScroll); // 从餐厅页返回，之前是按距离看的
       else { render(); S.restoreScroll(); }
-    }, function () { say('数据暂时加载不了，请稍后再试。'); });
+    }, function () { say('数据暂时加载不了，请稍后再试。'); S.toast('数据暂时加载不了，请稍后再试。'); });
   }
 
   var rows = $('[data-rows]'), page = $('[data-nearby-page]');
