@@ -3,14 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>我的清单 · 食单</title>
+<title>我的美食档案 · 食单</title>
 <meta name="description" content="汇集米其林指南、黑珍珠餐厅指南、世界50佳与亚洲50佳在中国内地、香港、澳门和台湾的评选结果，每一条荣誉都可追溯到官方出处。">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta name="format-detection" content="telephone=no">
-<link rel="canonical" href="https://tommyren0630.github.io/saved/"><link rel="stylesheet" href="/assets/style.css?v=21328345">
-<script src="/assets/app.js?v=21328345" defer></script>
-</head>
+<link rel="canonical" href="https://tommyren0630.github.io/saved/"><link rel="stylesheet" href="/assets/style.css?v=4a339d51">
+<script src="/assets/visits.js?v=4a339d51" defer></script>
+<script src="/assets/app.js?v=4a339d51" defer></script>
+<script src="/assets/archive.js?v=4a339d51" defer></script></head>
 <body class="">
 <header class="top">
   <div class="top-in">
@@ -19,7 +20,7 @@
       <a href="/cities/">城市</a>
       <a href="/editions/">发榜动态</a>
       <a href="/nearby/">附近</a>
-      <a href="/saved/" aria-current="page">我的清单</a>
+      <a href="/saved/" aria-current="page">美食档案</a>
       <a href="/about/">关于</a>
     </nav>
     <div class="search" data-search role="search">
@@ -32,33 +33,169 @@
 </header>
 
 <main>
-<div class="wrap" data-saved-page>
-  <div class="lt first">
-    <h1>我的清单</h1>
-    <p class="sub">只保存在这台设备的浏览器里，不需要登录。</p>
+<div class="wrap arch" data-archive>
+  <noscript><p class="notice">美食档案保存在你的浏览器里，需要打开 JavaScript 才能显示。</p></noscript>
+  <p class="notice" data-a-error hidden>数据暂时加载不了，请检查网络后刷新。你的打卡记录还在，不受影响。</p>
+
+  <div class="a-card" data-view="home">
+    <div class="a-head"><span class="a-avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.500 20.500a7.500 7.500 0 0 1 15 0"/></svg></span><h1 tabindex="-1">我的美食档案</h1></div>
+    <div class="a-nums">
+      <a href="#records"><b data-a-visited>0</b><span>已打卡餐厅</span></a>
+      <a href="#wish"><b data-a-saved>0</b><span>想去餐厅</span></a>
+      <a href="#cities"><b data-a-cities>0</b><span>探索城市</span></a>
+    </div>
+
+    <section>
+      <h2>榜单打卡</h2>
+      <div class="a-guides">
+        <a class="michelin" href="#records&amp;g=michelin-star"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900L12 16.900l-5.200 2.800 1-5.900L3.500 9.700l5.900-.8z"/></svg><span>米其林星级</span><b><span data-a-guide="michelin-star">0</span> 家</b></a>
+        <a class="blackpearl" href="#records&amp;g=blackpearl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 9-9 9-9-9z"/></svg><span>黑珍珠</span><b><span data-a-guide="blackpearl">0</span> 家</b></a>
+        <a class="fifty" href="#records&amp;g=w50b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4c0 3 1 4.500 3.300 4.800M17 6h3c0 3-1 4.500-3.300 4.800M12 14v4M8.500 20h7M9.500 18h5"/></svg><span>世界50佳</span><b><span data-a-guide="w50b">0</span> 家</b></a>
+        <a class="fifty" href="#records&amp;g=a50b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5.500"/><path d="M8.800 13.500L7.500 21l4.500-2.500 4.500 2.500-1.300-7.500"/></svg><span>亚洲50佳</span><b><span data-a-guide="a50b">0</span> 家</b></a>
+      </div>
+    </section>
+
+    <section data-a-empty hidden>
+      <p class="empty">还没有打卡记录。<br>在餐厅页点“去过”，这里就会开始统计。</p>
+      <a class="btn full" href="/cities/">去找餐厅</a>
+    </section>
+
+    <section data-a-some hidden>
+      <div class="a-sec"><h2>城市探索进度</h2><a href="#cities">全部城市<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div>
+      <div data-a-top-cities></div>
+    </section>
+    <section data-a-some hidden>
+      <h2>我的菜系偏好</h2>
+      <div class="tastes" data-a-tastes></div>
+    </section>
+    <section data-a-some hidden>
+      <div class="a-sec"><h2>最近打卡</h2><a href="#records">全部记录<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div>
+      <div data-a-recent></div>
+    </section>
+
+    <section class="a-links">
+      <a href="#map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M3.500 6l5.500-2 6 2 5.500-2v14L15 20l-6-2-5.500 2zM9 4v14M15 6v14"/></svg><b>我的美食地图</b><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+      <a href="#wish"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v16l-5-3.5L7 20z"/></svg><b>我的心愿清单</b><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+      <a href="#report"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.500C10 5 7 4.500 3.500 4.500v13.500c3.500 0 6.500.5 8.500 2 2-1.500 5-2 8.500-2V4.500C17 4.500 14 5 12 6.500zM12 6.500V20"/></svg><b>年度美食报告</b><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+      <a href="#backup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10.500M7.500 10.500L12 15l4.500-4.500M4 15.500V20h16v-4.500"/></svg><b>数据备份与导出</b><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+    </section>
   </div>
 
-  <div class="seg" role="group" aria-label="清单类型" data-seg>
-    <button type="button" data-tab="saved" aria-pressed="true">想去 <span data-n="saved"></span></button>
-    <button type="button" data-tab="visited" aria-pressed="false">去过 <span data-n="visited"></span></button>
+  <div data-view="records" hidden>
+    <div class="a-top"><a class="back" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>美食档案</a><h1 tabindex="-1">打卡记录</h1></div>
+    <div class="chips" role="group" aria-label="按榜单筛选">
+<button class="chip" type="button" data-rec-g="" aria-pressed="false">全部</button><button class="chip" type="button" data-rec-g="michelin-star" aria-pressed="false">米其林星级</button><button class="chip" type="button" data-rec-g="blackpearl" aria-pressed="false">黑珍珠</button><button class="chip" type="button" data-rec-g="w50b" aria-pressed="false">世界50佳</button><button class="chip" type="button" data-rec-g="a50b" aria-pressed="false">亚洲50佳</button>    </div>
+    <div data-rec-list></div>
+    <p class="empty" data-rec-empty hidden></p>
+    <button class="wide-btn" type="button" data-share-visits hidden>分享打卡清单</button>
   </div>
 
-  <p class="notice" data-shared hidden>这是朋友分享给你的清单。<button class="btn ghost" type="button" data-import>加入我的清单</button></p>
-
-  <div class="list" data-saved-list></div>
-  <p class="empty" data-saved-empty hidden>还没有餐厅。在餐厅页点“收藏”或“去过”，就会出现在这里。</p>
-
-  <div data-saved-actions hidden>
-    <button class="wide-btn" type="button" data-share-list>分享这份清单</button>
+  <div data-view="cities" hidden>
+    <div class="a-top"><a class="back" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>美食档案</a><h1 tabindex="-1">城市探索进度</h1></div>
+    <div data-city-done-box hidden><div class="sec-h"><h2>去过的城市</h2><span class="count" data-city-done-n></span></div><div data-city-done></div></div>
+    <div data-city-todo-box><div class="sec-h"><h2>还没去过</h2><span class="count" data-city-todo-n></span></div>
+      <div data-city-todo>
+        <a class="prog" href="/city/shanghai/" data-city="shanghai" data-total="179"><b>上海</b><span data-n>0/179 家</span><i class="bar" aria-hidden="true"><i data-fill></i></i></a>
+        <a class="prog" href="/city/beijing/" data-city="beijing" data-total="118"><b>北京</b><span data-n>0/118 家</span><i class="bar" aria-hidden="true"><i data-fill></i></i></a>
+        <a class="prog" href="/city/hong-kong/" data-city="hong-kong" data-total="233"><b>香港</b><span data-n>0/233 家</span><i class="bar" aria-hidden="true"><i data-fill></i></i></a>
+        <a class="prog" href="/city/guangzhou/" data-city="guangzhou" data-total="122"><b>广州</b><span data-n>0/122 家</span><i class="bar" aria-hidden="true"><i data-fill></i></i></a>
+        <a class="prog" href="/city/shenzhen/" data-city="shenzhen" data-total="66"><b>深圳</b><span data-n>0/66 家</span><i class="bar" aria-hidden="true"><i data-fill></i></i></a>
+        <a class="prog" href="/city/chengdu/" data-city="chengdu" data-total="89"><b>成都</b><span data-n>0/89 家</span><i class="bar" aria-hidden="true"><i data-fill></i></i></a>
+        <a class="prog" href="/city/hangzhou/" data-city="hangzhou" data-total="92"><b>杭州</b><span data-n>0/92 家</span><i class="bar" aria-hidden="true"><i data-fill></i></i></a>
+        <a class="prog" href="/city/macau/" data-city="macau" data-total="67"><b>澳门</b><span data-n>0/67 家</span><i class="bar" aria-hidden="true"><i data-fill></i></i></a>
+        <a class="prog" href="/city/nanjing/" data-city="nanjing" data-total="41"><b>南京</b><span data-n>0/41 家</span><i class="bar" aria-hidden="true"><i data-fill></i></i></a>
+        <a class="prog" href="/city/suzhou/" data-city="suzhou" data-total="43"><b>苏州</b><span data-n>0/43 家</span><i class="bar" aria-hidden="true"><i data-fill></i></i></a>
+        <a class="prog" href="/city/xiamen/" data-city="xiamen" data-total="58"><b>厦门</b><span data-n>0/58 家</span><i class="bar" aria-hidden="true"><i data-fill></i></i></a>
+        <a class="prog" href="/city/fuzhou/" data-city="fuzhou" data-total="42"><b>福州</b><span data-n>0/42 家</span><i class="bar" aria-hidden="true"><i data-fill></i></i></a>
+        <a class="prog" href="/city/changsha/" data-city="changsha" data-total="35"><b>长沙</b><span data-n>0/35 家</span><i class="bar" aria-hidden="true"><i data-fill></i></i></a>
+        <a class="prog" href="/city/tianjin/" data-city="tianjin" data-total="27"><b>天津</b><span data-n>0/27 家</span><i class="bar" aria-hidden="true"><i data-fill></i></i></a>
+        <a class="prog" href="/city/taizhou/" data-city="taizhou" data-total="30"><b>台州</b><span data-n>0/30 家</span><i class="bar" aria-hidden="true"><i data-fill></i></i></a>
+        <a class="prog" href="/city/wenzhou/" data-city="wenzhou" data-total="25"><b>温州</b><span data-n>0/25 家</span><i class="bar" aria-hidden="true"><i data-fill></i></i></a>
+        <a class="prog" href="/city/quanzhou/" data-city="quanzhou" data-total="25"><b>泉州</b><span data-n>0/25 家</span><i class="bar" aria-hidden="true"><i data-fill></i></i></a>
+        <a class="prog" href="/city/yangzhou/" data-city="yangzhou" data-total="16"><b>扬州</b><span data-n>0/16 家</span><i class="bar" aria-hidden="true"><i data-fill></i></i></a>
+        <a class="prog" href="/city/changzhou/" data-city="changzhou" data-total="17"><b>常州</b><span data-n>0/17 家</span><i class="bar" aria-hidden="true"><i data-fill></i></i></a>
+        <a class="prog" href="/city/hengyang/" data-city="hengyang" data-total="16"><b>衡阳</b><span data-n>0/16 家</span><i class="bar" aria-hidden="true"><i data-fill></i></i></a>
+        <a class="prog" href="/city/yiyang/" data-city="yiyang" data-total="11"><b>益阳</b><span data-n>0/11 家</span><i class="bar" aria-hidden="true"><i data-fill></i></i></a>
+        <a class="prog" href="/city/ningde/" data-city="ningde" data-total="15"><b>宁德</b><span data-n>0/15 家</span><i class="bar" aria-hidden="true"><i data-fill></i></i></a>
+        <a class="prog" href="/city/chongqing/" data-city="chongqing" data-total="6"><b>重庆</b><span data-n>0/6 家</span><i class="bar" aria-hidden="true"><i data-fill></i></i></a>
+        <a class="prog" href="/city/wuhan/" data-city="wuhan" data-total="5"><b>武汉</b><span data-n>0/5 家</span><i class="bar" aria-hidden="true"><i data-fill></i></i></a>
+        <a class="prog" href="/city/xian/" data-city="xian" data-total="5"><b>西安</b><span data-n>0/5 家</span><i class="bar" aria-hidden="true"><i data-fill></i></i></a>
+        <a class="prog" href="/city/ningbo/" data-city="ningbo" data-total="5"><b>宁波</b><span data-n>0/5 家</span><i class="bar" aria-hidden="true"><i data-fill></i></i></a>
+        <a class="prog" href="/city/jinan/" data-city="jinan" data-total="3"><b>济南</b><span data-n>0/3 家</span><i class="bar" aria-hidden="true"><i data-fill></i></i></a>
+        <a class="prog" href="/city/wuxi/" data-city="wuxi" data-total="3"><b>无锡</b><span data-n>0/3 家</span><i class="bar" aria-hidden="true"><i data-fill></i></i></a>
+        <a class="prog" href="/city/kunming/" data-city="kunming" data-total="3"><b>昆明</b><span data-n>0/3 家</span><i class="bar" aria-hidden="true"><i data-fill></i></i></a>
+        <a class="prog" href="/city/shantou/" data-city="shantou" data-total="3"><b>汕头</b><span data-n>0/3 家</span><i class="bar" aria-hidden="true"><i data-fill></i></i></a>
+        <a class="prog" href="/city/nanchang/" data-city="nanchang" data-total="2"><b>南昌</b><span data-n>0/2 家</span><i class="bar" aria-hidden="true"><i data-fill></i></i></a>
+        <a class="prog" href="/city/shijiazhuang/" data-city="shijiazhuang" data-total="2"><b>石家庄</b><span data-n>0/2 家</span><i class="bar" aria-hidden="true"><i data-fill></i></i></a>
+        <a class="prog" href="/city/nantong/" data-city="nantong" data-total="2"><b>南通</b><span data-n>0/2 家</span><i class="bar" aria-hidden="true"><i data-fill></i></i></a>
+        <a class="prog" href="/city/qingdao/" data-city="qingdao" data-total="2"><b>青岛</b><span data-n>0/2 家</span><i class="bar" aria-hidden="true"><i data-fill></i></i></a>
+        <a class="prog" href="/city/shunde/" data-city="shunde" data-total="2"><b>顺德</b><span data-n>0/2 家</span><i class="bar" aria-hidden="true"><i data-fill></i></i></a>
+        <a class="prog" href="/city/shenyang/" data-city="shenyang" data-total="2"><b>沈阳</b><span data-n>0/2 家</span><i class="bar" aria-hidden="true"><i data-fill></i></i></a>
+        <a class="prog" href="/city/sanya/" data-city="sanya" data-total="2"><b>三亚</b><span data-n>0/2 家</span><i class="bar" aria-hidden="true"><i data-fill></i></i></a>
+        <a class="prog" href="/city/taipei/" data-city="taipei" data-total="157"><b>台北</b><span data-n>0/157 家</span><i class="bar" aria-hidden="true"><i data-fill></i></i></a>
+        <a class="prog" href="/city/taichung/" data-city="taichung" data-total="63"><b>台中</b><span data-n>0/63 家</span><i class="bar" aria-hidden="true"><i data-fill></i></i></a>
+        <a class="prog" href="/city/tainan/" data-city="tainan" data-total="61"><b>台南</b><span data-n>0/61 家</span><i class="bar" aria-hidden="true"><i data-fill></i></i></a>
+        <a class="prog" href="/city/kaohsiung/" data-city="kaohsiung" data-total="56"><b>高雄</b><span data-n>0/56 家</span><i class="bar" aria-hidden="true"><i data-fill></i></i></a>
+        <a class="prog" href="/city/new-taipei/" data-city="new-taipei" data-total="44"><b>新北</b><span data-n>0/44 家</span><i class="bar" aria-hidden="true"><i data-fill></i></i></a>
+        <a class="prog" href="/city/hsinchu-city/" data-city="hsinchu-city" data-total="27"><b>新竹市</b><span data-n>0/27 家</span><i class="bar" aria-hidden="true"><i data-fill></i></i></a>
+        <a class="prog" href="/city/hsinchu-county/" data-city="hsinchu-county" data-total="27"><b>新竹县</b><span data-n>0/27 家</span><i class="bar" aria-hidden="true"><i data-fill></i></i></a>
+      </div>
+    </div>
   </div>
-  <p class="foot-note">清掉浏览器数据会一并清掉清单。分享时只会生成一个包含餐厅编号的链接。</p>
+
+  <div data-view="map" hidden>
+    <div class="a-top"><a class="back" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>美食档案</a><h1 tabindex="-1">我的美食地图</h1></div>
+    <div class="seg" role="group" aria-label="地图上显示">
+      <button type="button" data-map-k="visited" aria-pressed="true">去过</button>
+      <button type="button" data-map-k="saved" aria-pressed="false">想去</button>
+    </div>
+    <p class="nb-sum" data-map-sum aria-live="polite"></p>
+    <div class="map-box" data-map-box><div class="map-canvas" data-map-canvas></div></div>
+    <div class="map-legend" aria-label="图例"><span><i class="pin michelin"></i>米其林星级</span><span><i class="pin bib"></i>必比登</span><span><i class="pin blackpearl"></i>黑珍珠</span><span><i class="pin fifty"></i>50佳</span><span><i class="pin selected"></i>米其林入选</span></div>
+  </div>
+
+  <div data-view="wish" hidden>
+    <div class="a-top"><a class="back" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>美食档案</a><h1 tabindex="-1">我的心愿清单</h1></div>
+    <p class="notice" data-shared hidden>这是朋友分享给你的清单。<button class="btn ghost" type="button" data-import>加入我的心愿清单</button></p>
+    <div class="a-bar" data-wish-bar hidden><select class="nb-city" data-wish-city aria-label="按城市筛选"></select></div>
+    <div class="list" data-wish-list></div>
+    <p class="empty" data-wish-empty hidden></p>
+    <button class="wide-btn" type="button" data-share-saved hidden>分享心愿清单</button>
+  </div>
+
+  <div data-view="report" hidden>
+    <div class="a-top"><a class="back" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>美食档案</a><h1 tabindex="-1">年度美食报告</h1></div>
+    <div class="a-bar" data-rep-bar><select class="nb-city" data-rep-year aria-label="选择年份"></select></div>
+    <div data-rep-body></div>
+    <p class="empty" data-rep-empty hidden></p>
+    <p class="foot-note" data-rep-note hidden></p>
+    <button class="wide-btn" type="button" data-rep-image hidden>生成分享图片</button>
+  </div>
+
+  <div data-view="backup" hidden>
+    <div class="a-top"><a class="back" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>美食档案</a><h1 tabindex="-1">数据备份与导出</h1></div>
+    <p class="notice">记录只存在这台设备的这个浏览器里，清理浏览器数据会一起清掉。换手机、换浏览器之前先备份。</p>
+    <div class="sec-h"><h2>备份</h2><span class="count" data-b-sum></span></div>
+    <div class="a-links">
+      <button type="button" data-b-file><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10.500M7.500 10.500L12 15l4.500-4.500M4 15.500V20h16v-4.500"/></svg><b>保存备份文件</b><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+      <button type="button" data-b-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><rect x="8.500" y="8.500" width="11.500" height="11.500" rx="2"/><path d="M15.500 8.500V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.500a2 2 0 0 0 2 2h2.500"/></svg><b>复制备份内容</b><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+      <button type="button" data-b-csv><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 10h16M4 14.500h16M10 10v9"/></svg><b>导出表格（CSV，可用 Excel 打开）</b><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+    </div>
+    <div class="sec-h"><h2>恢复</h2></div>
+    <label class="btn full ghost" for="b-pick">选择备份文件</label>
+    <input class="sr" type="file" id="b-pick" accept=".json,application/json,text/plain" data-b-pick>
+    <label class="f-lab" for="b-text">或者粘贴备份内容</label>
+    <textarea id="b-text" rows="4" data-b-text autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+    <p class="f-err" role="alert" data-b-err></p>
+    <div class="notice" data-b-ready hidden><span data-b-found></span><button class="btn" type="button" data-b-merge>合并到我的档案</button></div>
+  </div>
 </div>
 </main>
 
 <nav class="tabbar" aria-label="标签栏">
   <a href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z" fill="currentColor"/></svg>发现</a>
   <a href="/nearby/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 4L4 11l7 2 2 7z"/></svg>附近</a>
-  <a href="/saved/" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v16l-5-3.5L7 20z"/></svg>清单</a>
+  <a href="/saved/" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.500 20.500a7.500 7.500 0 0 1 15 0"/></svg>档案</a>
 </nav>
 <div class="toast" role="status" aria-live="polite" data-toast></div>
 </body>

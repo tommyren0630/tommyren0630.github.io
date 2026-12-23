@@ -1,4 +1,4 @@
-/* 食单前端：搜索、城市筛选、收藏与去过、清单分享、附近。无依赖，渐进增强（不开 JS 也能看全部内容）。 */
+/* 食单前端：搜索、城市筛选、收藏与打卡、附近、地图。我的美食档案在 archive.js，统计在 visits.js。无依赖，渐进增强（不开 JS 也能看全部内容）。 */
 (function () {
   'use strict';
 
@@ -37,35 +37,32 @@
     toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2200);
   }
 
-  /* ---------- 本地清单 ---------- */
+  /* ---------- 本地记录：想去（saved，只存编号）和打卡（visits，编号 + 日期 + 评分） ---------- */
   var aliases = JSON.parse(document.documentElement.getAttribute('data-aliases') || '{}');
+  var V = window.ShidanVisits;
+  function readLocal(key) {
+    try { return JSON.parse(localStorage.getItem('shidan.' + key)); } catch (e) { return null; }
+  }
+  function writeLocal(key, value) {
+    try { localStorage.setItem('shidan.' + key, JSON.stringify(value)); return true; } catch (e) { return false; }
+  }
   var store = {
-    key: function (kind) { return 'shidan.' + kind; },
-    get: function (kind) {
-      try {
-        var v = JSON.parse(localStorage.getItem(store.key(kind)) || '[]');
-        if (!Array.isArray(v)) return [];
-        return Array.from(new Set(v.map(function (id) {
-          return Object.prototype.hasOwnProperty.call(aliases, id) ? aliases[id] : id;
-        })));
-      } catch (e) { return []; }
-    },
-    set: function (kind, ids) {
-      try { localStorage.setItem(store.key(kind), JSON.stringify(ids)); return true; } catch (e) { return false; }
-    },
-    has: function (kind, id) { return store.get(kind).indexOf(id) !== -1; },
-    toggle: function (kind, id) {
-      var ids = store.get(kind);
-      var i = ids.indexOf(id);
+    saved: function () { return V.cleanIds(readLocal('saved'), aliases); },
+    setSaved: function (ids) { return writeLocal('saved', ids); },
+    // 2026-12-23 以前“去过”只存编号（shidan.visited），没有日期；第一次改动时转成新格式
+    visits: function () { return V.clean(readLocal('visits') || readLocal('visited'), aliases); },
+    setVisits: function (list) { return writeLocal('visits', list); },
+    visit: function (id) { return store.visits().filter(function (v) { return v.id === id; })[0] || null; },
+    has: function (kind, id) { return kind === 'visited' ? !!store.visit(id) : store.saved().indexOf(id) !== -1; },
+    toggleSaved: function (id) {
+      var ids = store.saved(), i = ids.indexOf(id);
       if (i === -1) ids.unshift(id); else ids.splice(i, 1);
-      return store.set(kind, ids) ? i === -1 : null;
+      return store.setSaved(ids) ? i === -1 : null;
     }
   };
+  var CANT_SAVE = '浏览器不允许保存，可能开启了无痕模式';
 
-  var SAVE_TEXT = {
-    saved: { on: '已收藏', off: '收藏', added: '已加入“想去”', removed: '已从“想去”移除' },
-    visited: { on: '已去过', off: '去过', added: '已标记为去过', removed: '已取消“去过”' }
-  };
+  var SAVE_TEXT = { saved: { on: '已收藏', off: '收藏' }, visited: { on: '已去过', off: '去过' } };
 
   function paintSaveButton(btn) {
     var kind = btn.getAttribute('data-kind');
@@ -75,18 +72,103 @@
     if (label) label.textContent = SAVE_TEXT[kind][on ? 'on' : 'off'];
     else btn.setAttribute('aria-label', SAVE_TEXT[kind][on ? 'on' : 'off']);
   }
+  function paintSaveButtons() { $$('[data-save]').forEach(paintSaveButton); }  // 餐厅页右上角和下面各有一个收藏按钮，一起更新
 
   function initSaveButtons(root) {
     $$('[data-save]', root).forEach(function (btn) {
       paintSaveButton(btn);
       btn.addEventListener('click', function () {
-        var kind = btn.getAttribute('data-kind');
-        var added = store.toggle(kind, btn.getAttribute('data-save'));
-        if (added === null) { toast('浏览器不允许保存，可能开启了无痕模式'); return; }
-        $$('[data-save]').forEach(paintSaveButton);  // 餐厅页右上角和下面各有一个收藏按钮，一起更新
-        toast(SAVE_TEXT[kind][added ? 'added' : 'removed']);
+        var id = btn.getAttribute('data-save');
+        if (btn.getAttribute('data-kind') === 'visited') { openVisit(id, btn.getAttribute('data-name'), paintSaveButtons); return; }
+        var added = store.toggleSaved(id);
+        if (added === null) { toast(CANT_SAVE); return; }
+        paintSaveButtons();
+        toast(added ? '已加入心愿清单' : '已从心愿清单移除');
       });
     });
+  }
+
+  /* ---------- 打卡弹窗：选日期、点星，新打卡和修改都用它 ---------- */
+  var STAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900L12 16.900l-5.200 2.800 1-5.900L3.500 9.700l5.900-.8z"/></svg>';
+  function starsHTML(n) {
+    var h = '';
+    for (var i = 1; i <= 5; i++) h += '<i' + (i <= n ? ' class="on"' : '') + '>' + STAR + '</i>';
+    return h;
+  }
+
+  var sheet = null;
+  function openSheet(html, label) {
+    if (!sheet) {
+      sheet = document.createElement('dialog');
+      sheet.className = 'sheet';
+      document.body.appendChild(sheet);
+      sheet.addEventListener('click', function (e) { if (e.target === sheet || e.target.closest('[data-close]')) closeSheet(); });
+      sheet.addEventListener('close', function () { document.documentElement.classList.remove('locked'); });
+    }
+    sheet.setAttribute('aria-label', label);
+    sheet.innerHTML = '<div class="sheet-in" tabindex="-1" autofocus>' + html + '</div>';
+    document.documentElement.classList.add('locked');
+    if (sheet.open) return sheet;
+    if (sheet.showModal) sheet.showModal(); else sheet.setAttribute('open', '');
+    return sheet;
+  }
+  function closeSheet() {
+    if (!sheet) return;
+    if (sheet.close) sheet.close(); else sheet.removeAttribute('open');
+    document.documentElement.classList.remove('locked');
+  }
+
+  function openVisit(id, name, done) {
+    var old = store.visit(id), wished = store.has('saved', id), today = V.day(new Date());
+    var rate = old ? old.r : 0, sure = false;
+    var box = openSheet(
+      '<div class="sheet-h"><h2>' + esc(name || '打卡') + '</h2><button type="button" class="sheet-x" data-close aria-label="关闭">×</button></div>' +
+      '<label class="f-row"><span>日期</span><input type="date" data-v-date max="' + today + '" value="' + (old ? old.d : today) + '"></label>' +
+      '<div class="f-row"><span id="v-rate">评分</span><span class="rate" role="group" aria-labelledby="v-rate">' + [1, 2, 3, 4, 5].map(function (n) {
+        return '<button type="button" data-n="' + n + '" aria-label="' + n + ' 星">' + STAR + '</button>';
+      }).join('') + '</span></div>' +
+      (wished ? '<label class="f-row"><span>从心愿清单移除</span><input type="checkbox" class="sw" data-v-wish' + (old ? '' : ' checked') + '></label>' : '') +
+      '<p class="f-err" role="alert" data-v-err></p>' +
+      '<button type="button" class="btn full" data-v-ok>' + (old ? '保存' : '打卡') + '</button>' +
+      (old ? '<button type="button" class="btn full plain" data-v-del>取消打卡</button>' : ''), '打卡');
+    var date = $('[data-v-date]', box), err = $('[data-v-err]', box), wish = $('[data-v-wish]', box), del = $('[data-v-del]', box);
+
+    function paint() {
+      $$('.rate button', box).forEach(function (b) {
+        var n = Number(b.getAttribute('data-n'));
+        b.classList.toggle('on', n <= rate);
+        b.setAttribute('aria-pressed', n === rate ? 'true' : 'false');
+      });
+    }
+    function finish(list, text) {
+      if (!store.setVisits(list)) { err.textContent = CANT_SAVE; return; }
+      if (wish && wish.checked && store.has('saved', id)) store.toggleSaved(id);
+      closeSheet();
+      toast(text);
+      if (done) done();
+    }
+    $$('.rate button', box).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var n = Number(b.getAttribute('data-n'));
+        rate = n === rate ? 0 : n;  // 再点一下同一颗星，取消评分
+        paint();
+      });
+    });
+    $('[data-v-ok]', box).addEventListener('click', function () {
+      if (date.validity && date.validity.badInput) { err.textContent = '日期没有填完整。不记得哪天可以整个清空。'; return; }
+      if (date.value && !V.validDate(date.value)) { err.textContent = '请检查日期。'; return; }
+      if (date.value > today) { err.textContent = '日期不能晚于今天。'; return; }
+      var list = store.visits(), rec = { id: id, d: date.value, r: rate }, at = -1;
+      list.forEach(function (v, i) { if (v.id === id) at = i; });
+      if (at === -1) list.unshift(rec); else list[at] = rec;
+      finish(list, old ? '已保存' : '已打卡');
+    });
+    if (del) del.addEventListener('click', function () {
+      if (!sure) { sure = true; del.textContent = '再点一次，删掉这条打卡'; del.classList.add('danger'); return; }
+      if (wish) wish.checked = false;
+      finish(store.visits().filter(function (v) { return v.id !== id; }), '已取消打卡');
+    });
+    paint();
   }
 
   /* ---------- 分享 ---------- */
@@ -410,90 +492,6 @@
       '<span class="row-m">' + esc(r.m) + (extra ? ' · ' + esc(extra) : '') + '</span>' +
       '<span class="row-p' + (r.p ? '' : ' none') + '">' + (r.p ? esc(r.p) : '暂无价格') + '</span>' +
       (tags ? '<span class="tags">' + tags + '</span>' : '') + '</span>' + CHEV + '</a>';
-  }
-
-  /* ---------- 我的清单 ---------- */
-  function initSavedPage() {
-    var page = $('[data-saved-page]');
-    if (!page) return;
-    var listEl = $('[data-saved-list]', page);
-    var emptyEl = $('[data-saved-empty]', page);
-    var actions = $('[data-saved-actions]', page);
-    var sharedBar = $('[data-shared]', page);
-    var segs = $$('[data-tab]', page);
-    var tab = 'saved';
-    var sharedIds = null;
-
-    window.addEventListener('hashchange', function () { location.reload(); });
-    var h = new URLSearchParams(location.hash.slice(1));
-    if (h.get('ids')) {
-      sharedIds = h.get('ids').split(',').filter(function (x) { return /^[a-z0-9][a-z0-9-]*$/.test(x); }).slice(0, 200);
-    }
-
-    getJSON('restaurants.json').then(function (all) {
-      var byId = {};
-      all.forEach(function (r) { byId[r.id] = r; });
-
-      function counts() {
-        ['saved', 'visited'].forEach(function (k) {
-          var n = store.get(k).filter(function (id) { return byId[id]; }).length;
-          var el = $('[data-n="' + k + '"]', page);
-          if (el) el.textContent = n ? n : '';
-        });
-      }
-
-      function render() {
-        var ids = sharedIds || store.get(tab);
-        var items = ids.map(function (id) { return byId[id]; }).filter(Boolean);
-        listEl.innerHTML = items.map(function (r) { return rowHTML(r); }).join('');
-        emptyEl.hidden = items.length !== 0;
-        if (sharedIds) emptyEl.textContent = '这份清单里的餐厅暂时都找不到了。';
-        actions.hidden = !!sharedIds || items.length === 0;
-        segs.forEach(function (s) {
-          s.setAttribute('aria-pressed', !sharedIds && s.getAttribute('data-tab') === tab ? 'true' : 'false');
-        });
-        counts();
-      }
-
-      segs.forEach(function (s) {
-        s.addEventListener('click', function () {
-          if (sharedIds) {
-            sharedIds = null;
-            sharedBar.hidden = true;
-            history.replaceState(null, '', location.pathname);
-          }
-          tab = s.getAttribute('data-tab');
-          render();
-        });
-      });
-
-      if (sharedIds) {
-        sharedBar.hidden = false;
-        $('[data-import]', page).addEventListener('click', function () {
-          var mine = store.get('saved');
-          var added = 0;
-          sharedIds.forEach(function (id) { if (byId[id] && mine.indexOf(id) === -1) { mine.push(id); added++; } });
-          if (!store.set('saved', mine)) { toast('浏览器不允许保存，可能开启了无痕模式'); return; }
-          sharedIds = null;
-          sharedBar.hidden = true;
-          history.replaceState(null, '', location.pathname);
-          tab = 'saved';
-          render();
-          toast(added ? '已加入 ' + added + ' 家到“想去”' : '这些餐厅都已经在你的清单里了');
-        });
-      }
-
-      $('[data-share-list]', page).addEventListener('click', function () {
-        var ids = store.get(tab).filter(function (id) { return byId[id]; });
-        var url = location.origin + BASE + 'saved/#ids=' + ids.join(',');
-        share(tab === 'saved' ? '我想去的餐厅' : '我去过的餐厅', url);
-      });
-
-      render();
-    }, function () {
-      emptyEl.textContent = '清单暂时加载不了，请稍后再试。';
-      emptyEl.hidden = false;
-    });
   }
 
   /* ---------- 地图：配置了高德 key 用高德地图；没有就用 OpenStreetMap 底图（自己画瓦片，不依赖别的库） ---------- */
@@ -1100,13 +1098,23 @@
     initShareButtons();
     initNavMenu();
     initCityFilters();
-    initSavedPage();
     initNearbyPage();
     initRestaurantMap();
     initStrips();
     initMatrix();
     initRestaurantShell();
   }
+  // 从餐厅页返回时，浏览器会直接拿出之前的页面；别的标签页也可能刚改过，按钮要重新对一遍
+  window.addEventListener('pageshow', function (e) { if (e.persisted) paintSaveButtons(); });
+  window.addEventListener('storage', paintSaveButtons);
+
+  // 给“我的美食档案”页（archive.js）用
+  window.Shidan = {
+    BASE: BASE, $: $, $$: $$, esc: esc, link: link, getJSON: getJSON, toast: toast, store: store, share: share, copy: copy, CANT_SAVE: CANT_SAVE,
+    openVisit: openVisit, openSheet: openSheet, closeSheet: closeSheet, starsHTML: starsHTML, tagsHTML: tagsHTML, thumbHTML: thumbHTML,
+    makeMap: makeMap, litePoint: litePoint, CHEV: CHEV
+  };
+
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
 })();
