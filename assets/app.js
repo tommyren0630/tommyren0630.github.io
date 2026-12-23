@@ -846,7 +846,7 @@
     io.observe(el);
   }
 
-  /* ---------- 餐厅页：小地图（这家店 + 附近上榜餐厅） ---------- */
+  /* ---------- 餐厅页：小地图 ---------- */
   function initRestaurantMap() {
     var el = $('[data-rmap]');
     if (!el) return;
@@ -856,9 +856,8 @@
       s: el.getAttribute('data-style') || '', n: name, hl: true,
       html: '<div class="pop"><b>' + esc(name) + '</b><span>' + esc(el.getAttribute('data-addr') || '这家餐厅') + '</span></div>',
     };
-    var near = $$('[data-near-list] [data-row]').filter(function (a) { return a.getAttribute('data-lat'); }).map(rowPoint);
     whenVisible(el, function () {
-      makeMap(el, { coop: true }).set([self].concat(near), { maxZoom: 16 });
+      makeMap(el, { coop: true }).set([self], { maxZoom: 16 });
     });
   }
 

@@ -306,8 +306,6 @@ section > .sec-h { margin-top: 40px; }
 .group { background: var(--card); border-radius: 14px; padding: 0 16px; }
 .cell { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 48px; padding: 12px 0; border-bottom: 0.5px solid var(--sep); }
 .cell:last-child { border-bottom: 0; }
-.cell .l { color: var(--label-2); flex: none; }
-.cell .r { text-align: right; }
 .cell .stack { display: flex; flex-direction: column; }
 .cell .stack small { font-size: 13px; color: var(--label-2); }
 .cell svg { flex: none; width: 16px; height: 16px; color: var(--label-3); }
@@ -345,11 +343,33 @@ details.navmenu > summary { height: 58px; }
 .hist-h span.michelin, .hist-h span.bib { color: var(--michelin); }
 .hist-h span.fifty { color: var(--fifty); }
 .years { display: grid; grid-template-columns: repeat(auto-fit, minmax(58px, 1fr)); gap: 6px; margin-top: 10px; text-align: center; }
-.hist-note summary { cursor: pointer; padding: 5px 0; }
-.hist-note .record { display: block; padding: 7px 0; line-height: 1.5; overflow-wrap: anywhere; }
 .years > div { display: flex; flex-direction: column; gap: 4px; }
 .years small { font-size: 13px; color: var(--label-2); }
 .years .now small { color: var(--label); font-weight: 600; }
+/* 历年荣誉对照表：一行一个榜单，一列一年，最近一年加粗。年份太多时表格自己横向滚动 */
+.matrix-box { overflow-x: auto; }
+.matrix { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; text-align: center; font-variant-numeric: tabular-nums; }
+.matrix th, .matrix td { height: 54px; padding: 0; border-bottom: 0.5px solid var(--sep); font-weight: 400; }
+.matrix tr > :first-child { width: 76px; text-align: left; position: sticky; left: 0; background: var(--bg); z-index: 1; }
+.matrix thead th, .matrix thead td { height: 38px; font-size: 14px; color: var(--label-2); }
+.matrix thead th:last-child { color: var(--label); font-weight: 600; }
+.matrix tbody tr:last-child > * { border-bottom: 0; }
+.matrix tbody th { font-size: 15px; font-weight: 500; white-space: nowrap; }
+.matrix tbody td { font-size: 17px; color: var(--gold); }
+.matrix tbody td:last-child { font-weight: 700; }
+.matrix a { display: block; line-height: 54px; white-space: nowrap; }
+.matrix .michelin a { color: var(--michelin); }
+.matrix .blackpearl a { color: var(--bp); }
+.matrix .michelin a, .matrix .blackpearl a { font-size: 14px; letter-spacing: 0; }
+.matrix span { color: var(--label-3); font-weight: 400; }
+.matrix small { font-size: 12px; font-weight: 400; color: var(--label-3); }
+.matrix a small { color: inherit; }
+@media (min-width: 760px) {
+  .matrix tr > :first-child { width: 130px; }
+  .matrix tbody th { font-size: 17px; }
+  .matrix tbody td { font-size: 19px; }
+  .matrix .michelin a, .matrix .blackpearl a { font-size: 19px; letter-spacing: 2px; }
+}
 .pill { height: 26px; border-radius: 7px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; background: var(--fill); color: var(--label-3); white-space: nowrap; overflow: hidden; }
 .pill.michelin, .pill.bib { background: var(--michelin-bg); color: var(--michelin); }
 .pill.selected { background: var(--selected-bg); color: var(--selected); }
@@ -429,7 +449,6 @@ main { padding-bottom: 48px; }
 .row-p.none { color: var(--label-3); }
 .flag { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 5px; background: var(--fill); color: var(--label-2); font-size: 12px; line-height: 18px; font-weight: 500; vertical-align: 2px; }
 .muted { color: var(--label-3); }
-.cell .r small { display: block; margin-top: 2px; font-size: 13px; color: var(--label-2); }
 
 /* 餐厅页大图 */
 .r-photo { margin: 16px 0 0; }
@@ -529,7 +548,6 @@ main { padding-bottom: 48px; }
 .pop-list .pin, .map-legend .pin { flex: none; width: 10px; height: 10px; margin: 0 0 0 2px; border-width: 1.5px; box-shadow: none; }
 .map-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 10px 4px 0; font-size: 13px; color: var(--label-2); }
 .map-legend span { display: inline-flex; align-items: center; gap: 6px; }
-.near .row:last-child { border-bottom: 0; }
 @media (prefers-color-scheme: dark) {
   .smap { background: #202124; }
   .smap-tiles { filter: invert(1) hue-rotate(180deg) saturate(0.45) brightness(1.05) contrast(0.9); }
@@ -590,7 +608,8 @@ main { padding-bottom: 48px; }
 /* ---------- 餐厅页：白底，一节一节用细线隔开 ---------- */
 .d-bar { display: flex; align-items: center; justify-content: space-between; }
 .detail .back { display: inline-flex; color: var(--label-2); }
-.detail .sub { margin-top: 6px; font-size: 16px; line-height: 22px; }
+.d-price span { white-space: nowrap; }
+.detail .sub { word-break: keep-all; overflow-wrap: anywhere; margin-top: 6px; font-size: 16px; line-height: 22px; }
 .detail .tags.big .tag { border-radius: 999px; padding: 0 12px; }
 .detail .tags.big .tag.blackpearl { background: var(--fill); color: var(--label); }
 .d-price { margin: 14px 0 0; font-size: 15px; line-height: 22px; color: var(--label-2); }
@@ -610,7 +629,6 @@ main { padding-bottom: 48px; }
 .detail .cell + .hist-note { margin: 0; padding-bottom: 12px; border-bottom: 0.5px solid var(--sep); }
 .detail .cell + .hist-note:last-child { border-bottom: 0; }
 .detail .r-map { margin-top: 12px; }
-.near .thumb { display: none; }
 .d-foot { font-size: 15px; line-height: 22px; color: var(--label-2); }
 .d-foot summary { display: flex; align-items: center; justify-content: space-between; min-height: 44px; cursor: pointer; list-style: none; }
 .d-foot summary::-webkit-details-marker { display: none; }
