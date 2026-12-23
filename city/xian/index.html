@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" data-base="/" data-aliases='{"fu-1088": "fu-1088-shanghai", "xin-rong-ji-nanyang-road-shanghai": "the-house-of-rong-shanghai"}'>
+<html lang="zh-CN" data-base="/" data-v="53ecdc00" data-aliases='{"fu-1088": "fu-1088-shanghai", "xin-rong-ji-nanyang-road-shanghai": "the-house-of-rong-shanghai"}'>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -8,10 +8,23 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta name="format-detection" content="telephone=no">
-<link rel="canonical" href="https://tommyren0630.github.io/city/xian/"><link rel="stylesheet" href="/assets/style.css?v=664f59e4">
-<script src="/assets/visits.js?v=664f59e4" defer></script>
-<script src="/assets/app.js?v=664f59e4" defer></script>
-</head>
+<link rel="canonical" href="https://tommyren0630.github.io/city/xian/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="食单">
+<meta property="og:url" content="https://tommyren0630.github.io/city/xian/">
+<meta property="og:title" content="西安的米其林、黑珍珠与50佳餐厅 · 食单">
+<meta property="og:description" content="西安共 5 家餐厅获得 黑珍珠 认可，按荣誉层级排列，每条荣誉都可追溯到官方出处。">
+<meta property="og:image" content="https://tommyren0630.github.io/assets/cities/xian.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icon.png">
+<link rel="stylesheet" href="/assets/style.css?v=53ecdc00">
+<script src="/assets/visits.js?v=53ecdc00" defer></script>
+<script src="/assets/hours.js?v=53ecdc00" defer></script>
+<script src="/assets/app.js?v=53ecdc00" defer></script>
+<script src="/assets/search.js?v=53ecdc00" defer></script>
+<script src="/assets/map.js?v=53ecdc00" defer></script>
+<script src="/assets/lists.js?v=53ecdc00" defer></script></head>
 <body class="">
 <header class="top">
   <div class="top-in">
@@ -59,63 +72,74 @@
       <label class="sr" for="cuisine">菜系</label>
       <select id="cuisine" data-cuisine>
         <option value="">全部菜系</option>
-<option value="fish-and-seafood">海鲜</option><option value="beijing-cuisine">京菜</option><option value="shaanxi">陕菜</option><option value="western">西餐</option><option value="cantonese">粤菜</option>      </select>
+<option value="cu:fish-and-seafood">海鲜</option><option value="cu:beijing-cuisine">京菜</option><option value="cu:shaanxi">陕菜</option><option value="cu:western">西餐</option><option value="cu:cantonese">粤菜</option>      </select>
       <label class="sr" for="level-m">米其林星级</label>
       <select id="level-m" data-level="michelin-star" hidden>
-        <option value="">全部星级</option><option value="1">一星</option><option value="2">二星</option><option value="3">三星</option>
+        <option value="">全部星级</option><option value="michelin:1star">一星</option><option value="michelin:2star">二星</option><option value="michelin:3star">三星</option>
       </select>
       <label class="sr" for="level-b">黑珍珠钻级</label>
       <select id="level-b" data-level="blackpearl" hidden>
-        <option value="">全部钻级</option><option value="1">一钻</option><option value="2">二钻</option><option value="3">三钻</option>
+        <option value="">全部钻级</option><option value="blackpearl:1">一钻</option><option value="blackpearl:2">二钻</option><option value="blackpearl:3">三钻</option>
       </select>
       <label class="sr" for="price">人均价格</label>
       <select id="price" data-price-sel>
         <option value="">人均不限</option>
 <option value="1">200 元及以下</option><option value="2">超过 200 至 500 元</option><option value="3">超过 500 至 1,000 元</option><option value="4">超过 1,000 元</option>      </select>
+      <label class="sr" for="time">营业时间</label>
+      <select id="time" data-time><option value="">时间不限</option><option value="now">现在营业</option><option value="lunch">今天午市</option><option value="dinner">今天晚市</option></select>
     </div>
     <span class="count" data-count>5 家餐厅</span>
   </div>
 
+  <div class="seg view-seg" role="group" aria-label="显示方式">
+    <button type="button" data-cview="list" aria-pressed="true">列表</button>
+    <button type="button" data-cview="map" aria-pressed="false">地图</button>
+  </div>
+  <div class="city-map" data-city-map hidden>
+    <div class="map-box"><div class="map-canvas" data-city-canvas></div></div>
+    <div class="map-legend" aria-label="图例"><span><i class="pin michelin"></i>米其林星级</span><span><i class="pin bib"></i>必比登</span><span><i class="pin blackpearl"></i>黑珍珠</span><span><i class="pin fifty"></i>50佳</span><span><i class="pin selected"></i>米其林入选</span></div>
+    <p class="foot-note" data-city-map-note></p>
+  </div>
 
   <div class="list" data-rows>
-<a class="row" href="/r/chang-an-hui-yuan-wei-shan/" data-row data-cny="37200" data-id="chang-an-hui-yuan-wei-shan" data-filters="blackpearl" data-consensus="1" data-cuisines="shaanxi" data-pinyin="changanhuiyuanweishancai" data-mstar="" data-bp="1" data-price="2">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/chang-an-hui-yuan-wei-shan.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+<a class="row" href="/r/chang-an-hui-yuan-wei-shan/" data-row data-id="chang-an-hui-yuan-wei-shan" data-codes="blackpearl blackpearl:1 cu:shaanxi" data-pinyin="changanhuiyuanweishancai" data-cny="372" data-price="2" data-lat="34.222251" data-lng="108.971586">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/chang-an-hui-yuan-wei-shan-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">长安荟·原味陕菜</span>
     <span class="row-m">陕菜<span data-dist></span></span>
-<span class="row-p">人均 ¥372</span>    <span class="tags"><span class="tag blackpearl" title="黑珍珠一钻（黑珍珠餐厅指南 2026）">◆ 黑珍珠</span></span>
+<span class="row-p"><span>人均 ¥372</span><span class="row-h" data-h="1130-1330,1730-2130"></span></span>    <span class="tags"><span class="tag blackpearl" title="黑珍珠一钻（黑珍珠餐厅指南 2026）">◆ 黑珍珠</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/da-dong-kao-ya-hai-shen/" data-row data-cny="36300" data-id="da-dong-kao-ya-hai-shen" data-filters="blackpearl" data-consensus="1" data-cuisines="beijing-cuisine" data-pinyin="dadongkaoyahaishenxiandian" data-mstar="" data-bp="1" data-price="2">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/da-dong-kao-ya-hai-shen.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/da-dong-kao-ya-hai-shen/" data-row data-id="da-dong-kao-ya-hai-shen" data-codes="blackpearl blackpearl:1 cu:beijing-cuisine" data-pinyin="dadongkaoyahaishenxiandian" data-cny="363" data-price="2" data-lat="34.247558" data-lng="108.948835">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/da-dong-kao-ya-hai-shen-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">大董烤鸭·海参(西安SKP店)</span>
     <span class="row-m">京菜<span data-dist></span></span>
-<span class="row-p">人均 ¥363</span>    <span class="tags"><span class="tag blackpearl" title="黑珍珠一钻（黑珍珠餐厅指南 2026）">◆ 黑珍珠</span></span>
+<span class="row-p"><span>人均 ¥363</span><span class="row-h" data-h="1100-2200"></span></span>    <span class="tags"><span class="tag blackpearl" title="黑珍珠一钻（黑珍珠餐厅指南 2026）">◆ 黑珍珠</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/lian-xi-can/" data-row data-cny="55000" data-id="lian-xi-can" data-filters="blackpearl" data-consensus="1" data-cuisines="western" data-pinyin="lianxicanqujiangdian" data-mstar="" data-bp="1" data-price="3">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/lian-xi-can.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/lian-xi-can/" data-row data-id="lian-xi-can" data-codes="blackpearl blackpearl:1 cu:western" data-pinyin="lianxicanqujiangdian" data-cny="550" data-price="3" data-lat="34.209710" data-lng="108.974682">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/lian-xi-can-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">莲西餐(曲江店)</span>
     <span class="row-m">西餐<span data-dist></span></span>
-<span class="row-p">人均 ¥550</span>    <span class="tags"><span class="tag blackpearl" title="黑珍珠一钻（黑珍珠餐厅指南 2026）">◆ 黑珍珠</span></span>
+<span class="row-p"><span>人均 ¥550</span><span class="row-h" data-h="1130-2200"></span></span>    <span class="tags"><span class="tag blackpearl" title="黑珍珠一钻（黑珍珠餐厅指南 2026）">◆ 黑珍珠</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/ming-jia-jia-yan-hai-xian/" data-row data-cny="38000" data-id="ming-jia-jia-yan-hai-xian" data-filters="blackpearl" data-consensus="1" data-cuisines="fish-and-seafood" data-pinyin="mingjiajiayanhaixianqingdaocaiyuanzicantingqujiangdian" data-mstar="" data-bp="1" data-price="2">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/ming-jia-jia-yan-hai-xian.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/ming-jia-jia-yan-hai-xian/" data-row data-id="ming-jia-jia-yan-hai-xian" data-codes="blackpearl blackpearl:1 cu:fish-and-seafood" data-pinyin="mingjiajiayanhaixianqingdaocaiyuanzicantingqujiangdian" data-cny="380" data-price="2" data-lat="34.207251" data-lng="108.975837">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/ming-jia-jia-yan-hai-xian-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">铭家家宴·海鲜青岛菜·院子餐厅(曲江店)</span>
     <span class="row-m">海鲜<span data-dist></span></span>
-<span class="row-p">人均 ¥380</span>    <span class="tags"><span class="tag blackpearl" title="黑珍珠一钻（黑珍珠餐厅指南 2026）">◆ 黑珍珠</span></span>
+<span class="row-p"><span>人均 ¥380</span><span class="row-h" data-h="1100-1400,1700-2230"></span></span>    <span class="tags"><span class="tag blackpearl" title="黑珍珠一钻（黑珍珠餐厅指南 2026）">◆ 黑珍珠</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/cai-feng-lou-zhong-can-ting/" data-row data-cny="37600" data-id="cai-feng-lou-zhong-can-ting" data-filters="blackpearl" data-consensus="1" data-cuisines="cantonese" data-pinyin="xiantanghuahuayijiudiancaifenglouzhongcanting" data-mstar="" data-bp="1" data-price="2">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/cai-feng-lou-zhong-can-ting.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/cai-feng-lou-zhong-can-ting/" data-row data-id="cai-feng-lou-zhong-can-ting" data-codes="blackpearl blackpearl:1 cu:cantonese" data-pinyin="xiantanghuahuayijiudiancaifenglouzhongcanting" data-cny="376" data-price="2" data-lat="34.216898" data-lng="108.968508">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/cai-feng-lou-zhong-can-ting-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">西安唐华华邑酒店 · 彩丰楼中餐厅</span>
     <span class="row-m">粤菜<span data-dist></span></span>
-<span class="row-p">人均 ¥376</span>    <span class="tags"><span class="tag blackpearl" title="黑珍珠一钻（黑珍珠餐厅指南 2026）">◆ 黑珍珠</span></span>
+<span class="row-p"><span>人均 ¥376</span><span class="row-h" data-h="1130-1400,1730-2130"></span></span>    <span class="tags"><span class="tag blackpearl" title="黑珍珠一钻（黑珍珠餐厅指南 2026）">◆ 黑珍珠</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
 </a>  </div>

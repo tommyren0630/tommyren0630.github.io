@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" data-base="/" data-aliases='{"fu-1088": "fu-1088-shanghai", "xin-rong-ji-nanyang-road-shanghai": "the-house-of-rong-shanghai"}'>
+<html lang="zh-CN" data-base="/" data-v="53ecdc00" data-aliases='{"fu-1088": "fu-1088-shanghai", "xin-rong-ji-nanyang-road-shanghai": "the-house-of-rong-shanghai"}'>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -8,10 +8,23 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta name="format-detection" content="telephone=no">
-<link rel="canonical" href="https://tommyren0630.github.io/city/ningde/"><link rel="stylesheet" href="/assets/style.css?v=664f59e4">
-<script src="/assets/visits.js?v=664f59e4" defer></script>
-<script src="/assets/app.js?v=664f59e4" defer></script>
-</head>
+<link rel="canonical" href="https://tommyren0630.github.io/city/ningde/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="食单">
+<meta property="og:url" content="https://tommyren0630.github.io/city/ningde/">
+<meta property="og:title" content="宁德的米其林、黑珍珠与50佳餐厅 · 食单">
+<meta property="og:description" content="宁德共 15 家餐厅获得 米其林 认可，按荣誉层级排列，每条荣誉都可追溯到官方出处。">
+<meta property="og:image" content="https://tommyren0630.github.io/assets/cities/ningde.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icon.png">
+<link rel="stylesheet" href="/assets/style.css?v=53ecdc00">
+<script src="/assets/visits.js?v=53ecdc00" defer></script>
+<script src="/assets/hours.js?v=53ecdc00" defer></script>
+<script src="/assets/app.js?v=53ecdc00" defer></script>
+<script src="/assets/search.js?v=53ecdc00" defer></script>
+<script src="/assets/map.js?v=53ecdc00" defer></script>
+<script src="/assets/lists.js?v=53ecdc00" defer></script></head>
 <body class="">
 <header class="top">
   <div class="top-in">
@@ -59,19 +72,21 @@
       <label class="sr" for="cuisine">菜系</label>
       <select id="cuisine" data-cuisine>
         <option value="">全部菜系</option>
-<option value="fish-and-seafood">海鲜</option><option value="noodles">面食</option><option value="fujian">闽菜</option><option value="small-eats">小吃</option>      </select>
+<option value="cu:fish-and-seafood">海鲜</option><option value="cu:noodles">面食</option><option value="cu:fujian">闽菜</option><option value="cu:small-eats">小吃</option>      </select>
       <label class="sr" for="level-m">米其林星级</label>
       <select id="level-m" data-level="michelin-star" hidden>
-        <option value="">全部星级</option><option value="1">一星</option><option value="2">二星</option><option value="3">三星</option>
+        <option value="">全部星级</option><option value="michelin:1star">一星</option><option value="michelin:2star">二星</option><option value="michelin:3star">三星</option>
       </select>
       <label class="sr" for="level-b">黑珍珠钻级</label>
       <select id="level-b" data-level="blackpearl" hidden>
-        <option value="">全部钻级</option><option value="1">一钻</option><option value="2">二钻</option><option value="3">三钻</option>
+        <option value="">全部钻级</option><option value="blackpearl:1">一钻</option><option value="blackpearl:2">二钻</option><option value="blackpearl:3">三钻</option>
       </select>
       <label class="sr" for="price">人均价格</label>
       <select id="price" data-price-sel>
         <option value="">人均不限</option>
 <option value="1">200 元及以下</option><option value="2">超过 200 至 500 元</option><option value="3">超过 500 至 1,000 元</option><option value="4">超过 1,000 元</option>      </select>
+      <label class="sr" for="time">营业时间</label>
+      <select id="time" data-time><option value="">时间不限</option><option value="now">现在营业</option><option value="lunch">今天午市</option><option value="dinner">今天晚市</option></select>
     </div>
     <span class="count" data-count>15 家餐厅</span>
   </div>
@@ -87,124 +102,124 @@
   </div>
 
   <div class="list" data-rows>
-<a class="row" href="/r/fu-ding-zheng-zong-bian-rou-jianxin-road-ningde/" data-row data-cny="1400" data-id="fu-ding-zheng-zong-bian-rou-jianxin-road-ningde" data-filters="bib" data-consensus="1" data-cuisines="small-eats" data-pinyin="fudingzhengzongbianroujianxinlu" data-mstar="" data-bp="" data-price="1" data-lat="26.663834" data-lng="119.522217">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/fu-ding-zheng-zong-bian-rou-jianxin-road-ningde.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+<a class="row" href="/r/fu-ding-zheng-zong-bian-rou-jianxin-road-ningde/" data-row data-id="fu-ding-zheng-zong-bian-rou-jianxin-road-ningde" data-codes="bib michelin:bib cu:small-eats" data-pinyin="fudingzhengzongbianroujianxinlu" data-cny="14" data-price="1" data-lat="26.663834" data-lng="119.522217">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/fu-ding-zheng-zong-bian-rou-jianxin-road-ningde-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">福鼎正宗扁肉 (建新路)</span>
     <span class="row-m">小吃<span data-dist></span></span>
-<span class="row-p">人均 ¥14</span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 福建）">必比登</span></span>
+<span class="row-p"><span>人均 ¥14</span><span class="row-h" data-h="0630-1900"></span></span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 福建）">必比登</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/hao-lao-zhen-zhu-yao-qiangshan-road/" data-row data-cny="3500" data-id="hao-lao-zhen-zhu-yao-qiangshan-road" data-filters="bib" data-consensus="1" data-cuisines="small-eats" data-pinyin="haolaozhengzhuyaoqingshanlu" data-mstar="" data-bp="" data-price="1" data-lat="26.635003" data-lng="119.543119">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/hao-lao-zhen-zhu-yao-qiangshan-road.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/hao-lao-zhen-zhu-yao-qiangshan-road/" data-row data-id="hao-lao-zhen-zhu-yao-qiangshan-road" data-codes="bib michelin:bib cu:small-eats" data-pinyin="haolaozhengzhuyaoqingshanlu" data-cny="35" data-price="1" data-lat="26.635003" data-lng="119.543119">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/hao-lao-zhen-zhu-yao-qiangshan-road-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">豪老郑猪腰 (青山路)</span>
     <span class="row-m">小吃<span data-dist></span></span>
-<span class="row-p">人均 ¥35</span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 福建）">必比登</span></span>
+<span class="row-p"><span>人均 ¥35</span><span class="row-h" data-h="0900-2100"></span></span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 福建）">必比登</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/he-sheng-zhu-yao/" data-row data-cny="4100" data-id="he-sheng-zhu-yao" data-filters="bib" data-consensus="1" data-cuisines="small-eats" data-pinyin="heshengzhuyao" data-mstar="" data-bp="" data-price="1" data-lat="26.879907" data-lng="120.007190">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/he-sheng-zhu-yao.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/he-sheng-zhu-yao/" data-row data-id="he-sheng-zhu-yao" data-codes="bib michelin:bib cu:small-eats" data-pinyin="heshengzhuyao" data-cny="41" data-price="1" data-lat="26.879907" data-lng="120.007190">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/he-sheng-zhu-yao-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">何生猪腰</span>
     <span class="row-m">小吃<span data-dist></span></span>
-<span class="row-p">人均 ¥41</span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 福建）">必比登</span></span>
+<span class="row-p"><span>人均 ¥41</span><span class="row-h" data-h="1700-0200"></span></span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 福建）">必比登</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/hong-lan-man-ningde/" data-row data-cny="18200" data-id="hong-lan-man-ningde" data-filters="bib" data-consensus="1" data-cuisines="fujian" data-pinyin="honglanman" data-mstar="" data-bp="" data-price="1" data-lat="26.663501" data-lng="119.557445">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/hong-lan-man-ningde.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/hong-lan-man-ningde/" data-row data-id="hong-lan-man-ningde" data-codes="bib michelin:bib cu:fujian" data-pinyin="honglanman" data-cny="182" data-price="1" data-lat="26.663501" data-lng="119.557445">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/hong-lan-man-ningde-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">红烂漫</span>
     <span class="row-m">闽菜<span data-dist></span></span>
-<span class="row-p">人均 ¥182</span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 福建）">必比登</span></span>
+<span class="row-p"><span>人均 ¥182</span><span class="row-h" data-h="1100-1930"></span></span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 福建）">必比登</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/hu-yu-zhong-wu-qu-bian-rou-ningde/" data-row data-cny="1400" data-id="hu-yu-zhong-wu-qu-bian-rou-ningde" data-filters="bib" data-consensus="1" data-cuisines="small-eats" data-pinyin="huyuzhongwuqubianrou" data-mstar="" data-bp="" data-price="1" data-lat="26.663972" data-lng="119.545605">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/hu-yu-zhong-wu-qu-bian-rou-ningde.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/hu-yu-zhong-wu-qu-bian-rou-ningde/" data-row data-id="hu-yu-zhong-wu-qu-bian-rou-ningde" data-codes="bib michelin:bib cu:small-eats" data-pinyin="huyuzhongwuqubianrou" data-cny="14" data-price="1" data-lat="26.663972" data-lng="119.545605">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/hu-yu-zhong-wu-qu-bian-rou-ningde-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">胡裕忠武曲扁肉</span>
     <span class="row-m">小吃<span data-dist></span></span>
-<span class="row-p">人均 ¥14</span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 福建）">必比登</span></span>
+<span class="row-p"><span>人均 ¥14</span><span class="row-h" data-h="0630-1900"></span></span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 福建）">必比登</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/jie-tou-ding-huang-ji-hun-tun-wang/" data-row data-cny="2300" data-id="jie-tou-ding-huang-ji-hun-tun-wang" data-filters="bib" data-consensus="1" data-cuisines="small-eats" data-pinyin="jietoudinghuangjihuntunwang" data-mstar="" data-bp="" data-price="1" data-lat="27.332504" data-lng="120.213669">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/jie-tou-ding-huang-ji-hun-tun-wang.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/jie-tou-ding-huang-ji-hun-tun-wang/" data-row data-id="jie-tou-ding-huang-ji-hun-tun-wang" data-codes="bib michelin:bib cu:small-eats" data-pinyin="jietoudinghuangjihuntunwang" data-cny="23" data-price="1" data-lat="27.332504" data-lng="120.213669">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/jie-tou-ding-huang-ji-hun-tun-wang-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">街头顶黄记馄饨王</span>
     <span class="row-m">小吃<span data-dist></span></span>
-<span class="row-p">人均 ¥23</span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 福建）">必比登</span></span>
+<span class="row-p"><span>人均 ¥23</span><span class="row-h" data-h="0930-2300"></span></span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 福建）">必比登</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/lao-xie-men-yu-guan-ningde/" data-row data-cny="10900" data-id="lao-xie-men-yu-guan-ningde" data-filters="bib" data-consensus="1" data-cuisines="fujian" data-pinyin="laoxiemenyuguan" data-mstar="" data-bp="" data-price="1" data-lat="26.659268" data-lng="119.534060">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/lao-xie-men-yu-guan-ningde.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/lao-xie-men-yu-guan-ningde/" data-row data-id="lao-xie-men-yu-guan-ningde" data-codes="bib michelin:bib cu:fujian" data-pinyin="laoxiemenyuguan" data-cny="109" data-price="1" data-lat="26.659268" data-lng="119.534060">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/lao-xie-men-yu-guan-ningde-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">老谢焖鱼馆</span>
     <span class="row-m">闽菜<span data-dist></span></span>
-<span class="row-p">人均 ¥109</span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 福建）">必比登</span></span>
+<span class="row-p"><span>人均 ¥109</span><span class="row-h" data-h="0930-2400"></span></span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 福建）">必比登</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/zu-yao-yu-wan-ningde/" data-row data-cny="1300" data-id="zu-yao-yu-wan-ningde" data-filters="bib" data-consensus="1" data-cuisines="small-eats" data-pinyin="ningchuanzuyaoyuwan" data-mstar="" data-bp="" data-price="1" data-lat="26.659099" data-lng="119.524000">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/zu-yao-yu-wan-ningde.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/zu-yao-yu-wan-ningde/" data-row data-id="zu-yao-yu-wan-ningde" data-codes="bib michelin:bib cu:small-eats" data-pinyin="ningchuanzuyaoyuwan" data-cny="13" data-price="1" data-lat="26.659099" data-lng="119.524000">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/zu-yao-yu-wan-ningde-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">宁川祖耀鱼丸</span>
     <span class="row-m">小吃<span data-dist></span></span>
-<span class="row-p">人均 ¥13</span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 福建）">必比登</span></span>
+<span class="row-p"><span>人均 ¥13</span><span class="row-h" data-h="0900-2000"></span></span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 福建）">必比登</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/rong-ding-jian-bao/" data-row data-cny="1200" data-id="rong-ding-jian-bao" data-filters="bib" data-consensus="1" data-cuisines="small-eats" data-pinyin="rongdingjianbao" data-mstar="" data-bp="" data-price="1" data-lat="26.664165" data-lng="119.545488">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/rong-ding-jian-bao.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/rong-ding-jian-bao/" data-row data-id="rong-ding-jian-bao" data-codes="bib michelin:bib cu:small-eats" data-pinyin="rongdingjianbao" data-cny="12" data-price="1" data-lat="26.664165" data-lng="119.545488">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/rong-ding-jian-bao-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">荣鼎煎包</span>
     <span class="row-m">小吃<span data-dist></span></span>
-<span class="row-p">人均 ¥12</span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 福建）">必比登</span></span>
+<span class="row-p"><span>人均 ¥12</span><span class="row-h" data-h="0630-2130"></span></span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 福建）">必比登</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/rou-pian-a-gong-gucheng-west-road-ningde/" data-row data-cny="1800" data-id="rou-pian-a-gong-gucheng-west-road-ningde" data-filters="bib" data-consensus="1" data-cuisines="small-eats" data-pinyin="roupianagongguchengxilu" data-mstar="" data-bp="" data-price="1" data-lat="27.326717" data-lng="120.214787">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/rou-pian-a-gong-gucheng-west-road-ningde.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/rou-pian-a-gong-gucheng-west-road-ningde/" data-row data-id="rou-pian-a-gong-gucheng-west-road-ningde" data-codes="bib michelin:bib cu:small-eats" data-pinyin="roupianagongguchengxilu" data-cny="18" data-price="1" data-lat="27.326717" data-lng="120.214787">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/rou-pian-a-gong-gucheng-west-road-ningde-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">肉片阿公 (古城西路)</span>
     <span class="row-m">小吃<span data-dist></span></span>
-<span class="row-p">人均 ¥18</span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 福建）">必比登</span></span>
+<span class="row-p"><span>人均 ¥18</span><span class="row-h" data-h="0830-2300"></span></span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 福建）">必比登</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/shou-ning-mi-gao-ningde/" data-row data-cny="1200" data-id="shou-ning-mi-gao-ningde" data-filters="bib" data-consensus="1" data-cuisines="small-eats" data-pinyin="shouningmigao" data-mstar="" data-bp="" data-price="1" data-lat="26.664165" data-lng="119.545488">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/shou-ning-mi-gao-ningde.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/shou-ning-mi-gao-ningde/" data-row data-id="shou-ning-mi-gao-ningde" data-codes="bib michelin:bib cu:small-eats" data-pinyin="shouningmigao" data-cny="12" data-price="1" data-lat="26.664165" data-lng="119.545488">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/shou-ning-mi-gao-ningde-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">寿宁米糕</span>
     <span class="row-m">小吃<span data-dist></span></span>
-<span class="row-p">人均 ¥12</span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 福建）">必比登</span></span>
+<span class="row-p"><span>人均 ¥12</span><span class="row-h" data-h="0600-1900"></span></span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 福建）">必比登</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/xiao-dong-men-niu-rou-shui-fen-lao-dian-ningde/" data-row data-cny="1500" data-id="xiao-dong-men-niu-rou-shui-fen-lao-dian-ningde" data-filters="bib" data-consensus="1" data-cuisines="noodles" data-pinyin="xiaodongmenniuroushuifenlaodian" data-mstar="" data-bp="" data-price="1" data-lat="26.663986" data-lng="119.527687">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/xiao-dong-men-niu-rou-shui-fen-lao-dian-ningde.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/xiao-dong-men-niu-rou-shui-fen-lao-dian-ningde/" data-row data-id="xiao-dong-men-niu-rou-shui-fen-lao-dian-ningde" data-codes="bib michelin:bib cu:noodles" data-pinyin="xiaodongmenniuroushuifenlaodian" data-cny="15" data-price="1" data-lat="26.663986" data-lng="119.527687">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/xiao-dong-men-niu-rou-shui-fen-lao-dian-ningde-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">小东门牛肉水粉老店</span>
     <span class="row-m">面食<span data-dist></span></span>
-<span class="row-p">人均 ¥15</span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 福建）">必比登</span></span>
+<span class="row-p"><span>人均 ¥15</span><span class="row-h" data-h="0700-0200"></span></span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 福建）">必比登</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/zhao-ma-si-fang-cai/" data-row data-cny="9000" data-id="zhao-ma-si-fang-cai" data-filters="bib" data-consensus="1" data-cuisines="fujian" data-pinyin="zhaomasifangcai" data-mstar="" data-bp="" data-price="1" data-lat="26.921493" data-lng="120.218198">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/zhao-ma-si-fang-cai.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/zhao-ma-si-fang-cai/" data-row data-id="zhao-ma-si-fang-cai" data-codes="bib michelin:bib cu:fujian" data-pinyin="zhaomasifangcai" data-cny="90" data-price="1" data-lat="26.921493" data-lng="120.218198">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/zhao-ma-si-fang-cai-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">赵妈私房菜</span>
     <span class="row-m">闽菜<span data-dist></span></span>
-<span class="row-p">人均 ¥90</span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 福建）">必比登</span></span>
+<span class="row-p"><span>人均 ¥90</span><span class="row-h" data-h="1100-2200"></span></span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 福建）">必比登</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/a-zhong-hai-xian-lou-ningde/" data-row data-cny="9800" data-id="a-zhong-hai-xian-lou-ningde" data-filters="selected" data-consensus="1" data-cuisines="fish-and-seafood" data-pinyin="azhonghaixianlou" data-mstar="" data-bp="" data-price="1" data-lat="26.650798" data-lng="120.112087">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/a-zhong-hai-xian-lou-ningde.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/a-zhong-hai-xian-lou-ningde/" data-row data-id="a-zhong-hai-xian-lou-ningde" data-codes="selected michelin:selected cu:fish-and-seafood" data-pinyin="azhonghaixianlou" data-cny="98" data-price="1" data-lat="26.650798" data-lng="120.112087">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/a-zhong-hai-xian-lou-ningde-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">阿忠海鲜楼</span>
     <span class="row-m">海鲜<span data-dist></span></span>
-<span class="row-p">人均 ¥98</span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2027 福建）">米其林入选</span></span>
+<span class="row-p"><span>人均 ¥98</span><span class="row-h" data-h="1000-2200"></span></span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2027 福建）">米其林入选</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/dong-qiao-hai-xian-da-pai-dang-ningde/" data-row data-cny="6700" data-id="dong-qiao-hai-xian-da-pai-dang-ningde" data-filters="selected" data-consensus="1" data-cuisines="fujian" data-pinyin="dongqiaohaixiandapaidang" data-mstar="" data-bp="" data-price="1" data-lat="26.660648" data-lng="119.540535">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/dong-qiao-hai-xian-da-pai-dang-ningde.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/dong-qiao-hai-xian-da-pai-dang-ningde/" data-row data-id="dong-qiao-hai-xian-da-pai-dang-ningde" data-codes="selected michelin:selected cu:fujian" data-pinyin="dongqiaohaixiandapaidang" data-cny="67" data-price="1" data-lat="26.660648" data-lng="119.540535">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/dong-qiao-hai-xian-da-pai-dang-ningde-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">东侨海鲜大排档</span>
     <span class="row-m">闽菜<span data-dist></span></span>
-<span class="row-p">人均 ¥67</span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2027 福建）">米其林入选</span></span>
+<span class="row-p"><span>人均 ¥67</span><span class="row-h" data-h="1700-0100"></span></span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2027 福建）">米其林入选</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
 </a>  </div>

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" data-base="/" data-aliases='{"fu-1088": "fu-1088-shanghai", "xin-rong-ji-nanyang-road-shanghai": "the-house-of-rong-shanghai"}'>
+<html lang="zh-CN" data-base="/" data-v="53ecdc00" data-aliases='{"fu-1088": "fu-1088-shanghai", "xin-rong-ji-nanyang-road-shanghai": "the-house-of-rong-shanghai"}'>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -8,10 +8,23 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta name="format-detection" content="telephone=no">
-<link rel="canonical" href="https://tommyren0630.github.io/city/chengdu/"><link rel="stylesheet" href="/assets/style.css?v=664f59e4">
-<script src="/assets/visits.js?v=664f59e4" defer></script>
-<script src="/assets/app.js?v=664f59e4" defer></script>
-</head>
+<link rel="canonical" href="https://tommyren0630.github.io/city/chengdu/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="食单">
+<meta property="og:url" content="https://tommyren0630.github.io/city/chengdu/">
+<meta property="og:title" content="成都的米其林、黑珍珠与50佳餐厅 · 食单">
+<meta property="og:description" content="成都共 89 家餐厅获得 米其林、黑珍珠、亚洲50佳 认可，按荣誉层级排列，每条荣誉都可追溯到官方出处。">
+<meta property="og:image" content="https://tommyren0630.github.io/assets/cities/chengdu.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icon.png">
+<link rel="stylesheet" href="/assets/style.css?v=53ecdc00">
+<script src="/assets/visits.js?v=53ecdc00" defer></script>
+<script src="/assets/hours.js?v=53ecdc00" defer></script>
+<script src="/assets/app.js?v=53ecdc00" defer></script>
+<script src="/assets/search.js?v=53ecdc00" defer></script>
+<script src="/assets/map.js?v=53ecdc00" defer></script>
+<script src="/assets/lists.js?v=53ecdc00" defer></script></head>
 <body class="">
 <header class="top">
   <div class="top-in">
@@ -59,19 +72,21 @@
       <label class="sr" for="cuisine">菜系</label>
       <select id="cuisine" data-cuisine>
         <option value="">全部菜系</option>
-<option value="chaozhou">潮州菜</option><option value="sichuan">川菜</option><option value="innovative">创新菜</option><option value="hotpot">火锅</option><option value="dumplings">饺子</option><option value="beijing-cuisine">京菜</option><option value="noodles">面食</option><option value="fujian">闽菜</option><option value="european">欧陆菜</option><option value="european-contemporary">时尚欧陆菜</option><option value="chinese-contemporary">时尚中国菜</option><option value="vegetarian">素食</option><option value="taizhou">台州菜</option><option value="specialty">特色菜</option><option value="hunan">湘菜</option><option value="small-eats">小吃</option><option value="italian">意大利菜</option><option value="cantonese">粤菜</option>      </select>
+<option value="cu:chaozhou">潮州菜</option><option value="cu:sichuan">川菜</option><option value="cu:innovative">创新菜</option><option value="cu:hotpot">火锅</option><option value="cu:dumplings">饺子</option><option value="cu:beijing-cuisine">京菜</option><option value="cu:noodles">面食</option><option value="cu:fujian">闽菜</option><option value="cu:european">欧陆菜</option><option value="cu:european-contemporary">时尚欧陆菜</option><option value="cu:chinese-contemporary">时尚中国菜</option><option value="cu:vegetarian">素食</option><option value="cu:taizhou">台州菜</option><option value="cu:specialty">特色菜</option><option value="cu:hunan">湘菜</option><option value="cu:small-eats">小吃</option><option value="cu:italian">意大利菜</option><option value="cu:cantonese">粤菜</option>      </select>
       <label class="sr" for="level-m">米其林星级</label>
       <select id="level-m" data-level="michelin-star" hidden>
-        <option value="">全部星级</option><option value="1">一星</option><option value="2">二星</option><option value="3">三星</option>
+        <option value="">全部星级</option><option value="michelin:1star">一星</option><option value="michelin:2star">二星</option><option value="michelin:3star">三星</option>
       </select>
       <label class="sr" for="level-b">黑珍珠钻级</label>
       <select id="level-b" data-level="blackpearl" hidden>
-        <option value="">全部钻级</option><option value="1">一钻</option><option value="2">二钻</option><option value="3">三钻</option>
+        <option value="">全部钻级</option><option value="blackpearl:1">一钻</option><option value="blackpearl:2">二钻</option><option value="blackpearl:3">三钻</option>
       </select>
       <label class="sr" for="price">人均价格</label>
       <select id="price" data-price-sel>
         <option value="">人均不限</option>
 <option value="1">200 元及以下</option><option value="2">超过 200 至 500 元</option><option value="3">超过 500 至 1,000 元</option><option value="4">超过 1,000 元</option>      </select>
+      <label class="sr" for="time">营业时间</label>
+      <select id="time" data-time><option value="">时间不限</option><option value="now">现在营业</option><option value="lunch">今天午市</option><option value="dinner">今天晚市</option></select>
     </div>
     <span class="count" data-count>89 家餐厅</span>
   </div>
@@ -87,716 +102,716 @@
   </div>
 
   <div class="list" data-rows>
-<a class="row" href="/r/xin-rong-ji-chengdu-2/" data-row data-cny="88900" data-id="xin-rong-ji-chengdu-2" data-filters="blackpearl michelin-star" data-consensus="2" data-cuisines="taizhou" data-pinyin="xinrongji" data-mstar="3" data-bp="1" data-price="3" data-lat="30.580842" data-lng="104.063096">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/xin-rong-ji-chengdu-2.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+<a class="row" href="/r/xin-rong-ji-chengdu-2/" data-row data-id="xin-rong-ji-chengdu-2" data-codes="blackpearl michelin-star michelin:3star blackpearl:1 consensus cu:taizhou" data-pinyin="xinrongji" data-cny="889" data-price="3" data-lat="30.580842" data-lng="104.063096">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/xin-rong-ji-chengdu-2-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">新荣记</span>
     <span class="row-m">台州菜<span data-dist></span></span>
-<span class="row-p">人均 ¥889</span>    <span class="tags"><span class="tag michelin" title="米其林三星（米其林指南 2027 成都）">★★★ 米其林</span><span class="tag blackpearl" title="黑珍珠一钻（黑珍珠餐厅指南 2026）">◆ 黑珍珠</span></span>
+<span class="row-p"><span>人均 ¥889</span><span class="row-h" data-h="1130-1430,1730-2130"></span></span>    <span class="tags"><span class="tag michelin" title="米其林三星（米其林指南 2027 成都）">★★★ 米其林</span><span class="tag blackpearl" title="黑珍珠一钻（黑珍珠餐厅指南 2026）">◆ 黑珍珠</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/you-yun-lu-hui-tian-fu/" data-row data-cny="56800" data-id="you-yun-lu-hui-tian-fu" data-filters="blackpearl" data-consensus="1" data-cuisines="sichuan" data-pinyin="youyunluhuitianfuzhongguochuancaitiyanzhongxin" data-mstar="" data-bp="2" data-price="3">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/you-yun-lu-hui-tian-fu.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/you-yun-lu-hui-tian-fu/" data-row data-id="you-yun-lu-hui-tian-fu" data-codes="blackpearl blackpearl:2 cu:sichuan" data-pinyin="youyunluhuitianfuzhongguochuancaitiyanzhongxin" data-cny="568" data-price="3" data-lat="30.414118" data-lng="104.118288">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/you-yun-lu-hui-tian-fu-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">有雲·鹿洄天府 1911中国川菜体验中心</span>
     <span class="row-m">川菜<span data-dist></span></span>
-<span class="row-p">人均 ¥568</span>    <span class="tags"><span class="tag blackpearl" title="黑珍珠二钻（黑珍珠餐厅指南 2026）">◆◆ 黑珍珠</span></span>
+<span class="row-p"><span>人均 ¥568</span><span class="row-h" data-h="1100-1400,1730-2200"></span></span>    <span class="tags"><span class="tag blackpearl" title="黑珍珠二钻（黑珍珠餐厅指南 2026）">◆◆ 黑珍珠</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/yu-zhi-lan-chengdu-2/" data-row data-cny="187900" data-id="yu-zhi-lan-chengdu-2" data-filters="michelin-star" data-consensus="1" data-cuisines="sichuan" data-pinyin="yuzhilan" data-mstar="2" data-bp="" data-price="4" data-lat="30.666765" data-lng="104.058655">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/yu-zhi-lan-chengdu-2.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/yu-zhi-lan-chengdu-2/" data-row data-id="yu-zhi-lan-chengdu-2" data-codes="michelin-star michelin:2star cu:sichuan" data-pinyin="yuzhilan" data-cny="1879" data-price="4" data-lat="30.666765" data-lng="104.058655">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/yu-zhi-lan-chengdu-2-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">玉芝兰</span>
     <span class="row-m">川菜<span data-dist></span></span>
-<span class="row-p">人均 ¥1,879</span>    <span class="tags"><span class="tag michelin" title="米其林二星（米其林指南 2027 成都）">★★ 米其林</span></span>
+<span class="row-p"><span>人均 ¥1,879</span><span class="row-h" data-h="1200-1430,1800-2100"></span></span>    <span class="tags"><span class="tag michelin" title="米其林二星（米其林指南 2027 成都）">★★ 米其林</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/co-chengdu/" data-row data-cny="128000" data-id="co-chengdu" data-filters="a50b blackpearl michelin-star" data-consensus="3" data-cuisines="innovative" data-pinyin="kou" data-mstar="1" data-bp="1" data-price="4" data-lat="30.581263" data-lng="104.063256">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/co-chengdu.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/co-chengdu/" data-row data-id="co-chengdu" data-codes="a50b blackpearl michelin-star michelin:1star blackpearl:1 consensus cu:innovative" data-pinyin="kou" data-cny="1280" data-price="4" data-lat="30.581263" data-lng="104.063256">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/co-chengdu-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">蔻</span>
     <span class="row-m">创新菜<span data-dist></span></span>
-<span class="row-p">人均 ¥1,280</span>    <span class="tags"><span class="tag michelin" title="米其林一星（米其林指南 2027 成都）">★ 米其林</span><span class="tag blackpearl" title="黑珍珠一钻（黑珍珠餐厅指南 2026）">◆ 黑珍珠</span><span class="tag fifty" title="亚洲50佳餐厅 第 69 名（51–100 延伸榜）（亚洲50佳餐厅 2026）">亚洲50佳 · 69</span></span>
+<span class="row-p"><span>人均 ¥1,280</span><span class="row-h" data-h="1730-2400"></span></span>    <span class="tags"><span class="tag michelin" title="米其林一星（米其林指南 2027 成都）">★ 米其林</span><span class="tag blackpearl" title="黑珍珠一钻（黑珍珠餐厅指南 2026）">◆ 黑珍珠</span><span class="tag fifty" title="亚洲50佳餐厅 第 69 名（51–100 延伸榜）（亚洲50佳餐厅 2026）">亚洲50佳 · 69</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/chaimen-hui-chengdu-2/" data-row data-cny="48000" data-id="chaimen-hui-chengdu-2" data-filters="blackpearl michelin-star" data-consensus="2" data-cuisines="sichuan" data-pinyin="chaimenhui" data-mstar="1" data-bp="1" data-price="2" data-lat="30.581621" data-lng="104.055824">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/chaimen-hui-chengdu-2.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/chaimen-hui-chengdu-2/" data-row data-id="chaimen-hui-chengdu-2" data-codes="blackpearl michelin-star michelin:1star blackpearl:1 consensus cu:sichuan" data-pinyin="chaimenhui" data-cny="480" data-price="2" data-lat="30.581621" data-lng="104.055824">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/chaimen-hui-chengdu-2-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">柴门荟</span>
     <span class="row-m">川菜<span data-dist></span></span>
-<span class="row-p">人均 ¥480</span>    <span class="tags"><span class="tag michelin" title="米其林一星（米其林指南 2027 成都）">★ 米其林</span><span class="tag blackpearl" title="黑珍珠一钻（黑珍珠餐厅指南 2026）">◆ 黑珍珠</span></span>
+<span class="row-p"><span>人均 ¥480</span><span class="row-h" data-h="1130-1400,1700-2130"></span></span>    <span class="tags"><span class="tag michelin" title="米其林一星（米其林指南 2027 成都）">★ 米其林</span><span class="tag blackpearl" title="黑珍珠一钻（黑珍珠餐厅指南 2026）">◆ 黑珍珠</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/hokkien-cuisine-chengdu/" data-row data-cny="38000" data-id="hokkien-cuisine-chengdu" data-filters="blackpearl michelin-star" data-consensus="2" data-cuisines="fujian" data-pinyin="fumanlou" data-mstar="1" data-bp="1" data-price="2" data-lat="30.581438" data-lng="104.063159">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/hokkien-cuisine-chengdu.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/hokkien-cuisine-chengdu/" data-row data-id="hokkien-cuisine-chengdu" data-codes="blackpearl michelin-star michelin:1star blackpearl:1 consensus cu:fujian" data-pinyin="fumanlou" data-cny="380" data-price="2" data-lat="30.581438" data-lng="104.063159">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/hokkien-cuisine-chengdu-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">福满楼</span>
     <span class="row-m">闽菜<span data-dist></span></span>
-<span class="row-p">人均 ¥380</span>    <span class="tags"><span class="tag michelin" title="米其林一星（米其林指南 2027 成都）">★ 米其林</span><span class="tag blackpearl" title="黑珍珠一钻（黑珍珠餐厅指南 2026）">◆ 黑珍珠</span></span>
+<span class="row-p"><span>人均 ¥380</span><span class="row-h" data-h="1100-1400,1700-2200"></span></span>    <span class="tags"><span class="tag michelin" title="米其林一星（米其林指南 2027 成都）">★ 米其林</span><span class="tag blackpearl" title="黑珍珠一钻（黑珍珠餐厅指南 2026）">◆ 黑珍珠</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/the-bridge-chengdu/" data-row data-cny="34800" data-id="the-bridge-chengdu" data-filters="blackpearl selected" data-consensus="2" data-cuisines="sichuan" data-pinyin="langqiao" data-mstar="" data-bp="1" data-price="2" data-lat="30.642124" data-lng="104.086065">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/the-bridge-chengdu.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/the-bridge-chengdu/" data-row data-id="the-bridge-chengdu" data-codes="blackpearl selected michelin:selected blackpearl:1 consensus cu:sichuan" data-pinyin="langqiao" data-cny="348" data-price="2" data-lat="30.642124" data-lng="104.086065">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/the-bridge-chengdu-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">廊桥</span>
     <span class="row-m">川菜<span data-dist></span></span>
-<span class="row-p">人均 ¥348</span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2027 成都）">米其林入选</span><span class="tag blackpearl" title="黑珍珠一钻（黑珍珠餐厅指南 2026）">◆ 黑珍珠</span></span>
+<span class="row-p"><span>人均 ¥348</span><span class="row-h" data-h="1730-2100|1130-1400,1730-2100|1130-1400,1730-2100|1130-1400,1730-2100|1130-1400,1730-2100|1130-1400,1730-2100|1130-1400,1730-2100"></span></span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2027 成都）">米其林入选</span><span class="tag blackpearl" title="黑珍珠一钻（黑珍珠餐厅指南 2026）">◆ 黑珍珠</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/nan-tang-tianshun-road-chengdu/" data-row data-cny="32800" data-id="nan-tang-tianshun-road-chengdu" data-filters="blackpearl selected" data-consensus="2" data-cuisines="sichuan" data-pinyin="nantangguantianshunlu" data-mstar="" data-bp="1" data-price="2" data-lat="30.593107" data-lng="104.070785">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/nan-tang-tianshun-road-chengdu.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/nan-tang-tianshun-road-chengdu/" data-row data-id="nan-tang-tianshun-road-chengdu" data-codes="blackpearl selected michelin:selected blackpearl:1 consensus cu:sichuan" data-pinyin="nantangguantianshunlu" data-cny="328" data-price="2" data-lat="30.593107" data-lng="104.070785">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/nan-tang-tianshun-road-chengdu-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">南堂馆 (天顺路)</span>
     <span class="row-m">川菜<span data-dist></span></span>
-<span class="row-p">人均 ¥328</span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2027 成都）">米其林入选</span><span class="tag blackpearl" title="黑珍珠一钻（黑珍珠餐厅指南 2026）">◆ 黑珍珠</span></span>
+<span class="row-p"><span>人均 ¥328</span><span class="row-h" data-h="1100-1400,1700-2100"></span></span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2027 成都）">米其林入选</span><span class="tag blackpearl" title="黑珍珠一钻（黑珍珠餐厅指南 2026）">◆ 黑珍珠</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/pairedd-chengdu-2/" data-row data-cny="138800" data-id="pairedd-chengdu-2" data-filters="blackpearl selected" data-consensus="2" data-cuisines="european-contemporary" data-pinyin="peide" data-mstar="" data-bp="1" data-price="4" data-lat="30.583128" data-lng="104.057646">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/pairedd-chengdu-2.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/pairedd-chengdu-2/" data-row data-id="pairedd-chengdu-2" data-codes="blackpearl selected michelin:selected blackpearl:1 consensus cu:european-contemporary" data-pinyin="peide" data-cny="1388" data-price="4" data-lat="30.583128" data-lng="104.057646">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/pairedd-chengdu-2-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">配德</span>
     <span class="row-m">时尚欧陆菜<span data-dist></span></span>
-<span class="row-p">人均 ¥1,388</span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2027 成都）">米其林入选</span><span class="tag blackpearl" title="黑珍珠一钻（黑珍珠餐厅指南 2026）">◆ 黑珍珠</span></span>
+<span class="row-p"><span>人均 ¥1,388</span><span class="row-h" data-h="1000-2200|1000-2200|1000-2200|1000-2200|1000-2230|1000-2230|1000-2200"></span></span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2027 成都）">米其林入选</span><span class="tag blackpearl" title="黑珍珠一钻（黑珍珠餐厅指南 2026）">◆ 黑珍珠</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/the-river-house-chengdu/" data-row data-cny="54900" data-id="the-river-house-chengdu" data-filters="blackpearl selected" data-consensus="2" data-cuisines="european" data-pinyin="the river house" data-mstar="" data-bp="1" data-price="3" data-lat="30.648702" data-lng="104.066584">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/the-river-house-chengdu.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/the-river-house-chengdu/" data-row data-id="the-river-house-chengdu" data-codes="blackpearl selected michelin:selected blackpearl:1 consensus cu:european" data-pinyin="the river house" data-cny="549" data-price="3" data-lat="30.648702" data-lng="104.066584">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/the-river-house-chengdu-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">The River House</span>
     <span class="row-m">欧陆菜<span data-dist></span></span>
-<span class="row-p">人均 ¥549</span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2027 成都）">米其林入选</span><span class="tag blackpearl" title="黑珍珠一钻（黑珍珠餐厅指南 2026）">◆ 黑珍珠</span></span>
+<span class="row-p"><span>人均 ¥549</span><span class="row-h" data-h="1130-1400,1730-2100"></span></span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2027 成都）">米其林入选</span><span class="tag blackpearl" title="黑珍珠一钻（黑珍珠餐厅指南 2026）">◆ 黑珍珠</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/tivano-chengdu/" data-row data-cny="45300" data-id="tivano-chengdu" data-filters="blackpearl selected" data-consensus="2" data-cuisines="italian" data-pinyin="tivano" data-mstar="" data-bp="1" data-price="2" data-lat="30.651825" data-lng="104.084848">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/tivano-chengdu.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/tivano-chengdu/" data-row data-id="tivano-chengdu" data-codes="blackpearl selected michelin:selected blackpearl:1 consensus cu:italian" data-pinyin="tivano" data-cny="453" data-price="2" data-lat="30.651825" data-lng="104.084848">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/tivano-chengdu-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">Tivano</span>
     <span class="row-m">意大利菜<span data-dist></span></span>
-<span class="row-p">人均 ¥453</span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2027 成都）">米其林入选</span><span class="tag blackpearl" title="黑珍珠一钻（黑珍珠餐厅指南 2026）">◆ 黑珍珠</span></span>
+<span class="row-p"><span>人均 ¥453</span><span class="row-h" data-h="1130-1430,1730-2230"></span></span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2027 成都）">米其林入选</span><span class="tag blackpearl" title="黑珍珠一钻（黑珍珠餐厅指南 2026）">◆ 黑珍珠</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/xu-s-cuisine-chengdu/" data-row data-cny="35800" data-id="xu-s-cuisine-chengdu" data-filters="blackpearl michelin-star" data-consensus="2" data-cuisines="sichuan" data-pinyin="xujiacai" data-mstar="1" data-bp="1" data-price="2" data-lat="30.637448" data-lng="104.090137">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/xu-s-cuisine-chengdu.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/xu-s-cuisine-chengdu/" data-row data-id="xu-s-cuisine-chengdu" data-codes="blackpearl michelin-star michelin:1star blackpearl:1 consensus cu:sichuan" data-pinyin="xujiacai" data-cny="358" data-price="2" data-lat="30.637448" data-lng="104.090137">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/xu-s-cuisine-chengdu-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">许家菜</span>
     <span class="row-m">川菜<span data-dist></span></span>
-<span class="row-p">人均 ¥358</span>    <span class="tags"><span class="tag michelin" title="米其林一星（米其林指南 2027 成都）">★ 米其林</span><span class="tag blackpearl" title="黑珍珠一钻（黑珍珠餐厅指南 2026）">◆ 黑珍珠</span></span>
+<span class="row-p"><span>人均 ¥358</span><span class="row-h" data-h="1100-1400,1730-2100"></span></span>    <span class="tags"><span class="tag michelin" title="米其林一星（米其林指南 2027 成都）">★ 米其林</span><span class="tag blackpearl" title="黑珍珠一钻（黑珍珠餐厅指南 2026）">◆ 黑珍珠</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/young-art-yong-ya-he-xian-tongzilin-east-road-chengdu/" data-row data-cny="30800" data-id="young-art-yong-ya-he-xian-tongzilin-east-road-chengdu" data-filters="blackpearl michelin-star" data-consensus="2" data-cuisines="sichuan" data-pinyin="yangyayongyahexiantongzilindonglu" data-mstar="1" data-bp="1" data-price="2" data-lat="30.612842" data-lng="104.062709">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/young-art-yong-ya-he-xian-tongzilin-east-road-chengdu.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/young-art-yong-ya-he-xian-tongzilin-east-road-chengdu/" data-row data-id="young-art-yong-ya-he-xian-tongzilin-east-road-chengdu" data-codes="blackpearl michelin-star michelin:1star blackpearl:1 consensus cu:sichuan" data-pinyin="yangyayongyahexiantongzilindonglu" data-cny="308" data-price="2" data-lat="30.612842" data-lng="104.062709">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/young-art-yong-ya-he-xian-tongzilin-east-road-chengdu-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">漾亚 · 雍雅合鲜 (桐梓林东路)</span>
     <span class="row-m">川菜<span data-dist></span></span>
-<span class="row-p">人均 ¥308</span>    <span class="tags"><span class="tag michelin" title="米其林一星（米其林指南 2027 成都）">★ 米其林</span><span class="tag blackpearl" title="黑珍珠一钻（黑珍珠餐厅指南 2026）">◆ 黑珍珠</span></span>
+<span class="row-p"><span>人均 ¥308</span><span class="row-h" data-h="1100-1430,1700-2130"></span></span>    <span class="tags"><span class="tag michelin" title="米其林一星（米其林指南 2027 成都）">★ 米其林</span><span class="tag blackpearl" title="黑珍珠一钻（黑珍珠餐厅指南 2026）">◆ 黑珍珠</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/art-yinba-chengdu/" data-row data-cny="23800" data-id="art-yinba-chengdu" data-filters="blackpearl selected" data-consensus="2" data-cuisines="sichuan" data-pinyin="yinba" data-mstar="" data-bp="1" data-price="2" data-lat="30.484557" data-lng="104.088728">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/art-yinba-chengdu.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/art-yinba-chengdu/" data-row data-id="art-yinba-chengdu" data-codes="blackpearl selected michelin:selected blackpearl:1 consensus cu:sichuan" data-pinyin="yinba" data-cny="238" data-price="2" data-lat="30.484557" data-lng="104.088728">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/art-yinba-chengdu-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">银芭1986</span>
     <span class="row-m">川菜<span data-dist></span></span>
-<span class="row-p">人均 ¥238</span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2027 成都）">米其林入选</span><span class="tag blackpearl" title="黑珍珠一钻（黑珍珠餐厅指南 2026）">◆ 黑珍珠</span></span>
+<span class="row-p"><span>人均 ¥238</span><span class="row-h" data-h="1000-1430,1700-2030"></span></span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2027 成都）">米其林入选</span><span class="tag blackpearl" title="黑珍珠一钻（黑珍珠餐厅指南 2026）">◆ 黑珍珠</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/silver-pot-chengdu/" data-row data-cny="69600" data-id="silver-pot-chengdu" data-filters="blackpearl michelin-star" data-consensus="2" data-cuisines="sichuan" data-pinyin="yinguo" data-mstar="1" data-bp="1" data-price="3" data-lat="30.583134" data-lng="104.059078">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/silver-pot-chengdu.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/silver-pot-chengdu/" data-row data-id="silver-pot-chengdu" data-codes="blackpearl michelin-star michelin:1star blackpearl:1 consensus cu:sichuan" data-pinyin="yinguo" data-cny="696" data-price="3" data-lat="30.583134" data-lng="104.059078">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/silver-pot-chengdu-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">银锅</span>
     <span class="row-m">川菜<span data-dist></span></span>
-<span class="row-p">人均 ¥696</span>    <span class="tags"><span class="tag michelin" title="米其林一星（米其林指南 2027 成都）">★ 米其林</span><span class="tag blackpearl" title="黑珍珠一钻（黑珍珠餐厅指南 2026）">◆ 黑珍珠</span></span>
+<span class="row-p"><span>人均 ¥696</span><span class="row-h" data-h="1130-1430,1730-2100"></span></span>    <span class="tags"><span class="tag michelin" title="米其林一星（米其林指南 2027 成都）">★ 米其林</span><span class="tag blackpearl" title="黑珍珠一钻（黑珍珠餐厅指南 2026）">◆ 黑珍珠</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/cheng-du-yan/" data-row data-cny="39800" data-id="cheng-du-yan" data-filters="blackpearl" data-consensus="1" data-cuisines="cantonese" data-pinyin="chengduyantongzilindian" data-mstar="" data-bp="1" data-price="2">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/cheng-du-yan.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/cheng-du-yan/" data-row data-id="cheng-du-yan" data-codes="blackpearl blackpearl:1 cu:cantonese" data-pinyin="chengduyantongzilindian" data-cny="398" data-price="2" data-lat="30.615918" data-lng="104.066679">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/cheng-du-yan-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">成都宴(桐梓林店)</span>
     <span class="row-m">粤菜<span data-dist></span></span>
-<span class="row-p">人均 ¥398</span>    <span class="tags"><span class="tag blackpearl" title="黑珍珠一钻（黑珍珠餐厅指南 2026）">◆ 黑珍珠</span></span>
+<span class="row-p"><span>人均 ¥398</span><span class="row-h" data-h="1100-1400,1700-2100"></span></span>    <span class="tags"><span class="tag blackpearl" title="黑珍珠一钻（黑珍珠餐厅指南 2026）">◆ 黑珍珠</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/cui-ling-long-cui/" data-row data-cny="48000" data-id="cui-ling-long-cui" data-filters="blackpearl" data-consensus="1" data-cuisines="specialty" data-pinyin="cuilinglongwanxiangnanludian" data-mstar="" data-bp="1" data-price="2">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/cui-ling-long-cui.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/cui-ling-long-cui/" data-row data-id="cui-ling-long-cui" data-codes="blackpearl blackpearl:1 cu:specialty" data-pinyin="cuilinglongwanxiangnanludian" data-cny="480" data-price="2">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/cui-ling-long-cui-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">翠玲珑CUI(万象南路店)</span>
     <span class="row-m">特色菜<span data-dist></span></span>
-<span class="row-p">人均 ¥480</span>    <span class="tags"><span class="tag blackpearl" title="黑珍珠一钻（黑珍珠餐厅指南 2026）">◆ 黑珍珠</span></span>
+<span class="row-p"><span>人均 ¥480</span><span class="row-h" data-h="1130-2100"></span></span>    <span class="tags"><span class="tag blackpearl" title="黑珍珠一钻（黑珍珠餐厅指南 2026）">◆ 黑珍珠</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/fang-xiang-jing-chengdu/" data-row data-cny="67600" data-id="fang-xiang-jing-chengdu" data-filters="michelin-star" data-consensus="1" data-cuisines="sichuan" data-pinyin="fangxiangjing" data-mstar="1" data-bp="" data-price="3" data-lat="30.683320" data-lng="104.053846">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/fang-xiang-jing-chengdu.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/fang-xiang-jing-chengdu/" data-row data-id="fang-xiang-jing-chengdu" data-codes="michelin-star michelin:1star cu:sichuan" data-pinyin="fangxiangjing" data-cny="676" data-price="3" data-lat="30.683320" data-lng="104.053846">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/fang-xiang-jing-chengdu-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">芳香景</span>
     <span class="row-m">川菜<span data-dist></span></span>
-<span class="row-p">人均 ¥676</span>    <span class="tags"><span class="tag michelin" title="米其林一星（米其林指南 2027 成都）">★ 米其林</span></span>
+<span class="row-p"><span>人均 ¥676</span><span class="row-h" data-h="1130-1400,1730-2200"></span></span>    <span class="tags"><span class="tag michelin" title="米其林一星（米其林指南 2027 成都）">★ 米其林</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/focus-by-bill-yue-chengdu/" data-row data-cny="77500" data-id="focus-by-bill-yue-chengdu" data-filters="michelin-star" data-consensus="1" data-cuisines="innovative" data-pinyin="focus by bill yue" data-mstar="1" data-bp="" data-price="3" data-lat="30.583058" data-lng="104.053324">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/focus-by-bill-yue-chengdu.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/focus-by-bill-yue-chengdu/" data-row data-id="focus-by-bill-yue-chengdu" data-codes="michelin-star michelin:1star cu:innovative" data-pinyin="focus by bill yue" data-cny="775" data-price="3" data-lat="30.583058" data-lng="104.053324">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/focus-by-bill-yue-chengdu-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">Focus by Bill Yue</span>
     <span class="row-m">创新菜<span data-dist></span></span>
-<span class="row-p">人均 ¥775</span>    <span class="tags"><span class="tag michelin" title="米其林一星（米其林指南 2027 成都）">★ 米其林</span></span>
+<span class="row-p"><span>人均 ¥775</span><span class="row-h" data-h="1800-2200"></span></span>    <span class="tags"><span class="tag michelin" title="米其林一星（米其林指南 2027 成都）">★ 米其林</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/fu-rong-huang-chengdu/" data-row data-cny="9900" data-id="fu-rong-huang-chengdu" data-filters="michelin-star" data-consensus="1" data-cuisines="sichuan" data-pinyin="furonghuang" data-mstar="1" data-bp="" data-price="1" data-lat="30.664537" data-lng="104.009949">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/fu-rong-huang-chengdu.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/fu-rong-huang-chengdu/" data-row data-id="fu-rong-huang-chengdu" data-codes="michelin-star michelin:1star cu:sichuan" data-pinyin="furonghuang" data-cny="99" data-price="1" data-lat="30.664537" data-lng="104.009949">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/fu-rong-huang-chengdu-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">芙蓉凰</span>
     <span class="row-m">川菜<span data-dist></span></span>
-<span class="row-p">人均 ¥99</span>    <span class="tags"><span class="tag michelin" title="米其林一星（米其林指南 2027 成都）">★ 米其林</span></span>
+<span class="row-p"><span>人均 ¥99</span><span class="row-h" data-h="1100-1330,1700-2000"></span></span>    <span class="tags"><span class="tag michelin" title="米其林一星（米其林指南 2027 成都）">★ 米其林</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/the-hall-chengdu/" data-row data-cny="121600" data-id="the-hall-chengdu" data-filters="michelin-star" data-consensus="1" data-cuisines="european-contemporary" data-pinyin="huiguan" data-mstar="1" data-bp="" data-price="4" data-lat="30.652862" data-lng="104.082479">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/the-hall-chengdu.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/the-hall-chengdu/" data-row data-id="the-hall-chengdu" data-codes="michelin-star michelin:1star cu:european-contemporary" data-pinyin="huiguan" data-cny="1216" data-price="4" data-lat="30.652862" data-lng="104.082479">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/the-hall-chengdu-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">会馆</span>
     <span class="row-m">时尚欧陆菜<span data-dist></span></span>
-<span class="row-p">人均 ¥1,216</span>    <span class="tags"><span class="tag michelin" title="米其林一星（米其林指南 2027 成都）">★ 米其林</span></span>
+<span class="row-p"><span>人均 ¥1,216</span><span class="row-h" data-h="-|1400-2200|1400-2200|1400-2200|1400-2200|1400-2200|1400-2200"></span></span>    <span class="tags"><span class="tag michelin" title="米其林一星（米其林指南 2027 成都）">★ 米其林</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/lin-jiang-yan-yun/" data-row data-cny="60000" data-id="lin-jiang-yan-yun" data-filters="blackpearl" data-consensus="1" data-cuisines="chaozhou" data-pinyin="linjiangyanyunjiaozidian" data-mstar="" data-bp="1" data-price="3" data-lat="30.582451" data-lng="104.064834">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/lin-jiang-yan-yun.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/lin-jiang-yan-yun/" data-row data-id="lin-jiang-yan-yun" data-codes="blackpearl blackpearl:1 cu:chaozhou" data-pinyin="linjiangyanyunjiaozidian" data-cny="600" data-price="3" data-lat="30.582451" data-lng="104.064834">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/lin-jiang-yan-yun-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">临江宴·雲(交子店)</span>
     <span class="row-m">潮州菜<span data-dist></span></span>
-<span class="row-p">人均 ¥600</span>    <span class="tags"><span class="tag blackpearl" title="黑珍珠一钻（黑珍珠餐厅指南 2026）">◆ 黑珍珠</span></span>
+<span class="row-p"><span>人均 ¥600</span><span class="row-h" data-h="1100-1400,1700-2200"></span></span>    <span class="tags"><span class="tag blackpearl" title="黑珍珠一钻（黑珍珠餐厅指南 2026）">◆ 黑珍珠</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/ma-s-kitchen-chengdu-2/" data-row data-cny="13300" data-id="ma-s-kitchen-chengdu-2" data-filters="michelin-star" data-consensus="1" data-cuisines="sichuan" data-pinyin="mawangzijinjiang" data-mstar="1" data-bp="" data-price="1" data-lat="30.651378" data-lng="104.083951">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/ma-s-kitchen-chengdu-2.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/ma-s-kitchen-chengdu-2/" data-row data-id="ma-s-kitchen-chengdu-2" data-codes="michelin-star michelin:1star cu:sichuan" data-pinyin="mawangzijinjiang" data-cny="133" data-price="1" data-lat="30.651378" data-lng="104.083951">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/ma-s-kitchen-chengdu-2-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">马旺子 (锦江)</span>
     <span class="row-m">川菜<span data-dist></span></span>
-<span class="row-p">人均 ¥133</span>    <span class="tags"><span class="tag michelin" title="米其林一星（米其林指南 2027 成都）">★ 米其林</span></span>
+<span class="row-p"><span>人均 ¥133</span><span class="row-h" data-h="1100-1400,1700-2030"></span></span>    <span class="tags"><span class="tag michelin" title="米其林一星（米其林指南 2027 成都）">★ 米其林</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/mi-xun-teahouse-chengdu/" data-row data-cny="26400" data-id="mi-xun-teahouse-chengdu" data-filters="michelin-star" data-consensus="1" data-cuisines="vegetarian" data-pinyin="mixunchashi" data-mstar="1" data-bp="" data-price="2" data-lat="30.652322" data-lng="104.084515">
+</a><a class="row" href="/r/mi-xun-teahouse-chengdu/" data-row data-id="mi-xun-teahouse-chengdu" data-codes="michelin-star michelin:1star cu:vegetarian" data-pinyin="mixunchashi" data-cny="264" data-price="2" data-lat="30.652322" data-lng="104.084515">
   <span class="thumb" aria-hidden="true"><img src="/assets/photos/mi-xun-teahouse-chengdu-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">谧寻茶室</span>
     <span class="row-m">素食<span data-dist></span></span>
-<span class="row-p">人均 ¥264</span>    <span class="tags"><span class="tag michelin" title="米其林一星（米其林指南 2027 成都）">★ 米其林</span></span>
+<span class="row-p"><span>人均 ¥264</span><span class="row-h" data-h="1200-2200"></span></span>    <span class="tags"><span class="tag michelin" title="米其林一星（米其林指南 2027 成都）">★ 米其林</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/yin-tan-huo-guo/" data-row data-cny="36600" data-id="yin-tan-huo-guo" data-filters="blackpearl" data-consensus="1" data-cuisines="hotpot" data-pinyin="yintanhuoguoxiwangludian" data-mstar="" data-bp="1" data-price="2">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/yin-tan-huo-guo.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/yin-tan-huo-guo/" data-row data-id="yin-tan-huo-guo" data-codes="blackpearl blackpearl:1 cu:hotpot" data-pinyin="yintanhuoguoxiwangludian" data-cny="366" data-price="2">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/yin-tan-huo-guo-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">银滩火锅(希望路店)</span>
     <span class="row-m">火锅<span data-dist></span></span>
-<span class="row-p">人均 ¥366</span>    <span class="tags"><span class="tag blackpearl" title="黑珍珠一钻（黑珍珠餐厅指南 2026）">◆ 黑珍珠</span></span>
+<span class="row-p"><span>人均 ¥366</span><span class="row-h" data-h="1130-1330,1730-2100"></span></span>    <span class="tags"><span class="tag blackpearl" title="黑珍珠一钻（黑珍珠餐厅指南 2026）">◆ 黑珍珠</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/zinan-chengdu/" data-row data-cny="32900" data-id="zinan-chengdu" data-filters="michelin-star" data-consensus="1" data-cuisines="sichuan" data-pinyin="zinan" data-mstar="1" data-bp="" data-price="2" data-lat="30.611847" data-lng="104.060214">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/zinan-chengdu.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/zinan-chengdu/" data-row data-id="zinan-chengdu" data-codes="michelin-star michelin:1star cu:sichuan" data-pinyin="zinan" data-cny="329" data-price="2" data-lat="30.611847" data-lng="104.060214">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/zinan-chengdu-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">梓楠</span>
     <span class="row-m">川菜<span data-dist></span></span>
-<span class="row-p">人均 ¥329</span>    <span class="tags"><span class="tag michelin" title="米其林一星（米其林指南 2027 成都）">★ 米其林</span></span>
+<span class="row-p"><span>人均 ¥329</span><span class="row-h" data-h="1000-1400,1700-2030"></span></span>    <span class="tags"><span class="tag michelin" title="米其林一星（米其林指南 2027 成都）">★ 米其林</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/bai-nian-fen-zheng-niu-rou-chengdu/" data-row data-cny="6000" data-id="bai-nian-fen-zheng-niu-rou-chengdu" data-filters="bib" data-consensus="1" data-cuisines="sichuan" data-pinyin="bainianfenzhengniurou" data-mstar="" data-bp="" data-price="1" data-lat="30.642753" data-lng="104.079746">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/bai-nian-fen-zheng-niu-rou-chengdu.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/bai-nian-fen-zheng-niu-rou-chengdu/" data-row data-id="bai-nian-fen-zheng-niu-rou-chengdu" data-codes="bib michelin:bib cu:sichuan" data-pinyin="bainianfenzhengniurou" data-cny="60" data-price="1" data-lat="30.642753" data-lng="104.079746">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/bai-nian-fen-zheng-niu-rou-chengdu-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">百年粉蒸牛肉</span>
     <span class="row-m">川菜<span data-dist></span></span>
-<span class="row-p">人均 ¥60</span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 成都）">必比登</span></span>
+<span class="row-p"><span>人均 ¥60</span><span class="row-h" data-h="1100-2100"></span></span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 成都）">必比登</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/ban-tian-te-se-mian-chengdu/" data-row data-cny="1400" data-id="ban-tian-te-se-mian-chengdu" data-filters="bib" data-consensus="1" data-cuisines="noodles" data-pinyin="bantiantesemian" data-mstar="" data-bp="" data-price="1" data-lat="30.667277" data-lng="104.100582">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/ban-tian-te-se-mian-chengdu.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/ban-tian-te-se-mian-chengdu/" data-row data-id="ban-tian-te-se-mian-chengdu" data-codes="bib michelin:bib cu:noodles" data-pinyin="bantiantesemian" data-cny="14" data-price="1" data-lat="30.667277" data-lng="104.100582">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/ban-tian-te-se-mian-chengdu-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">半天特色面</span>
     <span class="row-m">面食<span data-dist></span></span>
-<span class="row-p">人均 ¥14</span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 成都）">必比登</span></span>
+<span class="row-p"><span>人均 ¥14</span><span class="row-h" data-h="0800-2100"></span></span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 成都）">必比登</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/zeng-niu-rou-qingyang-chengdu/" data-row data-cny="6000" data-id="zeng-niu-rou-qingyang-chengdu" data-filters="bib" data-consensus="1" data-cuisines="sichuan" data-pinyin="cengniurou" data-mstar="" data-bp="" data-price="1" data-lat="30.685406" data-lng="104.018461">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/zeng-niu-rou-qingyang-chengdu.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/zeng-niu-rou-qingyang-chengdu/" data-row data-id="zeng-niu-rou-qingyang-chengdu" data-codes="bib michelin:bib cu:sichuan" data-pinyin="cengniurou" data-cny="60" data-price="1" data-lat="30.685406" data-lng="104.018461">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/zeng-niu-rou-qingyang-chengdu-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">曾牛肉</span>
     <span class="row-m">川菜<span data-dist></span></span>
-<span class="row-p">人均 ¥60</span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 成都）">必比登</span></span>
+<span class="row-p"><span>人均 ¥60</span><span class="row-h" data-h="1030-2100"></span></span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 成都）">必比登</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/chen-mapo-tofu-qinghua-road-chengdu/" data-row data-cny="7100" data-id="chen-mapo-tofu-qinghua-road-chengdu" data-filters="bib" data-consensus="1" data-cuisines="sichuan" data-pinyin="chenmapodoufuqinghualu" data-mstar="" data-bp="" data-price="1" data-lat="30.662939" data-lng="104.032821">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/chen-mapo-tofu-qinghua-road-chengdu.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/chen-mapo-tofu-qinghua-road-chengdu/" data-row data-id="chen-mapo-tofu-qinghua-road-chengdu" data-codes="bib michelin:bib cu:sichuan" data-pinyin="chenmapodoufuqinghualu" data-cny="71" data-price="1" data-lat="30.662939" data-lng="104.032821">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/chen-mapo-tofu-qinghua-road-chengdu-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">陈麻婆豆腐 (青华路)</span>
     <span class="row-m">川菜<span data-dist></span></span>
-<span class="row-p">人均 ¥71</span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 成都）">必比登</span></span>
+<span class="row-p"><span>人均 ¥71</span><span class="row-h" data-h="1100-2100"></span></span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 成都）">必比登</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/cuo-xia-chengdu/" data-row data-cny="28500" data-id="cuo-xia-chengdu" data-filters="bib" data-consensus="1" data-cuisines="chaozhou" data-pinyin="cuoxia" data-mstar="" data-bp="" data-price="2" data-lat="30.543308" data-lng="104.051477">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/cuo-xia-chengdu.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/cuo-xia-chengdu/" data-row data-id="cuo-xia-chengdu" data-codes="bib michelin:bib cu:chaozhou" data-pinyin="cuoxia" data-cny="285" data-price="2" data-lat="30.543308" data-lng="104.051477">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/cuo-xia-chengdu-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">厝下</span>
     <span class="row-m">潮州菜<span data-dist></span></span>
-<span class="row-p">人均 ¥285</span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 成都）">必比登</span></span>
+<span class="row-p"><span>人均 ¥285</span><span class="row-h" data-h="1100-1400,1700-2100"></span></span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 成都）">必比登</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/da-ya-ji-chengdu/" data-row data-cny="4800" data-id="da-ya-ji-chengdu" data-filters="bib" data-consensus="1" data-cuisines="sichuan" data-pinyin="dayaji" data-mstar="" data-bp="" data-price="1" data-lat="30.685109" data-lng="104.114941">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/da-ya-ji-chengdu.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/da-ya-ji-chengdu/" data-row data-id="da-ya-ji-chengdu" data-codes="bib michelin:bib cu:sichuan" data-pinyin="dayaji" data-cny="48" data-price="1" data-lat="30.685109" data-lng="104.114941">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/da-ya-ji-chengdu-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">打牙祭</span>
     <span class="row-m">川菜<span data-dist></span></span>
-<span class="row-p">人均 ¥48</span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 成都）">必比登</span></span>
+<span class="row-p"><span>人均 ¥48</span><span class="row-h" data-h="1100-1500,1700-2100"></span></span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 成都）">必比登</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/gan-ji-fei-chang-fen-chengdu/" data-row data-cny="2100" data-id="gan-ji-fei-chang-fen-chengdu" data-filters="bib" data-consensus="1" data-cuisines="noodles" data-pinyin="ganjifeichangfen" data-mstar="" data-bp="" data-price="1" data-lat="30.676931" data-lng="104.086869">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/gan-ji-fei-chang-fen-chengdu.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/gan-ji-fei-chang-fen-chengdu/" data-row data-id="gan-ji-fei-chang-fen-chengdu" data-codes="bib michelin:bib cu:noodles" data-pinyin="ganjifeichangfen" data-cny="21" data-price="1" data-lat="30.676931" data-lng="104.086869">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/gan-ji-fei-chang-fen-chengdu-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">甘记肥肠粉</span>
     <span class="row-m">面食<span data-dist></span></span>
-<span class="row-p">人均 ¥21</span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 成都）">必比登</span></span>
+<span class="row-p"><span>人均 ¥21</span><span class="row-h" data-h="0730-2000"></span></span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 成都）">必比登</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/gong-zhou-ba-shu-wei-yuan-chengdu/" data-row data-cny="7700" data-id="gong-zhou-ba-shu-wei-yuan-chengdu" data-filters="bib" data-consensus="1" data-cuisines="sichuan" data-pinyin="gongzhoubashuweiyuan" data-mstar="" data-bp="" data-price="1" data-lat="30.653643" data-lng="104.098380">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/gong-zhou-ba-shu-wei-yuan-chengdu.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/gong-zhou-ba-shu-wei-yuan-chengdu/" data-row data-id="gong-zhou-ba-shu-wei-yuan-chengdu" data-codes="bib michelin:bib cu:sichuan" data-pinyin="gongzhoubashuweiyuan" data-cny="77" data-price="1" data-lat="30.653643" data-lng="104.098380">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/gong-zhou-ba-shu-wei-yuan-chengdu-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">恭州 · 巴蜀味苑</span>
     <span class="row-m">川菜<span data-dist></span></span>
-<span class="row-p">人均 ¥77</span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 成都）">必比登</span></span>
+<span class="row-p"><span>人均 ¥77</span><span class="row-h" data-h="1100-2130"></span></span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 成都）">必比登</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/guan-jin-wuhou-chengdu/" data-row data-cny="13600" data-id="guan-jin-wuhou-chengdu" data-filters="bib" data-consensus="1" data-cuisines="sichuan" data-pinyin="guanjinchenghannanlu" data-mstar="" data-bp="" data-price="1" data-lat="30.587498" data-lng="104.054758">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/guan-jin-wuhou-chengdu.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/guan-jin-wuhou-chengdu/" data-row data-id="guan-jin-wuhou-chengdu" data-codes="bib michelin:bib cu:sichuan" data-pinyin="guanjinchenghannanlu" data-cny="136" data-price="1" data-lat="30.587498" data-lng="104.054758">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/guan-jin-wuhou-chengdu-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">观锦 (成汉南路)</span>
     <span class="row-m">川菜<span data-dist></span></span>
-<span class="row-p">人均 ¥136</span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 成都）">必比登</span></span>
+<span class="row-p"><span>人均 ¥136</span><span class="row-h" data-h="0930-1400,1700-2200"></span></span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 成都）">必比登</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/gui-tian-yuan-zi-chengdu/" data-row data-cny="7200" data-id="gui-tian-yuan-zi-chengdu" data-filters="bib" data-consensus="1" data-cuisines="sichuan" data-pinyin="guitianyuanzi" data-mstar="" data-bp="" data-price="1" data-lat="30.700622" data-lng="104.100396">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/gui-tian-yuan-zi-chengdu.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/gui-tian-yuan-zi-chengdu/" data-row data-id="gui-tian-yuan-zi-chengdu" data-codes="bib michelin:bib cu:sichuan" data-pinyin="guitianyuanzi" data-cny="72" data-price="1" data-lat="30.700622" data-lng="104.100396">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/gui-tian-yuan-zi-chengdu-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">归田院子</span>
     <span class="row-m">川菜<span data-dist></span></span>
-<span class="row-p">人均 ¥72</span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 成都）">必比登</span></span>
+<span class="row-p"><span>人均 ¥72</span><span class="row-h" data-h="1030-2130"></span></span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 成都）">必比登</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/no-37-lao-yuan-ba-chao-shou-chengdu/" data-row data-cny="1300" data-id="no-37-lao-yuan-ba-chao-shou-chengdu" data-filters="bib" data-consensus="1" data-cuisines="dumplings" data-pinyin="haolaoyuanbachaoshou" data-mstar="" data-bp="" data-price="1" data-lat="30.667228" data-lng="104.076855">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/no-37-lao-yuan-ba-chao-shou-chengdu.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/no-37-lao-yuan-ba-chao-shou-chengdu/" data-row data-id="no-37-lao-yuan-ba-chao-shou-chengdu" data-codes="bib michelin:bib cu:dumplings" data-pinyin="haolaoyuanbachaoshou" data-cny="13" data-price="1" data-lat="30.667228" data-lng="104.076855">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/no-37-lao-yuan-ba-chao-shou-chengdu-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">37号老院坝抄手</span>
     <span class="row-m">饺子<span data-dist></span></span>
-<span class="row-p">人均 ¥13</span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 成都）">必比登</span></span>
+<span class="row-p"><span>人均 ¥13</span><span class="row-h" data-h="0800-2000"></span></span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 成都）">必比登</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/hu-er-ge-yao-shan-ti-hua-chengdu/" data-row data-cny="5200" data-id="hu-er-ge-yao-shan-ti-hua-chengdu" data-filters="bib" data-consensus="1" data-cuisines="sichuan" data-pinyin="huergeyaoshantihua" data-mstar="" data-bp="" data-price="1" data-lat="30.653825" data-lng="104.040734">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/hu-er-ge-yao-shan-ti-hua-chengdu.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/hu-er-ge-yao-shan-ti-hua-chengdu/" data-row data-id="hu-er-ge-yao-shan-ti-hua-chengdu" data-codes="bib michelin:bib cu:sichuan" data-pinyin="huergeyaoshantihua" data-cny="52" data-price="1" data-lat="30.653825" data-lng="104.040734">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/hu-er-ge-yao-shan-ti-hua-chengdu-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">胡二哥药膳蹄花</span>
     <span class="row-m">川菜<span data-dist></span></span>
-<span class="row-p">人均 ¥52</span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 成都）">必比登</span></span>
+<span class="row-p"><span>人均 ¥52</span><span class="row-h" data-h="1900-0400"></span></span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 成都）">必比登</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/lao-chengdu-san-yang-mian-chengdu/" data-row data-cny="2000" data-id="lao-chengdu-san-yang-mian-chengdu" data-filters="bib" data-consensus="1" data-cuisines="noodles" data-pinyin="laochengduyichengxiansanyangmian" data-mstar="" data-bp="" data-price="1" data-lat="30.669761" data-lng="104.058967">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/lao-chengdu-san-yang-mian-chengdu.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/lao-chengdu-san-yang-mian-chengdu/" data-row data-id="lao-chengdu-san-yang-mian-chengdu" data-codes="bib michelin:bib cu:noodles" data-pinyin="laochengduyichengxiansanyangmian" data-cny="20" data-price="1" data-lat="30.669761" data-lng="104.058967">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/lao-chengdu-san-yang-mian-chengdu-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">老成都逸城鲜三样面</span>
     <span class="row-m">面食<span data-dist></span></span>
-<span class="row-p">人均 ¥20</span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 成都）">必比登</span></span>
+<span class="row-p"><span>人均 ¥20</span><span class="row-h" data-h="0730-1430,1730-2000"></span></span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 成都）">必比登</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/long-sen-yuan-chengdu/" data-row data-cny="20000" data-id="long-sen-yuan-chengdu" data-filters="bib" data-consensus="1" data-cuisines="hotpot" data-pinyin="longsenyuanqingyang" data-mstar="" data-bp="" data-price="1" data-lat="30.658761" data-lng="104.045471">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/long-sen-yuan-chengdu.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/long-sen-yuan-chengdu/" data-row data-id="long-sen-yuan-chengdu" data-codes="bib michelin:bib cu:hotpot" data-pinyin="longsenyuanqingyang" data-cny="200" data-price="1" data-lat="30.658761" data-lng="104.045471">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/long-sen-yuan-chengdu-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">龙森园 (青羊)</span>
     <span class="row-m">火锅<span data-dist></span></span>
-<span class="row-p">人均 ¥200</span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 成都）">必比登</span></span>
+<span class="row-p"><span>人均 ¥200</span><span class="row-h" data-h="1100-2300"></span></span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 成都）">必比登</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/mind-chengdu/" data-row data-cny="4300" data-id="mind-chengdu" data-filters="bib" data-consensus="1" data-cuisines="sichuan" data-pinyin="mandewuhou" data-mstar="" data-bp="" data-price="1" data-lat="30.649084" data-lng="104.016031">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/mind-chengdu.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/mind-chengdu/" data-row data-id="mind-chengdu" data-codes="bib michelin:bib cu:sichuan" data-pinyin="mandewuhou" data-cny="43" data-price="1" data-lat="30.649084" data-lng="104.016031">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/mind-chengdu-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">漫得 (武侯)</span>
     <span class="row-m">川菜<span data-dist></span></span>
-<span class="row-p">人均 ¥43</span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 成都）">必比登</span></span>
+<span class="row-p"><span>人均 ¥43</span><span class="row-h" data-h="1130-1400,1730-2000"></span></span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 成都）">必比登</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/mao-wu-da-jiu-dian-chengdu/" data-row data-cny="5200" data-id="mao-wu-da-jiu-dian-chengdu" data-filters="bib" data-consensus="1" data-cuisines="sichuan" data-pinyin="maowudajiudian" data-mstar="" data-bp="" data-price="1" data-lat="30.618895" data-lng="103.915512">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/mao-wu-da-jiu-dian-chengdu.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/mao-wu-da-jiu-dian-chengdu/" data-row data-id="mao-wu-da-jiu-dian-chengdu" data-codes="bib michelin:bib cu:sichuan" data-pinyin="maowudajiudian" data-cny="52" data-price="1" data-lat="30.618895" data-lng="103.915512">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/mao-wu-da-jiu-dian-chengdu-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">茅屋大酒店</span>
     <span class="row-m">川菜<span data-dist></span></span>
-<span class="row-p">人均 ¥52</span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 成都）">必比登</span></span>
+<span class="row-p"><span>人均 ¥52</span><span class="row-h" data-h="0800-2000"></span></span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 成都）">必比登</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/mosnack-chengdu/" data-row data-cny="2000" data-id="mosnack-chengdu" data-filters="bib" data-consensus="1" data-cuisines="noodles" data-pinyin="moxiaoguan" data-mstar="" data-bp="" data-price="1" data-lat="30.670511" data-lng="104.093403">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/mosnack-chengdu.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/mosnack-chengdu/" data-row data-id="mosnack-chengdu" data-codes="bib michelin:bib cu:noodles" data-pinyin="moxiaoguan" data-cny="20" data-price="1" data-lat="30.670511" data-lng="104.093403">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/mosnack-chengdu-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">茉筱馆</span>
     <span class="row-m">面食<span data-dist></span></span>
-<span class="row-p">人均 ¥20</span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 成都）">必比登</span></span>
+<span class="row-p"><span>人均 ¥20</span><span class="row-h" data-h="0830-2000"></span></span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 成都）">必比登</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/nian-feng-restaurant-chengdu/" data-row data-cny="11100" data-id="nian-feng-restaurant-chengdu" data-filters="bib" data-consensus="1" data-cuisines="sichuan" data-pinyin="nianfengfandian" data-mstar="" data-bp="" data-price="1" data-lat="30.644904" data-lng="104.092288">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/nian-feng-restaurant-chengdu.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/nian-feng-restaurant-chengdu/" data-row data-id="nian-feng-restaurant-chengdu" data-codes="bib michelin:bib cu:sichuan" data-pinyin="nianfengfandian" data-cny="111" data-price="1" data-lat="30.644904" data-lng="104.092288">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/nian-feng-restaurant-chengdu-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">年丰饭店</span>
     <span class="row-m">川菜<span data-dist></span></span>
-<span class="row-p">人均 ¥111</span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 成都）">必比登</span></span>
+<span class="row-p"><span>人均 ¥111</span><span class="row-h" data-h="1130-2100"></span></span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 成都）">必比登</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/ren-ren-shui-jiao-chengdu/" data-row data-cny="1600" data-id="ren-ren-shui-jiao-chengdu" data-filters="bib" data-consensus="1" data-cuisines="dumplings" data-pinyin="renrenshuijiao" data-mstar="" data-bp="" data-price="1" data-lat="30.625288" data-lng="104.050255">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/ren-ren-shui-jiao-chengdu.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/ren-ren-shui-jiao-chengdu/" data-row data-id="ren-ren-shui-jiao-chengdu" data-codes="bib michelin:bib cu:dumplings" data-pinyin="renrenshuijiao" data-cny="16" data-price="1" data-lat="30.625288" data-lng="104.050255">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/ren-ren-shui-jiao-chengdu-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">人仁水饺</span>
     <span class="row-m">饺子<span data-dist></span></span>
-<span class="row-p">人均 ¥16</span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 成都）">必比登</span></span>
+<span class="row-p"><span>人均 ¥16</span><span class="row-h" data-h="0900-2030"></span></span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 成都）">必比登</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/rongrong-beida-pugaimian-chengdu/" data-row data-cny="1500" data-id="rongrong-beida-pugaimian-chengdu" data-filters="bib" data-consensus="1" data-cuisines="noodles" data-pinyin="rongrongbeidapugaimian" data-mstar="" data-bp="" data-price="1" data-lat="30.676858" data-lng="104.079212">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/rongrong-beida-pugaimian-chengdu.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/rongrong-beida-pugaimian-chengdu/" data-row data-id="rongrong-beida-pugaimian-chengdu" data-codes="bib michelin:bib cu:noodles" data-pinyin="rongrongbeidapugaimian" data-cny="15" data-price="1" data-lat="30.676858" data-lng="104.079212">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/rongrong-beida-pugaimian-chengdu-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">蓉荣北大铺盖面</span>
     <span class="row-m">面食<span data-dist></span></span>
-<span class="row-p">人均 ¥15</span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 成都）">必比登</span></span>
+<span class="row-p"><span>人均 ¥15</span><span class="row-h" data-h="0730-2100"></span></span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 成都）">必比登</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/rong-yuan-can-guan-chengdu/" data-row data-cny="7800" data-id="rong-yuan-can-guan-chengdu" data-filters="bib" data-consensus="1" data-cuisines="sichuan" data-pinyin="rongyuancanguan" data-mstar="" data-bp="" data-price="1" data-lat="30.641147" data-lng="104.044856">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/rong-yuan-can-guan-chengdu.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/rong-yuan-can-guan-chengdu/" data-row data-id="rong-yuan-can-guan-chengdu" data-codes="bib michelin:bib cu:sichuan" data-pinyin="rongyuancanguan" data-cny="78" data-price="1" data-lat="30.641147" data-lng="104.044856">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/rong-yuan-can-guan-chengdu-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">荣园餐馆</span>
     <span class="row-m">川菜<span data-dist></span></span>
-<span class="row-p">人均 ¥78</span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 成都）">必比登</span></span>
+<span class="row-p"><span>人均 ¥78</span><span class="row-h" data-h="1100-2030"></span></span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 成都）">必比登</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/ting-yuan-399-chengdu/" data-row data-cny="14600" data-id="ting-yuan-399-chengdu" data-filters="bib" data-consensus="1" data-cuisines="sichuan" data-pinyin="tingyuanjinjiang" data-mstar="" data-bp="" data-price="1" data-lat="30.621048" data-lng="104.106769">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/ting-yuan-399-chengdu.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/ting-yuan-399-chengdu/" data-row data-id="ting-yuan-399-chengdu" data-codes="bib michelin:bib cu:sichuan" data-pinyin="tingyuanjinjiang" data-cny="146" data-price="1" data-lat="30.621048" data-lng="104.106769">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/ting-yuan-399-chengdu-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">庭院399 (锦江)</span>
     <span class="row-m">川菜<span data-dist></span></span>
-<span class="row-p">人均 ¥146</span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 成都）">必比登</span></span>
+<span class="row-p"><span>人均 ¥146</span><span class="row-h" data-h="1000-2200"></span></span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 成都）">必比登</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/wan-san-mian-guan-jinjiang-chengdu/" data-row data-cny="1900" data-id="wan-san-mian-guan-jinjiang-chengdu" data-filters="bib" data-consensus="1" data-cuisines="noodles" data-pinyin="wansanmianguanqinglongzhengjie" data-mstar="" data-bp="" data-price="1" data-lat="30.645224" data-lng="104.089445">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/wan-san-mian-guan-jinjiang-chengdu.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/wan-san-mian-guan-jinjiang-chengdu/" data-row data-id="wan-san-mian-guan-jinjiang-chengdu" data-codes="bib michelin:bib cu:noodles" data-pinyin="wansanmianguanqinglongzhengjie" data-cny="19" data-price="1" data-lat="30.645224" data-lng="104.089445">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/wan-san-mian-guan-jinjiang-chengdu-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">万三面馆 (青龙正街)</span>
     <span class="row-m">面食<span data-dist></span></span>
-<span class="row-p">人均 ¥19</span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 成都）">必比登</span></span>
+<span class="row-p"><span>人均 ¥19</span><span class="row-h" data-h="0800-2000"></span></span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 成都）">必比登</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/wu-ji-guai-wei-mian-jinjiang-chengdu/" data-row data-cny="1600" data-id="wu-ji-guai-wei-mian-jinjiang-chengdu" data-filters="bib" data-consensus="1" data-cuisines="noodles" data-pinyin="wujiguaiweimian" data-mstar="" data-bp="" data-price="1" data-lat="30.644708" data-lng="104.093294">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/wu-ji-guai-wei-mian-jinjiang-chengdu.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/wu-ji-guai-wei-mian-jinjiang-chengdu/" data-row data-id="wu-ji-guai-wei-mian-jinjiang-chengdu" data-codes="bib michelin:bib cu:noodles" data-pinyin="wujiguaiweimian" data-cny="16" data-price="1" data-lat="30.644708" data-lng="104.093294">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/wu-ji-guai-wei-mian-jinjiang-chengdu-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">吴记怪味面</span>
     <span class="row-m">面食<span data-dist></span></span>
-<span class="row-p">人均 ¥16</span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 成都）">必比登</span></span>
+<span class="row-p"><span>人均 ¥16</span><span class="row-h" data-h="0730-2030"></span></span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 成都）">必比登</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/the-woo-s-chengdu/" data-row data-cny="14300" data-id="the-woo-s-chengdu" data-filters="bib" data-consensus="1" data-cuisines="sichuan" data-pinyin="wushihuijinjiang" data-mstar="" data-bp="" data-price="1" data-lat="30.643248" data-lng="104.094559">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/the-woo-s-chengdu.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/the-woo-s-chengdu/" data-row data-id="the-woo-s-chengdu" data-codes="bib michelin:bib cu:sichuan" data-pinyin="wushihuijinjiang" data-cny="143" data-price="1" data-lat="30.643248" data-lng="104.094559">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/the-woo-s-chengdu-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">吴氏荟 (锦江)</span>
     <span class="row-m">川菜<span data-dist></span></span>
-<span class="row-p">人均 ¥143</span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 成都）">必比登</span></span>
+<span class="row-p"><span>人均 ¥143</span><span class="row-h" data-h="1130-1430,1700-2130"></span></span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 成都）">必比登</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/xiao-you-shao-mai-qiangyang-chengdu/" data-row data-cny="1900" data-id="xiao-you-shao-mai-qiangyang-chengdu" data-filters="bib" data-consensus="1" data-cuisines="small-eats" data-pinyin="xiaoyoushaomaiqingyang" data-mstar="" data-bp="" data-price="1" data-lat="30.669111" data-lng="103.998402">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/xiao-you-shao-mai-qiangyang-chengdu.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/xiao-you-shao-mai-qiangyang-chengdu/" data-row data-id="xiao-you-shao-mai-qiangyang-chengdu" data-codes="bib michelin:bib cu:small-eats" data-pinyin="xiaoyoushaomaiqingyang" data-cny="19" data-price="1" data-lat="30.669111" data-lng="103.998402">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/xiao-you-shao-mai-qiangyang-chengdu-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">晓友烧麦 (青羊)</span>
     <span class="row-m">小吃<span data-dist></span></span>
-<span class="row-p">人均 ¥19</span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 成都）">必比登</span></span>
+<span class="row-p"><span>人均 ¥19</span><span class="row-h" data-h="0800-1430,1700-2030"></span></span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 成都）">必比登</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/dumpling-drinks-chengdu/" data-row data-cny="3000" data-id="dumpling-drinks-chengdu" data-filters="bib" data-consensus="1" data-cuisines="dumplings" data-pinyin="xiyujiaozijiulancaolu" data-mstar="" data-bp="" data-price="1" data-lat="30.627924" data-lng="104.053279">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/dumpling-drinks-chengdu.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/dumpling-drinks-chengdu/" data-row data-id="dumpling-drinks-chengdu" data-codes="bib michelin:bib cu:dumplings" data-pinyin="xiyujiaozijiulancaolu" data-cny="30" data-price="1" data-lat="30.627924" data-lng="104.053279">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/dumpling-drinks-chengdu-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">喜玉饺子酒 (蓝草路)</span>
     <span class="row-m">饺子<span data-dist></span></span>
-<span class="row-p">人均 ¥30</span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 成都）">必比登</span></span>
+<span class="row-p"><span>人均 ¥30</span><span class="row-h" data-h="0900-2300"></span></span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 成都）">必比登</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/yangboying-za-jiang-mian-chengdu/" data-row data-cny="2200" data-id="yangboying-za-jiang-mian-chengdu" data-filters="bib" data-consensus="1" data-cuisines="noodles" data-pinyin="yangboyingchuantongzajiangmian" data-mstar="" data-bp="" data-price="1" data-lat="30.669495" data-lng="104.078111">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/yangboying-za-jiang-mian-chengdu.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/yangboying-za-jiang-mian-chengdu/" data-row data-id="yangboying-za-jiang-mian-chengdu" data-codes="bib michelin:bib cu:noodles" data-pinyin="yangboyingchuantongzajiangmian" data-cny="22" data-price="1" data-lat="30.669495" data-lng="104.078111">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/yangboying-za-jiang-mian-chengdu-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">杨伯英传统杂酱面</span>
     <span class="row-m">面食<span data-dist></span></span>
-<span class="row-p">人均 ¥22</span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 成都）">必比登</span></span>
+<span class="row-p"><span>人均 ¥22</span><span class="row-h" data-h="0900-1400"></span></span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 成都）">必比登</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/yao-guai-mian-chengdu/" data-row data-cny="2300" data-id="yao-guai-mian-chengdu" data-filters="bib" data-consensus="1" data-cuisines="noodles" data-pinyin="yaoguaimian" data-mstar="" data-bp="" data-price="1" data-lat="30.623598" data-lng="104.102801">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/yao-guai-mian-chengdu.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/yao-guai-mian-chengdu/" data-row data-id="yao-guai-mian-chengdu" data-codes="bib michelin:bib cu:noodles" data-pinyin="yaoguaimian" data-cny="23" data-price="1" data-lat="30.623598" data-lng="104.102801">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/yao-guai-mian-chengdu-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">幺怪面</span>
     <span class="row-m">面食<span data-dist></span></span>
-<span class="row-p">人均 ¥23</span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 成都）">必比登</span></span>
+<span class="row-p"><span>人均 ¥23</span><span class="row-h" data-h="0700-2000"></span></span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 成都）">必比登</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/yongle-restaurant-wuhou-chengdu/" data-row data-cny="6400" data-id="yongle-restaurant-wuhou-chengdu" data-filters="bib" data-consensus="1" data-cuisines="sichuan" data-pinyin="yonglefandian" data-mstar="" data-bp="" data-price="1" data-lat="30.630893" data-lng="104.043613">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/yongle-restaurant-wuhou-chengdu.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/yongle-restaurant-wuhou-chengdu/" data-row data-id="yongle-restaurant-wuhou-chengdu" data-codes="bib michelin:bib cu:sichuan" data-pinyin="yonglefandian" data-cny="64" data-price="1" data-lat="30.630893" data-lng="104.043613">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/yongle-restaurant-wuhou-chengdu-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">永乐饭店</span>
     <span class="row-m">川菜<span data-dist></span></span>
-<span class="row-p">人均 ¥64</span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 成都）">必比登</span></span>
+<span class="row-p"><span>人均 ¥64</span><span class="row-h" data-h="1030-1400,1630-2030|1030-1400,1630-2030|1030-1400,1630-2030|1030-1400,1630-2030|1030-1400,1630-2030|1030-1400,1630-2030|?"></span></span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 成都）">必比登</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/zhuan-zhuan-hui-lianhua-south-road-chengdu/" data-row data-cny="11900" data-id="zhuan-zhuan-hui-lianhua-south-road-chengdu" data-filters="bib" data-consensus="1" data-cuisines="sichuan" data-pinyin="zhuanzhuanhuijinjiang" data-mstar="" data-bp="" data-price="1" data-lat="30.635917" data-lng="104.097106">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/zhuan-zhuan-hui-lianhua-south-road-chengdu.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/zhuan-zhuan-hui-lianhua-south-road-chengdu/" data-row data-id="zhuan-zhuan-hui-lianhua-south-road-chengdu" data-codes="bib michelin:bib cu:sichuan" data-pinyin="zhuanzhuanhuijinjiang" data-cny="119" data-price="1" data-lat="30.635917" data-lng="104.097106">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/zhuan-zhuan-hui-lianhua-south-road-chengdu-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">转转会 (锦江)</span>
     <span class="row-m">川菜<span data-dist></span></span>
-<span class="row-p">人均 ¥119</span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 成都）">必比登</span></span>
+<span class="row-p"><span>人均 ¥119</span><span class="row-h" data-h="1100-2100"></span></span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 成都）">必比登</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/organization-south-chengdu/" data-row data-cny="9600" data-id="organization-south-chengdu" data-filters="bib" data-consensus="1" data-cuisines="sichuan" data-pinyin="zuzhixiangnan" data-mstar="" data-bp="" data-price="1" data-lat="30.586763" data-lng="104.049720">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/organization-south-chengdu.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/organization-south-chengdu/" data-row data-id="organization-south-chengdu" data-codes="bib michelin:bib cu:sichuan" data-pinyin="zuzhixiangnan" data-cny="96" data-price="1" data-lat="30.586763" data-lng="104.049720">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/organization-south-chengdu-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">组织向南</span>
     <span class="row-m">川菜<span data-dist></span></span>
-<span class="row-p">人均 ¥96</span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 成都）">必比登</span></span>
+<span class="row-p"><span>人均 ¥96</span><span class="row-h" data-h="1100-2100"></span></span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 成都）">必比登</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/sichuan-folk-shenxianshu-south-road-chengdu/" data-row data-cny="10800" data-id="sichuan-folk-shenxianshu-south-road-chengdu" data-filters="selected" data-consensus="1" data-cuisines="sichuan" data-pinyin="baguobuyi" data-mstar="" data-bp="" data-price="1" data-lat="30.607057" data-lng="104.050014">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/sichuan-folk-shenxianshu-south-road-chengdu.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/sichuan-folk-shenxianshu-south-road-chengdu/" data-row data-id="sichuan-folk-shenxianshu-south-road-chengdu" data-codes="selected michelin:selected cu:sichuan" data-pinyin="baguobuyi" data-cny="108" data-price="1" data-lat="30.607057" data-lng="104.050014">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/sichuan-folk-shenxianshu-south-road-chengdu-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">巴国布衣</span>
     <span class="row-m">川菜<span data-dist></span></span>
-<span class="row-p">人均 ¥108</span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2027 成都）">米其林入选</span></span>
+<span class="row-p"><span>人均 ¥108</span><span class="row-h" data-h="1000-2100"></span></span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2027 成都）">米其林入选</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/brustin-chengdu/" data-row data-cny="83700" data-id="brustin-chengdu" data-filters="selected" data-consensus="1" data-cuisines="innovative" data-pinyin="buluositing" data-mstar="" data-bp="" data-price="3" data-lat="30.711206" data-lng="104.024709">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/brustin-chengdu.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/brustin-chengdu/" data-row data-id="brustin-chengdu" data-codes="selected michelin:selected cu:innovative" data-pinyin="buluositing" data-cny="837" data-price="3" data-lat="30.711206" data-lng="104.024709">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/brustin-chengdu-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">布洛斯汀</span>
     <span class="row-m">创新菜<span data-dist></span></span>
-<span class="row-p">人均 ¥837</span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2027 成都）">米其林入选</span></span>
+<span class="row-p"><span>人均 ¥837</span><span class="row-h" data-h="1800-2200|1800-2200|1800-2200|1800-2200|1800-2200|1200-1330,1800-2200|1200-1330,1800-2200"></span></span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2027 成都）">米其林入选</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/chaimen-gong-guan-chengdu/" data-row data-cny="31800" data-id="chaimen-gong-guan-chengdu" data-filters="selected" data-consensus="1" data-cuisines="sichuan" data-pinyin="chaimengongguantongzilindonglu" data-mstar="" data-bp="" data-price="2" data-lat="30.614693" data-lng="104.062774">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/chaimen-gong-guan-chengdu.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/chaimen-gong-guan-chengdu/" data-row data-id="chaimen-gong-guan-chengdu" data-codes="selected michelin:selected cu:sichuan" data-pinyin="chaimengongguantongzilindonglu" data-cny="318" data-price="2" data-lat="30.614693" data-lng="104.062774">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/chaimen-gong-guan-chengdu-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">柴门公馆 (桐梓林东路)</span>
     <span class="row-m">川菜<span data-dist></span></span>
-<span class="row-p">人均 ¥318</span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2027 成都）">米其林入选</span></span>
+<span class="row-p"><span>人均 ¥318</span><span class="row-h" data-h="1000-1400,1600-2200"></span></span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2027 成都）">米其林入选</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/chanyue-vegetarian/" data-row data-cny="16800" data-id="chanyue-vegetarian" data-filters="selected" data-consensus="1" data-cuisines="" data-pinyin="chanyuesushi" data-mstar="" data-bp="" data-price="1">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/chanyue-vegetarian.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/chanyue-vegetarian/" data-row data-id="chanyue-vegetarian" data-codes="selected michelin:selected" data-pinyin="chanyuesushi" data-cny="168" data-price="1" data-lat="30.612090" data-lng="104.066060">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/chanyue-vegetarian-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">禅悦素食</span>
     <span class="row-m">成都<span data-dist></span></span>
-<span class="row-p">人均 ¥168</span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2027 成都）">米其林入选</span></span>
+<span class="row-p"><span>人均 ¥168</span><span class="row-h" data-h="1130-1400,1730-2100"></span></span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2027 成都）">米其林入选</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/chuanpu-chengdu/" data-row data-cny="12800" data-id="chuanpu-chengdu" data-filters="selected" data-consensus="1" data-cuisines="fujian" data-pinyin="chuanpujiuloulihuajie" data-mstar="" data-bp="" data-price="1" data-lat="30.654443" data-lng="104.067742">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/chuanpu-chengdu.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/chuanpu-chengdu/" data-row data-id="chuanpu-chengdu" data-codes="selected michelin:selected cu:fujian" data-pinyin="chuanpujiuloulihuajie" data-cny="128" data-price="1" data-lat="30.654443" data-lng="104.067742">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/chuanpu-chengdu-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">川莆酒楼 (梨花街)</span>
     <span class="row-m">闽菜<span data-dist></span></span>
-<span class="row-p">人均 ¥128</span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2027 成都）">米其林入选</span></span>
+<span class="row-p"><span>人均 ¥128</span><span class="row-h" data-h="1000-1400,1630-2100"></span></span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2027 成都）">米其林入选</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/aurore-chengdu/" data-row data-cny="17600" data-id="aurore-chengdu" data-filters="selected" data-consensus="1" data-cuisines="innovative" data-pinyin="danyulinbaxiang" data-mstar="" data-bp="" data-price="1" data-lat="30.627154" data-lng="104.058946">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/aurore-chengdu.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/aurore-chengdu/" data-row data-id="aurore-chengdu" data-codes="selected michelin:selected cu:innovative" data-pinyin="danyulinbaxiang" data-cny="176" data-price="1" data-lat="30.627154" data-lng="104.058946">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/aurore-chengdu-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">旦 (玉林八巷)</span>
     <span class="row-m">创新菜<span data-dist></span></span>
-<span class="row-p">人均 ¥176</span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2027 成都）">米其林入选</span></span>
+<span class="row-p"><span>人均 ¥176</span><span class="row-h" data-h="1800-2300"></span></span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2027 成都）">米其林入选</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/fu-rong-chuan-chengdu/" data-row data-cny="11300" data-id="fu-rong-chuan-chengdu" data-filters="selected" data-consensus="1" data-cuisines="sichuan" data-pinyin="furongchuan" data-mstar="" data-bp="" data-price="1" data-lat="30.653258" data-lng="104.083626">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/fu-rong-chuan-chengdu.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/fu-rong-chuan-chengdu/" data-row data-id="fu-rong-chuan-chengdu" data-codes="selected michelin:selected cu:sichuan" data-pinyin="furongchuan" data-cny="113" data-price="1" data-lat="30.653258" data-lng="104.083626">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/fu-rong-chuan-chengdu-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">福蓉川</span>
     <span class="row-m">川菜<span data-dist></span></span>
-<span class="row-p">人均 ¥113</span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2027 成都）">米其林入选</span></span>
+<span class="row-p"><span>人均 ¥113</span><span class="row-h" data-h="1130-1430,1700-2100"></span></span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2027 成都）">米其林入选</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/8-chengdu/" data-row data-cny="34800" data-id="8-chengdu" data-filters="selected" data-consensus="1" data-cuisines="hotpot" data-pinyin="hao" data-mstar="" data-bp="" data-price="2" data-lat="30.654014" data-lng="104.076768">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/8-chengdu.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/8-chengdu/" data-row data-id="8-chengdu" data-codes="selected michelin:selected cu:hotpot" data-pinyin="hao" data-cny="348" data-price="2" data-lat="30.654014" data-lng="104.076768">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/8-chengdu-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">8号</span>
     <span class="row-m">火锅<span data-dist></span></span>
-<span class="row-p">人均 ¥348</span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2027 成都）">米其林入选</span></span>
+<span class="row-p"><span>人均 ¥348</span><span class="row-h" data-h="1130-1430,1730-2200"></span></span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2027 成都）">米其林入选</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/huadao-art-of-life-yu-shan-ge-chengdu/" data-row data-cny="35000" data-id="huadao-art-of-life-yu-shan-ge-chengdu" data-filters="selected" data-consensus="1" data-cuisines="vegetarian" data-pinyin="huadaoshenghuoyushange" data-mstar="" data-bp="" data-price="2" data-lat="30.556316" data-lng="104.050066">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/huadao-art-of-life-yu-shan-ge-chengdu.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/huadao-art-of-life-yu-shan-ge-chengdu/" data-row data-id="huadao-art-of-life-yu-shan-ge-chengdu" data-codes="selected michelin:selected cu:vegetarian" data-pinyin="huadaoshenghuoyushange" data-cny="350" data-price="2" data-lat="30.556316" data-lng="104.050066">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/huadao-art-of-life-yu-shan-ge-chengdu-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">华道生活 · 钰善阁</span>
     <span class="row-m">素食<span data-dist></span></span>
-<span class="row-p">人均 ¥350</span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2027 成都）">米其林入选</span></span>
+<span class="row-p"><span>人均 ¥350</span><span class="row-h" data-h="1130-1330,1730-2030"></span></span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2027 成都）">米其林入选</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/china-samite-hot-pot-wuhouci-street-chengdu/" data-row data-cny="12500" data-id="china-samite-hot-pot-wuhouci-street-chengdu" data-filters="selected" data-consensus="1" data-cuisines="hotpot" data-pinyin="jinchengyinxiangwuhoucidajie" data-mstar="" data-bp="" data-price="1" data-lat="30.647260" data-lng="104.056877">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/china-samite-hot-pot-wuhouci-street-chengdu.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/china-samite-hot-pot-wuhouci-street-chengdu/" data-row data-id="china-samite-hot-pot-wuhouci-street-chengdu" data-codes="selected michelin:selected cu:hotpot" data-pinyin="jinchengyinxiangwuhoucidajie" data-cny="125" data-price="1" data-lat="30.647260" data-lng="104.056877">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/china-samite-hot-pot-wuhouci-street-chengdu-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">锦城印象 (武侯祠大街)</span>
     <span class="row-m">火锅<span data-dist></span></span>
-<span class="row-p">人均 ¥125</span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2027 成都）">米其林入选</span></span>
+<span class="row-p"><span>人均 ¥125</span><span class="row-h" data-h="1100-0130"></span></span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2027 成都）">米其林入选</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/li-xuan-chengdu/" data-row data-cny="27400" data-id="li-xuan-chengdu" data-filters="selected" data-consensus="1" data-cuisines="cantonese" data-pinyin="lixuan" data-mstar="" data-bp="" data-price="2" data-lat="30.663860" data-lng="104.070113">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/li-xuan-chengdu.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/li-xuan-chengdu/" data-row data-id="li-xuan-chengdu" data-codes="selected michelin:selected cu:cantonese" data-pinyin="lixuan" data-cny="274" data-price="2" data-lat="30.663860" data-lng="104.070113">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/li-xuan-chengdu-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">丽轩</span>
     <span class="row-m">粤菜<span data-dist></span></span>
-<span class="row-p">人均 ¥274</span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2027 成都）">米其林入选</span></span>
+<span class="row-p"><span>人均 ¥274</span><span class="row-h" data-h="1130-1400,1730-2130"></span></span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2027 成都）">米其林入选</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/member-chengdu/" data-row data-cny="2900" data-id="member-chengdu" data-filters="selected" data-consensus="1" data-cuisines="noodles" data-pinyin="menbanermian" data-mstar="" data-bp="" data-price="1" data-lat="30.645103" data-lng="104.088916">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/member-chengdu.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/member-chengdu/" data-row data-id="member-chengdu" data-codes="selected michelin:selected cu:noodles" data-pinyin="menbanermian" data-cny="29" data-price="1" data-lat="30.645103" data-lng="104.088916">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/member-chengdu-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">门板儿面</span>
     <span class="row-m">面食<span data-dist></span></span>
-<span class="row-p">人均 ¥29</span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2027 成都）">米其林入选</span></span>
+<span class="row-p"><span>人均 ¥29</span><span class="row-h" data-h="1000-1430"></span></span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2027 成都）">米其林入选</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/nan-s-gourmet-chengdu/" data-row data-cny="15200" data-id="nan-s-gourmet-chengdu" data-filters="selected" data-consensus="1" data-cuisines="cantonese" data-pinyin="nangongguan" data-mstar="" data-bp="" data-price="1" data-lat="30.555117" data-lng="104.039681">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/nan-s-gourmet-chengdu.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/nan-s-gourmet-chengdu/" data-row data-id="nan-s-gourmet-chengdu" data-codes="selected michelin:selected cu:cantonese" data-pinyin="nangongguan" data-cny="152" data-price="1" data-lat="30.555117" data-lng="104.039681">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/nan-s-gourmet-chengdu-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">南公馆</span>
     <span class="row-m">粤菜<span data-dist></span></span>
-<span class="row-p">人均 ¥152</span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2027 成都）">米其林入选</span></span>
+<span class="row-p"><span>人均 ¥152</span><span class="row-h" data-h="1100-1400,1700-2130"></span></span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2027 成都）">米其林入选</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/qian-li/" data-row data-cny="27100" data-id="qian-li" data-filters="selected" data-consensus="1" data-cuisines="taizhou" data-pinyin="qianli" data-mstar="" data-bp="" data-price="2" data-lat="30.567657" data-lng="104.071100">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/qian-li.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/qian-li/" data-row data-id="qian-li" data-codes="selected michelin:selected cu:taizhou" data-pinyin="qianli" data-cny="271" data-price="2" data-lat="30.567657" data-lng="104.071100">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/qian-li-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">前里</span>
     <span class="row-m">台州菜<span data-dist></span></span>
-<span class="row-p">人均 ¥271</span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2027 成都）">米其林入选</span></span>
+<span class="row-p"><span>人均 ¥271</span><span class="row-h" data-h="1100-1500,1600-2200"></span></span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2027 成都）">米其林入选</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/qie-fang-xiang-chengdu/" data-row data-cny="10500" data-id="qie-fang-xiang-chengdu" data-filters="selected" data-consensus="1" data-cuisines="sichuan" data-pinyin="qiefangxiang" data-mstar="" data-bp="" data-price="1" data-lat="30.668796" data-lng="104.018661">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/qie-fang-xiang-chengdu.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/qie-fang-xiang-chengdu/" data-row data-id="qie-fang-xiang-chengdu" data-codes="selected michelin:selected cu:sichuan" data-pinyin="qiefangxiang" data-cny="105" data-price="1" data-lat="30.668796" data-lng="104.018661">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/qie-fang-xiang-chengdu-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">且芳香</span>
     <span class="row-m">川菜<span data-dist></span></span>
-<span class="row-p">人均 ¥105</span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2027 成都）">米其林入选</span></span>
+<span class="row-p"><span>人均 ¥105</span><span class="row-h" data-h="1130-1400,1730-2200"></span></span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2027 成都）">米其林入选</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/datenbank/" data-row data-cny="106200" data-id="datenbank" data-filters="selected" data-consensus="1" data-cuisines="" data-pinyin="shiwushujuku" data-mstar="" data-bp="" data-price="4">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/datenbank.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/datenbank/" data-row data-id="datenbank" data-codes="selected michelin:selected" data-pinyin="shiwushujuku" data-cny="1062" data-price="4">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/datenbank-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">食物数据库</span>
     <span class="row-m">成都<span data-dist></span></span>
-<span class="row-p">人均 ¥1,062</span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2027 成都）">米其林入选</span></span>
+<span class="row-p"><span>人均 ¥1,062</span><span class="row-h" data-h="1800-2200"></span></span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2027 成都）">米其林入选</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/shu-mansion-chengdu/" data-row data-cny="38800" data-id="shu-mansion-chengdu" data-filters="selected" data-consensus="1" data-cuisines="sichuan" data-pinyin="shufuyan" data-mstar="" data-bp="" data-price="2" data-lat="30.611847" data-lng="104.060214">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/shu-mansion-chengdu.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/shu-mansion-chengdu/" data-row data-id="shu-mansion-chengdu" data-codes="selected michelin:selected cu:sichuan" data-pinyin="shufuyan" data-cny="388" data-price="2" data-lat="30.611847" data-lng="104.060214">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/shu-mansion-chengdu-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">蜀府宴</span>
     <span class="row-m">川菜<span data-dist></span></span>
-<span class="row-p">人均 ¥388</span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2027 成都）">米其林入选</span></span>
+<span class="row-p"><span>人均 ¥388</span><span class="row-h" data-h="1030-1400,1700-2100"></span></span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2027 成都）">米其林入选</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/song-chuan-chengdu/" data-row data-cny="19300" data-id="song-chuan-chengdu" data-filters="selected" data-consensus="1" data-cuisines="sichuan" data-pinyin="songchuan" data-mstar="" data-bp="" data-price="1" data-lat="30.653266" data-lng="104.084069">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/song-chuan-chengdu.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/song-chuan-chengdu/" data-row data-id="song-chuan-chengdu" data-codes="selected michelin:selected cu:sichuan" data-pinyin="songchuan" data-cny="193" data-price="1" data-lat="30.653266" data-lng="104.084069">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/song-chuan-chengdu-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">宋川</span>
     <span class="row-m">川菜<span data-dist></span></span>
-<span class="row-p">人均 ¥193</span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2027 成都）">米其林入选</span></span>
+<span class="row-p"><span>人均 ¥193</span><span class="row-h" data-h="1130-1400,1730-2130"></span></span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2027 成都）">米其林入选</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/tan-jia-chengdu/" data-row data-cny="5500" data-id="tan-jia-chengdu" data-filters="selected" data-consensus="1" data-cuisines="small-eats" data-pinyin="tanjia" data-mstar="" data-bp="" data-price="1" data-lat="30.623474" data-lng="104.057589">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/tan-jia-chengdu.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/tan-jia-chengdu/" data-row data-id="tan-jia-chengdu" data-codes="selected michelin:selected cu:small-eats" data-pinyin="tanjia" data-cny="55" data-price="1" data-lat="30.623474" data-lng="104.057589">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/tan-jia-chengdu-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">谭家</span>
     <span class="row-m">小吃<span data-dist></span></span>
-<span class="row-p">人均 ¥55</span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2027 成都）">米其林入选</span></span>
+<span class="row-p"><span>人均 ¥55</span><span class="row-h" data-h="1100-2400"></span></span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2027 成都）">米其林入选</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/tong-fu-she-chengdu/" data-row data-cny="13700" data-id="tong-fu-she-chengdu" data-filters="selected" data-consensus="1" data-cuisines="sichuan" data-pinyin="tongfushe" data-mstar="" data-bp="" data-price="1" data-lat="30.649311" data-lng="104.089261">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/tong-fu-she-chengdu.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/tong-fu-she-chengdu/" data-row data-id="tong-fu-she-chengdu" data-codes="selected michelin:selected cu:sichuan" data-pinyin="tongfushe" data-cny="137" data-price="1" data-lat="30.649311" data-lng="104.089261">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/tong-fu-she-chengdu-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">同福社</span>
     <span class="row-m">川菜<span data-dist></span></span>
-<span class="row-p">人均 ¥137</span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2027 成都）">米其林入选</span></span>
+<span class="row-p"><span>人均 ¥137</span><span class="row-h" data-h="0930-1400,1600-2100"></span></span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2027 成都）">米其林入选</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/wanyan-chengdu/" data-row data-cny="36600" data-id="wanyan-chengdu" data-filters="selected" data-consensus="1" data-cuisines="sichuan" data-pinyin="wanyan" data-mstar="" data-bp="" data-price="2" data-lat="30.558389" data-lng="104.048710">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/wanyan-chengdu.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/wanyan-chengdu/" data-row data-id="wanyan-chengdu" data-codes="selected michelin:selected cu:sichuan" data-pinyin="wanyan" data-cny="366" data-price="2" data-lat="30.558389" data-lng="104.048710">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/wanyan-chengdu-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">琬琰</span>
     <span class="row-m">川菜<span data-dist></span></span>
-<span class="row-p">人均 ¥366</span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2027 成都）">米其林入选</span></span>
+<span class="row-p"><span>人均 ¥366</span><span class="row-h" data-h="1100-1400,1700-2100"></span></span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2027 成都）">米其林入选</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/wu-yue-gong-chengdu/" data-row data-cny="28000" data-id="wu-yue-gong-chengdu" data-filters="selected" data-consensus="1" data-cuisines="chinese-contemporary" data-pinyin="wuyuegong" data-mstar="" data-bp="" data-price="2" data-lat="30.674049" data-lng="104.074200">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/wu-yue-gong-chengdu.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/wu-yue-gong-chengdu/" data-row data-id="wu-yue-gong-chengdu" data-codes="selected michelin:selected cu:chinese-contemporary" data-pinyin="wuyuegong" data-cny="280" data-price="2" data-lat="30.674049" data-lng="104.074200">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/wu-yue-gong-chengdu-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">五岳宫</span>
     <span class="row-m">时尚中国菜<span data-dist></span></span>
-<span class="row-p">人均 ¥280</span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2027 成都）">米其林入选</span></span>
+<span class="row-p"><span>人均 ¥280</span><span class="row-h" data-h="1030-2200"></span></span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2027 成都）">米其林入选</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/xiang-shang-xiang-chengdu/" data-row data-cny="8800" data-id="xiang-shang-xiang-chengdu" data-filters="selected" data-consensus="1" data-cuisines="hunan" data-pinyin="xiangshangxiang" data-mstar="" data-bp="" data-price="1" data-lat="30.569011" data-lng="104.070868">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/xiang-shang-xiang-chengdu.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/xiang-shang-xiang-chengdu/" data-row data-id="xiang-shang-xiang-chengdu" data-codes="selected michelin:selected cu:hunan" data-pinyin="xiangshangxiang" data-cny="88" data-price="1" data-lat="30.569011" data-lng="104.070868">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/xiang-shang-xiang-chengdu-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">湘上湘</span>
     <span class="row-m">湘菜<span data-dist></span></span>
-<span class="row-p">人均 ¥88</span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2027 成都）">米其林入选</span></span>
+<span class="row-p"><span>人均 ¥88</span><span class="row-h" data-h="1100-1500,1600-2130"></span></span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2027 成都）">米其林入选</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/xiao-ya-tang-wu-chengdu/" data-row data-cny="15000" data-id="xiao-ya-tang-wu-chengdu" data-filters="selected" data-consensus="1" data-cuisines="sichuan" data-pinyin="xiaoyatangwu" data-mstar="" data-bp="" data-price="1" data-lat="30.618243" data-lng="104.125167">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/xiao-ya-tang-wu-chengdu.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/xiao-ya-tang-wu-chengdu/" data-row data-id="xiao-ya-tang-wu-chengdu" data-codes="selected michelin:selected cu:sichuan" data-pinyin="xiaoyatangwu" data-cny="150" data-price="1" data-lat="30.618243" data-lng="104.125167">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/xiao-ya-tang-wu-chengdu-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">小雅堂屋</span>
     <span class="row-m">川菜<span data-dist></span></span>
-<span class="row-p">人均 ¥150</span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2027 成都）">米其林入选</span></span>
+<span class="row-p"><span>人均 ¥150</span><span class="row-h" data-h="1100-1400,1700-2130"></span></span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2027 成都）">米其林入选</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/new-peking-cuisine-chengdu/" data-row data-cny="20000" data-id="new-peking-cuisine-chengdu" data-filters="selected" data-consensus="1" data-cuisines="beijing-cuisine" data-pinyin="xinshijiu" data-mstar="" data-bp="" data-price="1" data-lat="30.585035" data-lng="104.069612">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/new-peking-cuisine-chengdu.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/new-peking-cuisine-chengdu/" data-row data-id="new-peking-cuisine-chengdu" data-codes="selected michelin:selected cu:beijing-cuisine" data-pinyin="xinshijiu" data-cny="200" data-price="1" data-lat="30.585035" data-lng="104.069612">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/new-peking-cuisine-chengdu-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">新拾玖</span>
     <span class="row-m">京菜<span data-dist></span></span>
-<span class="row-p">人均 ¥200</span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2027 成都）">米其林入选</span></span>
+<span class="row-p"><span>人均 ¥200</span><span class="row-h" data-h="1100-1430,1630-2130"></span></span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2027 成都）">米其林入选</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/xue-tao-in-the-yard-chengdu/" data-row data-cny="18000" data-id="xue-tao-in-the-yard-chengdu" data-filters="selected" data-consensus="1" data-cuisines="sichuan" data-pinyin="xuetaoyuanzili" data-mstar="" data-bp="" data-price="1" data-lat="30.587089" data-lng="104.129061">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/xue-tao-in-the-yard-chengdu.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/xue-tao-in-the-yard-chengdu/" data-row data-id="xue-tao-in-the-yard-chengdu" data-codes="selected michelin:selected cu:sichuan" data-pinyin="xuetaoyuanzili" data-cny="180" data-price="1" data-lat="30.587089" data-lng="104.129061">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/xue-tao-in-the-yard-chengdu-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">薛涛 · 院子里</span>
     <span class="row-m">川菜<span data-dist></span></span>
-<span class="row-p">人均 ¥180</span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2027 成都）">米其林入选</span></span>
+<span class="row-p"><span>人均 ¥180</span><span class="row-h" data-h="0930-2130"></span></span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2027 成都）">米其林入选</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/yanyu-chengdu/" data-row data-cny="26000" data-id="yanyu-chengdu" data-filters="selected" data-consensus="1" data-cuisines="fujian" data-pinyin="yanyufujianhuiguanwuhou" data-mstar="" data-bp="" data-price="2" data-lat="30.570496" data-lng="104.070813">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/yanyu-chengdu.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/yanyu-chengdu/" data-row data-id="yanyu-chengdu" data-codes="selected michelin:selected cu:fujian" data-pinyin="yanyufujianhuiguanwuhou" data-cny="260" data-price="2" data-lat="30.570496" data-lng="104.070813">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/yanyu-chengdu-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">宴遇 · 福建荟馆 (武侯)</span>
     <span class="row-m">闽菜<span data-dist></span></span>
-<span class="row-p">人均 ¥260</span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2027 成都）">米其林入选</span></span>
+<span class="row-p"><span>人均 ¥260</span><span class="row-h" data-h="1000-2200"></span></span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2027 成都）">米其林入选</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/silver-cottage-chengdu/" data-row data-cny="43700" data-id="silver-cottage-chengdu" data-filters="selected" data-consensus="1" data-cuisines="sichuan" data-pinyin="yinlu" data-mstar="" data-bp="" data-price="2" data-lat="30.455762" data-lng="104.067851">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/silver-cottage-chengdu.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/silver-cottage-chengdu/" data-row data-id="silver-cottage-chengdu" data-codes="selected michelin:selected cu:sichuan" data-pinyin="yinlu" data-cny="437" data-price="2" data-lat="30.455762" data-lng="104.067851">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/silver-cottage-chengdu-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">银庐</span>
     <span class="row-m">川菜<span data-dist></span></span>
-<span class="row-p">人均 ¥437</span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2027 成都）">米其林入选</span></span>
+<span class="row-p"><span>人均 ¥437</span><span class="row-h" data-h="1200-1430,1730-2130"></span></span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2027 成都）">米其林入选</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/hidden-place-chengdu/" data-row data-cny="27500" data-id="hidden-place-chengdu" data-filters="selected" data-consensus="1" data-cuisines="sichuan" data-pinyin="yinlugufachuancai" data-mstar="" data-bp="" data-price="2" data-lat="30.561631" data-lng="104.050841">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/hidden-place-chengdu.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/hidden-place-chengdu/" data-row data-id="hidden-place-chengdu" data-codes="selected michelin:selected cu:sichuan" data-pinyin="yinlugufachuancai" data-cny="275" data-price="2" data-lat="30.561631" data-lng="104.050841">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/hidden-place-chengdu-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">隐庐 · 古法川菜</span>
     <span class="row-m">川菜<span data-dist></span></span>
-<span class="row-p">人均 ¥275</span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2027 成都）">米其林入选</span></span>
+<span class="row-p"><span>人均 ¥275</span><span class="row-h" data-h="1130-1400,1730-2100"></span></span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2027 成都）">米其林入选</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/infinite-luck-chengdu/" data-row data-cny="40800" data-id="infinite-luck-chengdu" data-filters="selected" data-consensus="1" data-cuisines="sichuan" data-pinyin="yun" data-mstar="" data-bp="" data-price="2" data-lat="30.584073" data-lng="104.068856">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/infinite-luck-chengdu.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/infinite-luck-chengdu/" data-row data-id="infinite-luck-chengdu" data-codes="selected michelin:selected cu:sichuan" data-pinyin="yun" data-cny="408" data-price="2" data-lat="30.584073" data-lng="104.068856">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/infinite-luck-chengdu-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">运</span>
     <span class="row-m">川菜<span data-dist></span></span>
-<span class="row-p">人均 ¥408</span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2027 成都）">米其林入选</span></span>
+<span class="row-p"><span>人均 ¥408</span><span class="row-h" data-h="1130-1400,1730-2200"></span></span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2027 成都）">米其林入选</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/cloud-arise-chenghua-chengdu/" data-row data-cny="29200" data-id="cloud-arise-chenghua-chengdu" data-filters="selected" data-consensus="1" data-cuisines="sichuan" data-pinyin="yunqishichenghua" data-mstar="" data-bp="" data-price="2" data-lat="30.664959" data-lng="104.123060">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/cloud-arise-chenghua-chengdu.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/cloud-arise-chenghua-chengdu/" data-row data-id="cloud-arise-chenghua-chengdu" data-codes="selected michelin:selected cu:sichuan" data-pinyin="yunqishichenghua" data-cny="292" data-price="2" data-lat="30.664959" data-lng="104.123060">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/cloud-arise-chenghua-chengdu-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">云起食 (成华)</span>
     <span class="row-m">川菜<span data-dist></span></span>
-<span class="row-p">人均 ¥292</span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2027 成都）">米其林入选</span></span>
+<span class="row-p"><span>人均 ¥292</span><span class="row-h" data-h="1100-1400,1700-2100"></span></span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2027 成都）">米其林入选</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
 </a>  </div>

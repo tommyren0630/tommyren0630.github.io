@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" data-base="/" data-aliases='{"fu-1088": "fu-1088-shanghai", "xin-rong-ji-nanyang-road-shanghai": "the-house-of-rong-shanghai"}'>
+<html lang="zh-CN" data-base="/" data-v="53ecdc00" data-aliases='{"fu-1088": "fu-1088-shanghai", "xin-rong-ji-nanyang-road-shanghai": "the-house-of-rong-shanghai"}'>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -8,10 +8,23 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta name="format-detection" content="telephone=no">
-<link rel="canonical" href="https://tommyren0630.github.io/city/hsinchu-city/"><link rel="stylesheet" href="/assets/style.css?v=664f59e4">
-<script src="/assets/visits.js?v=664f59e4" defer></script>
-<script src="/assets/app.js?v=664f59e4" defer></script>
-</head>
+<link rel="canonical" href="https://tommyren0630.github.io/city/hsinchu-city/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="食单">
+<meta property="og:url" content="https://tommyren0630.github.io/city/hsinchu-city/">
+<meta property="og:title" content="新竹市的米其林、黑珍珠与50佳餐厅 · 食单">
+<meta property="og:description" content="新竹市共 27 家餐厅获得 米其林 认可，按荣誉层级排列，每条荣誉都可追溯到官方出处。">
+<meta property="og:image" content="https://tommyren0630.github.io/assets/cities/hsinchu-city.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icon.png">
+<link rel="stylesheet" href="/assets/style.css?v=53ecdc00">
+<script src="/assets/visits.js?v=53ecdc00" defer></script>
+<script src="/assets/hours.js?v=53ecdc00" defer></script>
+<script src="/assets/app.js?v=53ecdc00" defer></script>
+<script src="/assets/search.js?v=53ecdc00" defer></script>
+<script src="/assets/map.js?v=53ecdc00" defer></script>
+<script src="/assets/lists.js?v=53ecdc00" defer></script></head>
 <body class="">
 <header class="top">
   <div class="top-in">
@@ -59,19 +72,21 @@
       <label class="sr" for="cuisine">菜系</label>
       <select id="cuisine" data-cuisine>
         <option value="">全部菜系</option>
-<option value="hotpot">火锅</option><option value="jiangzhe">江浙菜</option><option value="hakkanese">客家菜</option><option value="noodles">面食</option><option value="japanese">日本菜</option><option value="taiwanese-contemporary">时尚台湾菜</option><option value="thai">泰国菜</option><option value="taiwanese">台湾菜</option><option value="small-eats">小吃</option><option value="asian">亚洲菜</option>      </select>
+<option value="cu:hotpot">火锅</option><option value="cu:jiangzhe">江浙菜</option><option value="cu:hakkanese">客家菜</option><option value="cu:noodles">面食</option><option value="cu:japanese">日本菜</option><option value="cu:taiwanese-contemporary">时尚台湾菜</option><option value="cu:thai">泰国菜</option><option value="cu:taiwanese">台湾菜</option><option value="cu:small-eats">小吃</option><option value="cu:asian">亚洲菜</option>      </select>
       <label class="sr" for="level-m">米其林星级</label>
       <select id="level-m" data-level="michelin-star" hidden>
-        <option value="">全部星级</option><option value="1">一星</option><option value="2">二星</option><option value="3">三星</option>
+        <option value="">全部星级</option><option value="michelin:1star">一星</option><option value="michelin:2star">二星</option><option value="michelin:3star">三星</option>
       </select>
       <label class="sr" for="level-b">黑珍珠钻级</label>
       <select id="level-b" data-level="blackpearl" hidden>
-        <option value="">全部钻级</option><option value="1">一钻</option><option value="2">二钻</option><option value="3">三钻</option>
+        <option value="">全部钻级</option><option value="blackpearl:1">一钻</option><option value="blackpearl:2">二钻</option><option value="blackpearl:3">三钻</option>
       </select>
       <label class="sr" for="price">人均价格</label>
       <select id="price" data-price-sel>
         <option value="">人均不限</option>
 <option value="1">200 元及以下</option><option value="2">超过 200 至 500 元</option><option value="3">超过 500 至 1,000 元</option><option value="4">超过 1,000 元</option>      </select>
+      <label class="sr" for="time">营业时间</label>
+      <select id="time" data-time><option value="">时间不限</option><option value="now">现在营业</option><option value="lunch">今天午市</option><option value="dinner">今天晚市</option></select>
     </div>
     <span class="count" data-count>27 家餐厅</span>
   </div>
@@ -87,220 +102,220 @@
   </div>
 
   <div class="list" data-rows>
-<a class="row" href="/r/garden-v/" data-row data-cny="18153" data-id="garden-v" data-filters="bib" data-consensus="1" data-cuisines="jiangzhe" data-pinyin="caiyuan" data-mstar="" data-bp="" data-price="1" data-lat="24.805642" data-lng="120.975921">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/garden-v.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+<a class="row" href="/r/garden-v/" data-row data-id="garden-v" data-codes="bib michelin:bib cu:jiangzhe" data-pinyin="caiyuan" data-cny="182" data-price="1" data-lat="24.805642" data-lng="120.975921">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/garden-v-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">菜园</span>
     <span class="row-m">江浙菜<span data-dist></span></span>
-<span class="row-p">人均 ¥181.53</span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2026 台湾）">必比登</span></span>
+<span class="row-p"><span>人均 ¥182</span><span class="row-h" data-h="1100-1430,1700-2130"></span></span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2026 台湾）">必比登</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/dongmen-rice-noodle-soup/" data-row data-cny="2420" data-id="dongmen-rice-noodle-soup" data-filters="bib" data-consensus="1" data-cuisines="small-eats" data-pinyin="dongmenmifentan" data-mstar="" data-bp="" data-price="1" data-lat="24.802249" data-lng="120.972615">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/dongmen-rice-noodle-soup.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/dongmen-rice-noodle-soup/" data-row data-id="dongmen-rice-noodle-soup" data-codes="bib michelin:bib cu:small-eats" data-pinyin="dongmenmifentan" data-cny="24" data-price="1" data-lat="24.802249" data-lng="120.972615">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/dongmen-rice-noodle-soup-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">东门米粉摊</span>
     <span class="row-m">小吃<span data-dist></span></span>
-<span class="row-p">人均 ¥24.20</span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2026 台湾）">必比登</span></span>
+<span class="row-p"><span>人均 ¥24</span><span class="row-h" data-h="1100-1400,1630-2000"></span></span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2026 台湾）">必比登</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/he-jih-hsiang-minzu-road/" data-row data-cny="2017" data-id="he-jih-hsiang-minzu-road" data-filters="bib" data-consensus="1" data-cuisines="small-eats" data-pinyin="herixiangminzulu" data-mstar="" data-bp="" data-price="1" data-lat="24.806262" data-lng="120.982773">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/he-jih-hsiang-minzu-road.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/he-jih-hsiang-minzu-road/" data-row data-id="he-jih-hsiang-minzu-road" data-codes="bib michelin:bib cu:small-eats" data-pinyin="herixiangminzulu" data-cny="20" data-price="1" data-lat="24.806262" data-lng="120.982773">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/he-jih-hsiang-minzu-road-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">禾日香 (民族路)</span>
     <span class="row-m">小吃<span data-dist></span></span>
-<span class="row-p">人均 ¥20.17</span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2026 台湾）">必比登</span></span>
+<span class="row-p"><span>人均 ¥20</span><span class="row-h" data-h="-|1000-1400,1700-2000|1000-1400,1700-2000|1000-1400,1700-2000|1000-1400,1700-2000|1000-1400,1700-2000|1000-1400,1700-2000"></span></span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2026 台湾）">必比登</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/jiu-tian-fu/" data-row data-cny="5043" data-id="jiu-tian-fu" data-filters="bib" data-consensus="1" data-cuisines="noodles" data-pinyin="jiutianfuniuroumianguan" data-mstar="" data-bp="" data-price="1" data-lat="24.800881" data-lng="120.968097">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/jiu-tian-fu.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/jiu-tian-fu/" data-row data-id="jiu-tian-fu" data-codes="bib michelin:bib cu:noodles" data-pinyin="jiutianfuniuroumianguan" data-cny="50" data-price="1" data-lat="24.800881" data-lng="120.968097">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/jiu-tian-fu-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">九添福牛肉面馆</span>
     <span class="row-m">面食<span data-dist></span></span>
-<span class="row-p">人均 ¥50.43</span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2026 台湾）">必比登</span></span>
+<span class="row-p"><span>人均 ¥50</span><span class="row-h" data-h="1130-2100"></span></span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2026 台湾）">必比登</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/cat-house/" data-row data-cny="5648" data-id="cat-house" data-filters="bib" data-consensus="1" data-cuisines="noodles" data-pinyin="maodejianchi" data-mstar="" data-bp="" data-price="1" data-lat="24.792840" data-lng="120.975056">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/cat-house.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/cat-house/" data-row data-id="cat-house" data-codes="bib michelin:bib cu:noodles" data-pinyin="maodejianchi" data-cny="56" data-price="1" data-lat="24.792840" data-lng="120.975056">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/cat-house-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">猫的坚持</span>
     <span class="row-m">面食<span data-dist></span></span>
-<span class="row-p">人均 ¥56.48</span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2026 台湾）">必比登</span></span>
+<span class="row-p"><span>人均 ¥56</span><span class="row-h" data-h="1100-1400,1700-2000|1100-1400,1700-2000|1100-1400,1700-2000|-|1100-1400,1700-2000|-|1100-1400,1700-2000"></span></span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2026 台湾）">必比登</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/nung-wei-hsiao-chu/" data-row data-cny="13514" data-id="nung-wei-hsiao-chu" data-filters="bib" data-consensus="1" data-cuisines="hakkanese" data-pinyin="nongweixiaochu" data-mstar="" data-bp="" data-price="1" data-lat="24.794813" data-lng="120.955046">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/nung-wei-hsiao-chu.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/nung-wei-hsiao-chu/" data-row data-id="nung-wei-hsiao-chu" data-codes="bib michelin:bib cu:hakkanese" data-pinyin="nongweixiaochu" data-cny="135" data-price="1" data-lat="24.794813" data-lng="120.955046">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/nung-wei-hsiao-chu-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">弄味小厨</span>
     <span class="row-m">客家菜<span data-dist></span></span>
-<span class="row-p">人均 ¥135.14</span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2026 台湾）">必比登</span></span>
+<span class="row-p"><span>人均 ¥135</span><span class="row-h" data-h="-|-|1100-1330,1700-2030|1100-1330,1700-2030|1100-1330,1700-2030|1100-1330,1700-2030|1100-1330,1700-2030"></span></span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2026 台湾）">必比登</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/yuan-wei-duck-noodle/" data-row data-cny="2017" data-id="yuan-wei-duck-noodle" data-filters="bib" data-consensus="1" data-cuisines="small-eats" data-pinyin="yuanweiyaroumian" data-mstar="" data-bp="" data-price="1" data-lat="24.797849" data-lng="120.972126">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/yuan-wei-duck-noodle.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/yuan-wei-duck-noodle/" data-row data-id="yuan-wei-duck-noodle" data-codes="bib michelin:bib cu:small-eats" data-pinyin="yuanweiyaroumian" data-cny="20" data-price="1" data-lat="24.797849" data-lng="120.972126">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/yuan-wei-duck-noodle-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">原味鸭肉面</span>
     <span class="row-m">小吃<span data-dist></span></span>
-<span class="row-p">人均 ¥20.17</span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2026 台湾）">必比登</span></span>
+<span class="row-p"><span>人均 ¥20</span><span class="row-h" data-h="1100-2000|1100-2000|1100-2000|1100-2000|1100-2000|1100-2000|-"></span></span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2026 台湾）">必比登</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/chang-chang-kitchen/" data-row data-cny="8068" data-id="chang-chang-kitchen" data-filters="selected" data-consensus="1" data-cuisines="taiwanese" data-pinyin="changchangliaolichufang" data-mstar="" data-bp="" data-price="1" data-lat="24.815292" data-lng="120.975857">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/chang-chang-kitchen.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/chang-chang-kitchen/" data-row data-id="chang-chang-kitchen" data-codes="selected michelin:selected cu:taiwanese" data-pinyin="changchangliaolichufang" data-cny="81" data-price="1" data-lat="24.815292" data-lng="120.975857">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/chang-chang-kitchen-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">常尝料理厨房</span>
     <span class="row-m">台湾菜<span data-dist></span></span>
-<span class="row-p">人均 ¥80.68</span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 台湾）">米其林入选</span></span>
+<span class="row-p"><span>人均 ¥81</span><span class="row-h" data-h="1130-1400|1130-1400|-|1130-1400|1130-1400|1130-1400|1130-1400"></span></span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 台湾）">米其林入选</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/jun/" data-row data-cny="70595" data-id="jun" data-filters="selected" data-consensus="1" data-cuisines="japanese" data-pinyin="chunheshi" data-mstar="" data-bp="" data-price="3" data-lat="24.811232" data-lng="120.985668">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/jun.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/jun/" data-row data-id="jun" data-codes="selected michelin:selected cu:japanese" data-pinyin="chunheshi" data-cny="706" data-price="3" data-lat="24.811232" data-lng="120.985668">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/jun-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">淳和食</span>
     <span class="row-m">日本菜<span data-dist></span></span>
-<span class="row-p">人均 ¥705.95</span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 台湾）">米其林入选</span></span>
+<span class="row-p"><span>人均 ¥706</span><span class="row-h" data-h="1700-2200|-|1700-2200|1700-2200|1700-2200|1700-2200|1700-2200"></span></span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 台湾）">米其林入选</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/very-good-vegan-gua-bao/" data-row data-cny="1009" data-id="very-good-vegan-gua-bao" data-filters="selected" data-consensus="1" data-cuisines="small-eats" data-pinyin="feichanghaochisuyibao" data-mstar="" data-bp="" data-price="1" data-lat="24.797445" data-lng="120.969753">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/very-good-vegan-gua-bao.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/very-good-vegan-gua-bao/" data-row data-id="very-good-vegan-gua-bao" data-codes="selected michelin:selected cu:small-eats" data-pinyin="feichanghaochisuyibao" data-cny="10" data-price="1" data-lat="24.797445" data-lng="120.969753">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/very-good-vegan-gua-bao-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">非常好吃素刈包</span>
     <span class="row-m">小吃<span data-dist></span></span>
-<span class="row-p">人均 ¥10.09</span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 台湾）">米其林入选</span></span>
+<span class="row-p"><span>人均 ¥10</span><span class="row-h" data-h="1100-2000|1100-2000|1100-2000|1100-2000|1100-2000|1100-2000|-"></span></span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 台湾）">米其林入选</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/kao-jai/" data-row data-cny="28238" data-id="kao-jai" data-filters="selected" data-consensus="1" data-cuisines="thai" data-pinyin="gaozhai" data-mstar="" data-bp="" data-price="2" data-lat="24.806198" data-lng="120.973473">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/kao-jai.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/kao-jai/" data-row data-id="kao-jai" data-codes="selected michelin:selected cu:thai" data-pinyin="gaozhai" data-cny="282" data-price="2" data-lat="24.806198" data-lng="120.973473">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/kao-jai-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">高宅</span>
     <span class="row-m">泰国菜<span data-dist></span></span>
-<span class="row-p">人均 ¥282.38</span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 台湾）">米其林入选</span></span>
+<span class="row-p"><span>人均 ¥282</span><span class="row-h" data-h="1200-1400,1830-2100|1200-1400,1830-2100|-|-|1200-1400,1830-2100|1200-1400,1830-2100|1200-1400,1830-2100"></span></span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 台湾）">米其林入选</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/hai-kou-guabao/" data-row data-cny="1210" data-id="hai-kou-guabao" data-filters="selected" data-consensus="1" data-cuisines="small-eats" data-pinyin="haikouyibao" data-mstar="" data-bp="" data-price="1" data-lat="24.818045" data-lng="120.930763">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/hai-kou-guabao.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/hai-kou-guabao/" data-row data-id="hai-kou-guabao" data-codes="selected michelin:selected cu:small-eats" data-pinyin="haikouyibao" data-cny="12" data-price="1" data-lat="24.818045" data-lng="120.930763">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/hai-kou-guabao-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">海口刈包</span>
     <span class="row-m">小吃<span data-dist></span></span>
-<span class="row-p">人均 ¥12.10</span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 台湾）">米其林入选</span></span>
+<span class="row-p"><span>人均 ¥12</span><span class="row-h" data-h="-|0500-1700|0500-1700|0500-1700|0500-1700|0500-1700|0500-1700"></span></span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 台湾）">米其林入选</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/ho-chu-yuan/" data-row data-cny="6051" data-id="ho-chu-yuan" data-filters="selected" data-consensus="1" data-cuisines="taiwanese" data-pinyin="hezhuyuan" data-mstar="" data-bp="" data-price="1" data-lat="24.817631" data-lng="120.969430">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/ho-chu-yuan.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/ho-chu-yuan/" data-row data-id="ho-chu-yuan" data-codes="selected michelin:selected cu:taiwanese" data-pinyin="hezhuyuan" data-cny="61" data-price="1" data-lat="24.817631" data-lng="120.969430">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/ho-chu-yuan-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">荷竹园</span>
     <span class="row-m">台湾菜<span data-dist></span></span>
-<span class="row-p">人均 ¥60.51</span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 台湾）">米其林入选</span></span>
+<span class="row-p"><span>人均 ¥61</span><span class="row-h" data-h="-|-|1130-1350,1730-2050|1130-1350,1730-2050|1130-1350,1730-2050|1100-1350,1700-2050|1100-1350,1700-2030"></span></span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 台湾）">米其林入选</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/lao-chen-chia/" data-row data-cny="1513" data-id="lao-chen-chia" data-filters="selected" data-consensus="1" data-cuisines="small-eats" data-pinyin="laochenjia" data-mstar="" data-bp="" data-price="1" data-lat="24.800663" data-lng="120.970181">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/lao-chen-chia.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/lao-chen-chia/" data-row data-id="lao-chen-chia" data-codes="selected michelin:selected cu:small-eats" data-pinyin="laochenjia" data-cny="15" data-price="1" data-lat="24.800663" data-lng="120.970181">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/lao-chen-chia-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">老陈家</span>
     <span class="row-m">小吃<span data-dist></span></span>
-<span class="row-p">人均 ¥15.13</span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 台湾）">米其林入选</span></span>
+<span class="row-p"><span>人均 ¥15</span><span class="row-h" data-h="-|0700-1400|0700-1400|0700-1400|0700-1400|0700-1400|0700-1400"></span></span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 台湾）">米其林入选</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/lao-dian-ginger-chicken-north/" data-row data-cny="8068" data-id="lao-dian-ginger-chicken-north" data-filters="selected" data-consensus="1" data-cuisines="hotpot" data-pinyin="laodianjiangmuji" data-mstar="" data-bp="" data-price="1" data-lat="24.803269" data-lng="120.962780">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/lao-dian-ginger-chicken-north.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/lao-dian-ginger-chicken-north/" data-row data-id="lao-dian-ginger-chicken-north" data-codes="selected michelin:selected cu:hotpot" data-pinyin="laodianjiangmuji" data-cny="81" data-price="1" data-lat="24.803269" data-lng="120.962780">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/lao-dian-ginger-chicken-north-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">老店姜母鸡</span>
     <span class="row-m">火锅<span data-dist></span></span>
-<span class="row-p">人均 ¥80.68</span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 台湾）">米其林入选</span></span>
+<span class="row-p"><span>人均 ¥81</span><span class="row-h" data-h="0000-0200,1100-2400|0000-0200,1100-2400|0000-0200,1100-2400|0000-0200,1100-2400|0000-0200,1100-2400|0000-0200,1100-2400|1100-2400,0000-0200"></span></span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 台湾）">米其林入选</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/miao-kou-ya-xiang-fan-zhongshan-road/" data-row data-cny="2017" data-id="miao-kou-ya-xiang-fan-zhongshan-road" data-filters="selected" data-consensus="1" data-cuisines="small-eats" data-pinyin="miaokouyaxiangfanzhongshanlu" data-mstar="" data-bp="" data-price="1" data-lat="24.801369" data-lng="120.968380">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/miao-kou-ya-xiang-fan-zhongshan-road.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/miao-kou-ya-xiang-fan-zhongshan-road/" data-row data-id="miao-kou-ya-xiang-fan-zhongshan-road" data-codes="selected michelin:selected cu:small-eats" data-pinyin="miaokouyaxiangfanzhongshanlu" data-cny="20" data-price="1" data-lat="24.801369" data-lng="120.968380">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/miao-kou-ya-xiang-fan-zhongshan-road-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">庙口鸭香饭 (中山路)</span>
     <span class="row-m">小吃<span data-dist></span></span>
-<span class="row-p">人均 ¥20.17</span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 台湾）">米其林入选</span></span>
+<span class="row-p"><span>人均 ¥20</span><span class="row-h" data-h="1100-1440,1530-2030|-|-|1100-1440,1530-2030|1100-1440,1530-2030|-|1100-1430,1530-2030"></span></span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 台湾）">米其林入选</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/min-food/" data-row data-cny="8068" data-id="min-food" data-filters="selected" data-consensus="1" data-cuisines="asian" data-pinyin="minfuqishi" data-mstar="" data-bp="" data-price="1" data-lat="24.806733" data-lng="120.977333">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/min-food.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/min-food/" data-row data-id="min-food" data-codes="selected michelin:selected cu:asian" data-pinyin="minfuqishi" data-cny="81" data-price="1" data-lat="24.806733" data-lng="120.977333">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/min-food-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">皿富器食</span>
     <span class="row-m">亚洲菜<span data-dist></span></span>
-<span class="row-p">人均 ¥80.68</span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 台湾）">米其林入选</span></span>
+<span class="row-p"><span>人均 ¥81</span><span class="row-h" data-h="1100-1500,1730-2100|1100-1500,1730-2100|1100-1500,1730-2100|1100-1500,1730-2100|1100-1500,1730-2100|1100-1500,1700-2100|1100-1500,1700-2100"></span></span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 台湾）">米其林入选</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/mo-chien-tan/" data-row data-cny="7060" data-id="mo-chien-tan" data-filters="selected" data-consensus="1" data-cuisines="taiwanese" data-pinyin="mojiandan" data-mstar="" data-bp="" data-price="1" data-lat="24.808413" data-lng="120.980608">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/mo-chien-tan.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/mo-chien-tan/" data-row data-id="mo-chien-tan" data-codes="selected michelin:selected cu:taiwanese" data-pinyin="mojiandan" data-cny="71" data-price="1" data-lat="24.808413" data-lng="120.980608">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/mo-chien-tan-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">墨简单</span>
     <span class="row-m">台湾菜<span data-dist></span></span>
-<span class="row-p">人均 ¥70.60</span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 台湾）">米其林入选</span></span>
+<span class="row-p"><span>人均 ¥71</span><span class="row-h" data-h="1740-2345|-|1740-2345|1740-2345|1740-2345|1740-2345|1740-2345"></span></span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 台湾）">米其林入选</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/mu-fan-bloom/" data-row data-cny="6454" data-id="mu-fan-bloom" data-filters="selected" data-consensus="1" data-cuisines="noodles" data-pinyin="mufanhua" data-mstar="" data-bp="" data-price="1" data-lat="24.799228" data-lng="121.002067">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/mu-fan-bloom.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/mu-fan-bloom/" data-row data-id="mu-fan-bloom" data-codes="selected michelin:selected cu:noodles" data-pinyin="mufanhua" data-cny="65" data-price="1" data-lat="24.799228" data-lng="121.002067">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/mu-fan-bloom-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">木凡花</span>
     <span class="row-m">面食<span data-dist></span></span>
-<span class="row-p">人均 ¥64.54</span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 台湾）">米其林入选</span></span>
+<span class="row-p"><span>人均 ¥65</span><span class="row-h" data-h="1130-2030|-|1130-2030|1130-2030|1130-2030|1130-2030|1130-2030"></span></span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 台湾）">米其林入选</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/no-10-nanmen/" data-row data-cny="3631" data-id="no-10-nanmen" data-filters="selected" data-consensus="1" data-cuisines="noodles" data-pinyin="nanmenyishi" data-mstar="" data-bp="" data-price="1" data-lat="24.797325" data-lng="120.971731">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/no-10-nanmen.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/no-10-nanmen/" data-row data-id="no-10-nanmen" data-codes="selected michelin:selected cu:noodles" data-pinyin="nanmenyishi" data-cny="36" data-price="1" data-lat="24.797325" data-lng="120.971731">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/no-10-nanmen-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">南门壹食</span>
     <span class="row-m">面食<span data-dist></span></span>
-<span class="row-p">人均 ¥36.31</span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 台湾）">米其林入选</span></span>
+<span class="row-p"><span>人均 ¥36</span><span class="row-h" data-h="1130-1930|1130-1930|-|1130-1930|1130-1930|1130-1930|1130-1930"></span></span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 台湾）">米其林入选</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/shih-fang-hsiao-ching/" data-row data-cny="6051" data-id="shih-fang-hsiao-ching" data-filters="selected" data-consensus="1" data-cuisines="taiwanese" data-pinyin="shifangxiaojing" data-mstar="" data-bp="" data-price="1" data-lat="24.799780" data-lng="120.968450">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/shih-fang-hsiao-ching.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/shih-fang-hsiao-ching/" data-row data-id="shih-fang-hsiao-ching" data-codes="selected michelin:selected cu:taiwanese" data-pinyin="shifangxiaojing" data-cny="61" data-price="1" data-lat="24.799780" data-lng="120.968450">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/shih-fang-hsiao-ching-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">石坊小井</span>
     <span class="row-m">台湾菜<span data-dist></span></span>
-<span class="row-p">人均 ¥60.51</span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 台湾）">米其林入选</span></span>
+<span class="row-p"><span>人均 ¥61</span><span class="row-h" data-h="-|1730-2230|1730-2230|1730-2230|1730-2230|1130-1330,1730-2230|1130-1330,1730-2230"></span></span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 台湾）">米其林入选</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/yummy/" data-row data-cny="13111" data-id="yummy" data-filters="selected" data-consensus="1" data-cuisines="taiwanese" data-pinyin="sifangliaoli" data-mstar="" data-bp="" data-price="1" data-lat="24.804345" data-lng="120.981838">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/yummy.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/yummy/" data-row data-id="yummy" data-codes="selected michelin:selected cu:taiwanese" data-pinyin="sifangliaoli" data-cny="131" data-price="1" data-lat="24.804345" data-lng="120.981838">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/yummy-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">Yummy私房料理</span>
     <span class="row-m">台湾菜<span data-dist></span></span>
-<span class="row-p">人均 ¥131.11</span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 台湾）">米其林入选</span></span>
+<span class="row-p"><span>人均 ¥131</span><span class="row-h" data-h="1130-1400,1700-2100|-|1130-1400,1700-2100|1130-1400,1700-2100|1130-1400,1700-2100|1130-1400,1700-2100|1130-1400,1700-2100"></span></span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 台湾）">米其林入选</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/taivii/" data-row data-cny="12102" data-id="taivii" data-filters="selected" data-consensus="1" data-cuisines="taiwanese-contemporary" data-pinyin="taivii" data-mstar="" data-bp="" data-price="1" data-lat="24.801490" data-lng="120.977742">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/taivii.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/taivii/" data-row data-id="taivii" data-codes="selected michelin:selected cu:taiwanese-contemporary" data-pinyin="taivii" data-cny="121" data-price="1" data-lat="24.801490" data-lng="120.977742">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/taivii-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">TAIVII</span>
     <span class="row-m">时尚台湾菜<span data-dist></span></span>
-<span class="row-p">人均 ¥121.02</span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 台湾）">米其林入选</span></span>
+<span class="row-p"><span>人均 ¥121</span><span class="row-h" data-h="-|1130-1500,1800-2300|1130-1500,1800-2300|1130-1500,1800-2300|1130-1500,1800-2300|1130-1500,1800-2300|1130-1500,1800-2300"></span></span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 台湾）">米其林入选</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/tang-ming/" data-row data-cny="16136" data-id="tang-ming" data-filters="selected" data-consensus="1" data-cuisines="taiwanese" data-pinyin="tangmingchalou" data-mstar="" data-bp="" data-price="1" data-lat="24.794914" data-lng="120.967563">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/tang-ming.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/tang-ming/" data-row data-id="tang-ming" data-codes="selected michelin:selected cu:taiwanese" data-pinyin="tangmingchalou" data-cny="161" data-price="1" data-lat="24.794914" data-lng="120.967563">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/tang-ming-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">汤明茶楼</span>
     <span class="row-m">台湾菜<span data-dist></span></span>
-<span class="row-p">人均 ¥161.36</span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 台湾）">米其林入选</span></span>
+<span class="row-p"><span>人均 ¥161</span><span class="row-h" data-h="1130-2130|-|-|1130-2130|1130-2130|1130-2130|1130-2130"></span></span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 台湾）">米其林入选</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/yeh-shu/" data-row data-cny="10085" data-id="yeh-shu" data-filters="selected" data-consensus="1" data-cuisines="taiwanese" data-pinyin="yeshu" data-mstar="" data-bp="" data-price="1" data-lat="24.797811" data-lng="120.990440">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/yeh-shu.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/yeh-shu/" data-row data-id="yeh-shu" data-codes="selected michelin:selected cu:taiwanese" data-pinyin="yeshu" data-cny="101" data-price="1" data-lat="24.797811" data-lng="120.990440">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/yeh-shu-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">野叔</span>
     <span class="row-m">台湾菜<span data-dist></span></span>
-<span class="row-p">人均 ¥100.85</span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 台湾）">米其林入选</span></span>
+<span class="row-p"><span>人均 ¥101</span><span class="row-h" data-h="-|-|1130-1400,1730-2100|1130-1400,1730-2100|1130-1400,1730-2100|1130-1400,1730-2100|1130-1400,1730-2100"></span></span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 台湾）">米其林入选</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/ying-wang-meatball/" data-row data-cny="807" data-id="ying-wang-meatball" data-filters="selected" data-consensus="1" data-cuisines="small-eats" data-pinyin="yingwangrouyuan" data-mstar="" data-bp="" data-price="1" data-lat="24.805565" data-lng="120.937459">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/ying-wang-meatball.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/ying-wang-meatball/" data-row data-id="ying-wang-meatball" data-codes="selected michelin:selected cu:small-eats" data-pinyin="yingwangrouyuan" data-cny="8" data-price="1" data-lat="24.805565" data-lng="120.937459">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/ying-wang-meatball-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">鹰王肉圆</span>
     <span class="row-m">小吃<span data-dist></span></span>
-<span class="row-p">人均 ¥8.07</span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 台湾）">米其林入选</span></span>
+<span class="row-p"><span>人均 ¥8</span><span class="row-h" data-h="1030-1900|1030-1900|-|1030-1900|1030-1900|1030-1900|1030-1900"></span></span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 台湾）">米其林入选</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/yi-hsuan/" data-row data-cny="5043" data-id="yi-hsuan" data-filters="selected" data-consensus="1" data-cuisines="taiwanese" data-pinyin="yixuansifangliaoli" data-mstar="" data-bp="" data-price="1" data-lat="24.774178" data-lng="120.971389">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/yi-hsuan.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/yi-hsuan/" data-row data-id="yi-hsuan" data-codes="selected michelin:selected cu:taiwanese" data-pinyin="yixuansifangliaoli" data-cny="50" data-price="1" data-lat="24.774178" data-lng="120.971389">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/yi-hsuan-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">艺轩私房料理</span>
     <span class="row-m">台湾菜<span data-dist></span></span>
-<span class="row-p">人均 ¥50.43</span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 台湾）">米其林入选</span></span>
+<span class="row-p"><span>人均 ¥50</span><span class="row-h" data-h="1100-1250,1730-1950|-|-|1100-1250,1730-1950|1100-1250,1730-1950|1100-1250,1730-1950|1100-1250,1730-1950"></span></span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 台湾）">米其林入选</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
 </a>  </div>

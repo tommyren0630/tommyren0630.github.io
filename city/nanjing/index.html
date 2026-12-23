@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" data-base="/" data-aliases='{"fu-1088": "fu-1088-shanghai", "xin-rong-ji-nanyang-road-shanghai": "the-house-of-rong-shanghai"}'>
+<html lang="zh-CN" data-base="/" data-v="53ecdc00" data-aliases='{"fu-1088": "fu-1088-shanghai", "xin-rong-ji-nanyang-road-shanghai": "the-house-of-rong-shanghai"}'>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -8,10 +8,23 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta name="format-detection" content="telephone=no">
-<link rel="canonical" href="https://tommyren0630.github.io/city/nanjing/"><link rel="stylesheet" href="/assets/style.css?v=664f59e4">
-<script src="/assets/visits.js?v=664f59e4" defer></script>
-<script src="/assets/app.js?v=664f59e4" defer></script>
-</head>
+<link rel="canonical" href="https://tommyren0630.github.io/city/nanjing/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="食单">
+<meta property="og:url" content="https://tommyren0630.github.io/city/nanjing/">
+<meta property="og:title" content="南京的米其林、黑珍珠与50佳餐厅 · 食单">
+<meta property="og:description" content="南京共 41 家餐厅获得 米其林、黑珍珠 认可，按荣誉层级排列，每条荣誉都可追溯到官方出处。">
+<meta property="og:image" content="https://tommyren0630.github.io/assets/cities/nanjing.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icon.png">
+<link rel="stylesheet" href="/assets/style.css?v=53ecdc00">
+<script src="/assets/visits.js?v=53ecdc00" defer></script>
+<script src="/assets/hours.js?v=53ecdc00" defer></script>
+<script src="/assets/app.js?v=53ecdc00" defer></script>
+<script src="/assets/search.js?v=53ecdc00" defer></script>
+<script src="/assets/map.js?v=53ecdc00" defer></script>
+<script src="/assets/lists.js?v=53ecdc00" defer></script></head>
 <body class="">
 <header class="top">
   <div class="top-in">
@@ -59,19 +72,21 @@
       <label class="sr" for="cuisine">菜系</label>
       <select id="cuisine" data-cuisine>
         <option value="">全部菜系</option>
-<option value="sichuan">川菜</option><option value="innovative">创新菜</option><option value="dim-sum">点心</option><option value="huaiyang">淮扬菜</option><option value="hui-cuisine">徽菜</option><option value="jiangsu-cuisine">江苏菜</option><option value="jiangzhe">江浙菜</option><option value="noodles">面食</option><option value="french-contemporary">时尚法国菜</option><option value="european-contemporary">时尚欧陆菜</option><option value="small-eats">小吃</option><option value="cantonese">粤菜</option>      </select>
+<option value="cu:sichuan">川菜</option><option value="cu:innovative">创新菜</option><option value="cu:dim-sum">点心</option><option value="cu:huaiyang">淮扬菜</option><option value="cu:hui-cuisine">徽菜</option><option value="cu:jiangsu-cuisine">江苏菜</option><option value="cu:jiangzhe">江浙菜</option><option value="cu:noodles">面食</option><option value="cu:french-contemporary">时尚法国菜</option><option value="cu:european-contemporary">时尚欧陆菜</option><option value="cu:small-eats">小吃</option><option value="cu:cantonese">粤菜</option>      </select>
       <label class="sr" for="level-m">米其林星级</label>
       <select id="level-m" data-level="michelin-star" hidden>
-        <option value="">全部星级</option><option value="1">一星</option><option value="2">二星</option><option value="3">三星</option>
+        <option value="">全部星级</option><option value="michelin:1star">一星</option><option value="michelin:2star">二星</option><option value="michelin:3star">三星</option>
       </select>
       <label class="sr" for="level-b">黑珍珠钻级</label>
       <select id="level-b" data-level="blackpearl" hidden>
-        <option value="">全部钻级</option><option value="1">一钻</option><option value="2">二钻</option><option value="3">三钻</option>
+        <option value="">全部钻级</option><option value="blackpearl:1">一钻</option><option value="blackpearl:2">二钻</option><option value="blackpearl:3">三钻</option>
       </select>
       <label class="sr" for="price">人均价格</label>
       <select id="price" data-price-sel>
         <option value="">人均不限</option>
 <option value="1">200 元及以下</option><option value="2">超过 200 至 500 元</option><option value="3">超过 500 至 1,000 元</option><option value="4">超过 1,000 元</option>      </select>
+      <label class="sr" for="time">营业时间</label>
+      <select id="time" data-time><option value="">时间不限</option><option value="now">现在营业</option><option value="lunch">今天午市</option><option value="dinner">今天晚市</option></select>
     </div>
     <span class="count" data-count>41 家餐厅</span>
   </div>
@@ -87,332 +102,332 @@
   </div>
 
   <div class="list" data-rows>
-<a class="row" href="/r/longyin-shanfang-jiangning-nanjing/" data-row data-cny="47300" data-id="longyin-shanfang-jiangning-nanjing" data-filters="blackpearl selected" data-consensus="2" data-cuisines="huaiyang" data-pinyin="longyinshanfangjiangning" data-mstar="" data-bp="2" data-price="2" data-lat="31.970002" data-lng="118.929825">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/longyin-shanfang-jiangning-nanjing.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+<a class="row" href="/r/longyin-shanfang-jiangning-nanjing/" data-row data-id="longyin-shanfang-jiangning-nanjing" data-codes="blackpearl selected michelin:selected blackpearl:2 consensus cu:huaiyang" data-pinyin="longyinshanfangjiangning" data-cny="473" data-price="2" data-lat="31.970002" data-lng="118.929825">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/longyin-shanfang-jiangning-nanjing-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">龙吟山房 (江宁)</span>
     <span class="row-m">淮扬菜<span data-dist></span></span>
-<span class="row-p">人均 ¥473</span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 沪苏浙）">米其林入选</span><span class="tag blackpearl" title="黑珍珠二钻（黑珍珠餐厅指南 2026）">◆◆ 黑珍珠</span></span>
+<span class="row-p"><span>人均 ¥473</span><span class="row-h" data-h="1030-2130"></span></span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 沪苏浙）">米其林入选</span><span class="tag blackpearl" title="黑珍珠二钻（黑珍珠餐厅指南 2026）">◆◆ 黑珍珠</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/fong-sense-nanjing/" data-row data-cny="132600" data-id="fong-sense-nanjing" data-filters="blackpearl selected" data-consensus="2" data-cuisines="innovative" data-pinyin="fengsongzhu" data-mstar="" data-bp="1" data-price="4" data-lat="31.936461" data-lng="118.822256">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/fong-sense-nanjing.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/fong-sense-nanjing/" data-row data-id="fong-sense-nanjing" data-codes="blackpearl selected michelin:selected blackpearl:1 consensus cu:innovative" data-pinyin="fengsongzhu" data-cny="1326" data-price="4" data-lat="31.936461" data-lng="118.822256">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/fong-sense-nanjing-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">丰 · 松竹</span>
     <span class="row-m">创新菜<span data-dist></span></span>
-<span class="row-p">人均 ¥1,326</span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 沪苏浙）">米其林入选</span><span class="tag blackpearl" title="黑珍珠一钻（黑珍珠餐厅指南 2026）">◆ 黑珍珠</span></span>
+<span class="row-p"><span>人均 ¥1,326</span><span class="row-h" data-h="1130-1400,1730-2130"></span></span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 沪苏浙）">米其林入选</span><span class="tag blackpearl" title="黑珍珠一钻（黑珍珠餐厅指南 2026）">◆ 黑珍珠</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/jiangnan-wok-nanjing/" data-row data-cny="26000" data-id="jiangnan-wok-nanjing" data-filters="blackpearl selected" data-consensus="2" data-cuisines="huaiyang" data-pinyin="jiangnanzao" data-mstar="" data-bp="1" data-price="2" data-lat="32.078158" data-lng="118.782910">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/jiangnan-wok-nanjing.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/jiangnan-wok-nanjing/" data-row data-id="jiangnan-wok-nanjing" data-codes="blackpearl selected michelin:selected blackpearl:1 consensus cu:huaiyang" data-pinyin="jiangnanzao" data-cny="260" data-price="2" data-lat="32.078158" data-lng="118.782910">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/jiangnan-wok-nanjing-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">江南灶</span>
     <span class="row-m">淮扬菜<span data-dist></span></span>
-<span class="row-p">人均 ¥260</span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 沪苏浙）">米其林入选</span><span class="tag blackpearl" title="黑珍珠一钻（黑珍珠餐厅指南 2026）">◆ 黑珍珠</span></span>
+<span class="row-p"><span>人均 ¥260</span><span class="row-h" data-h="1100-1400,1700-2130"></span></span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 沪苏浙）">米其林入选</span><span class="tag blackpearl" title="黑珍珠一钻（黑珍珠餐厅指南 2026）">◆ 黑珍珠</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/plum-garden-nanjing/" data-row data-cny="40700" data-id="plum-garden-nanjing" data-filters="blackpearl selected" data-consensus="2" data-cuisines="huaiyang" data-pinyin="meiyuan" data-mstar="" data-bp="1" data-price="2" data-lat="32.042584" data-lng="118.782808">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/plum-garden-nanjing.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/plum-garden-nanjing/" data-row data-id="plum-garden-nanjing" data-codes="blackpearl selected michelin:selected blackpearl:1 consensus cu:huaiyang" data-pinyin="meiyuan" data-cny="407" data-price="2" data-lat="32.042584" data-lng="118.782808">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/plum-garden-nanjing-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">梅苑</span>
     <span class="row-m">淮扬菜<span data-dist></span></span>
-<span class="row-p">人均 ¥407</span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 沪苏浙）">米其林入选</span><span class="tag blackpearl" title="黑珍珠一钻（黑珍珠餐厅指南 2026）">◆ 黑珍珠</span></span>
+<span class="row-p"><span>人均 ¥407</span><span class="row-h" data-h="1130-2100"></span></span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 沪苏浙）">米其林入选</span><span class="tag blackpearl" title="黑珍珠一钻（黑珍珠餐厅指南 2026）">◆ 黑珍珠</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/yuan-space-feast-nanjing/" data-row data-cny="51500" data-id="yuan-space-feast-nanjing" data-filters="blackpearl selected" data-consensus="2" data-cuisines="jiangzhe" data-pinyin="yuanjingyan" data-mstar="" data-bp="1" data-price="3" data-lat="32.044412" data-lng="118.842306">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/yuan-space-feast-nanjing.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/yuan-space-feast-nanjing/" data-row data-id="yuan-space-feast-nanjing" data-codes="blackpearl selected michelin:selected blackpearl:1 consensus cu:jiangzhe" data-pinyin="yuanjingyan" data-cny="515" data-price="3" data-lat="32.044412" data-lng="118.842306">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/yuan-space-feast-nanjing-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">元景宴</span>
     <span class="row-m">江浙菜<span data-dist></span></span>
-<span class="row-p">人均 ¥515</span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 沪苏浙）">米其林入选</span><span class="tag blackpearl" title="黑珍珠一钻（黑珍珠餐厅指南 2026）">◆ 黑珍珠</span></span>
+<span class="row-p"><span>人均 ¥515</span><span class="row-h" data-h="1100-1400,1730-2100"></span></span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 沪苏浙）">米其林入选</span><span class="tag blackpearl" title="黑珍珠一钻（黑珍珠餐厅指南 2026）">◆ 黑珍珠</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/dai-yuet-heen-nanjing/" data-row data-cny="62200" data-id="dai-yuet-heen-nanjing" data-filters="michelin-star" data-consensus="1" data-cuisines="cantonese" data-pinyin="diyuexuan" data-mstar="1" data-bp="" data-price="3" data-lat="32.045035" data-lng="118.784781">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/dai-yuet-heen-nanjing.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/dai-yuet-heen-nanjing/" data-row data-id="dai-yuet-heen-nanjing" data-codes="michelin-star michelin:1star cu:cantonese" data-pinyin="diyuexuan" data-cny="622" data-price="3" data-lat="32.045035" data-lng="118.784781">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/dai-yuet-heen-nanjing-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">帝粤轩</span>
     <span class="row-m">粤菜<span data-dist></span></span>
-<span class="row-p">人均 ¥622</span>    <span class="tags"><span class="tag michelin" title="米其林一星（米其林指南 2026 沪苏浙）">★ 米其林</span></span>
+<span class="row-p"><span>人均 ¥622</span><span class="row-h" data-h="1130-1430,1730-2130"></span></span>    <span class="tags"><span class="tag michelin" title="米其林一星（米其林指南 2026 沪苏浙）">★ 米其林</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/jiangnan-wok-yun-nanjing/" data-row data-cny="123900" data-id="jiangnan-wok-yun-nanjing" data-filters="michelin-star" data-consensus="1" data-cuisines="huaiyang" data-pinyin="jiangnanzaoyunfu" data-mstar="1" data-bp="" data-price="4" data-lat="32.078400" data-lng="118.782600">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/jiangnan-wok-yun-nanjing.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/jiangnan-wok-yun-nanjing/" data-row data-id="jiangnan-wok-yun-nanjing" data-codes="michelin-star michelin:1star cu:huaiyang" data-pinyin="jiangnanzaoyunfu" data-cny="1239" data-price="4" data-lat="32.078400" data-lng="118.782600">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/jiangnan-wok-yun-nanjing-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">江南灶 · 云府</span>
     <span class="row-m">淮扬菜<span data-dist></span></span>
-<span class="row-p">人均 ¥1,239</span>    <span class="tags"><span class="tag michelin" title="米其林一星（米其林指南 2026 沪苏浙）">★ 米其林</span></span>
+<span class="row-p"><span>人均 ¥1,239</span><span class="row-h" data-h="1100-1400,1700-2130"></span></span>    <span class="tags"><span class="tag michelin" title="米其林一星（米其林指南 2026 沪苏浙）">★ 米其林</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/meng-du-hui/" data-row data-cny="20000" data-id="meng-du-hui" data-filters="michelin-star" data-consensus="1" data-cuisines="hui-cuisine" data-pinyin="mengduhui" data-mstar="1" data-bp="" data-price="1" data-lat="32.010240" data-lng="118.723922">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/meng-du-hui.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/meng-du-hui/" data-row data-id="meng-du-hui" data-codes="michelin-star michelin:1star cu:hui-cuisine" data-pinyin="mengduhui" data-cny="200" data-price="1" data-lat="32.010240" data-lng="118.723922">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/meng-du-hui-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">梦都会</span>
     <span class="row-m">徽菜<span data-dist></span></span>
-<span class="row-p">人均 ¥200</span>    <span class="tags"><span class="tag michelin" title="米其林一星（米其林指南 2026 沪苏浙）">★ 米其林</span></span>
+<span class="row-p"><span>人均 ¥200</span><span class="row-h" data-h="1100-1330,1700-2100"></span></span>    <span class="tags"><span class="tag michelin" title="米其林一星（米其林指南 2026 沪苏浙）">★ 米其林</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/pin-ning-fu-nanjing/" data-row data-cny="31500" data-id="pin-ning-fu-nanjing" data-filters="michelin-star" data-consensus="1" data-cuisines="huaiyang" data-pinyin="pinningfu" data-mstar="1" data-bp="" data-price="2" data-lat="32.044990" data-lng="118.784993">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/pin-ning-fu-nanjing.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/pin-ning-fu-nanjing/" data-row data-id="pin-ning-fu-nanjing" data-codes="michelin-star michelin:1star cu:huaiyang" data-pinyin="pinningfu" data-cny="315" data-price="2" data-lat="32.044990" data-lng="118.784993">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/pin-ning-fu-nanjing-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">品宁府</span>
     <span class="row-m">淮扬菜<span data-dist></span></span>
-<span class="row-p">人均 ¥315</span>    <span class="tags"><span class="tag michelin" title="米其林一星（米其林指南 2026 沪苏浙）">★ 米其林</span></span>
+<span class="row-p"><span>人均 ¥315</span><span class="row-h" data-h="1130-1430,1730-2130"></span></span>    <span class="tags"><span class="tag michelin" title="米其林一星（米其林指南 2026 沪苏浙）">★ 米其林</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/chi-man-nanjing/" data-row data-cny="11500" data-id="chi-man-nanjing" data-filters="bib" data-consensus="1" data-cuisines="jiangzhe" data-pinyin="chimanchufang" data-mstar="" data-bp="" data-price="1" data-lat="32.047716" data-lng="118.819889">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/chi-man-nanjing.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/chi-man-nanjing/" data-row data-id="chi-man-nanjing" data-codes="bib michelin:bib cu:jiangzhe" data-pinyin="chimanchufang" data-cny="115" data-price="1" data-lat="32.047716" data-lng="118.819889">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/chi-man-nanjing-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">迟慢厨房</span>
     <span class="row-m">江浙菜<span data-dist></span></span>
-<span class="row-p">人均 ¥115</span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2026 沪苏浙）">必比登</span></span>
+<span class="row-p"><span>人均 ¥115</span><span class="row-h" data-h="1030-1400,1630-2100"></span></span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2026 沪苏浙）">必比登</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/cui-jie-xiao-chi-nanjing/" data-row data-cny="1800" data-id="cui-jie-xiao-chi-nanjing" data-filters="bib" data-consensus="1" data-cuisines="small-eats" data-pinyin="cuijiexiaochi" data-mstar="" data-bp="" data-price="1" data-lat="32.098036" data-lng="118.802068">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/cui-jie-xiao-chi-nanjing.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/cui-jie-xiao-chi-nanjing/" data-row data-id="cui-jie-xiao-chi-nanjing" data-codes="bib michelin:bib cu:small-eats" data-pinyin="cuijiexiaochi" data-cny="18" data-price="1" data-lat="32.098036" data-lng="118.802068">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/cui-jie-xiao-chi-nanjing-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">崔姐小吃</span>
     <span class="row-m">小吃<span data-dist></span></span>
-<span class="row-p">人均 ¥18</span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2026 沪苏浙）">必比登</span></span>
+<span class="row-p"><span>人均 ¥18</span><span class="row-h" data-h="0600-1930"></span></span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2026 沪苏浙）">必比登</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/du-shi-li-de-xiang-cun-nanjing/" data-row data-cny="15600" data-id="du-shi-li-de-xiang-cun-nanjing" data-filters="bib" data-consensus="1" data-cuisines="jiangzhe" data-pinyin="dushilidexiangcun" data-mstar="" data-bp="" data-price="1" data-lat="32.066316" data-lng="118.779834">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/du-shi-li-de-xiang-cun-nanjing.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/du-shi-li-de-xiang-cun-nanjing/" data-row data-id="du-shi-li-de-xiang-cun-nanjing" data-codes="bib michelin:bib cu:jiangzhe" data-pinyin="dushilidexiangcun" data-cny="156" data-price="1" data-lat="32.066316" data-lng="118.779834">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/du-shi-li-de-xiang-cun-nanjing-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">都市里的乡村</span>
     <span class="row-m">江浙菜<span data-dist></span></span>
-<span class="row-p">人均 ¥156</span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2026 沪苏浙）">必比登</span></span>
+<span class="row-p"><span>人均 ¥156</span><span class="row-h" data-h="1100-1400,1630-2100"></span></span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2026 沪苏浙）">必比登</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/fang-po-nanjing/" data-row data-cny="1300" data-id="fang-po-nanjing" data-filters="bib" data-consensus="1" data-cuisines="small-eats" data-pinyin="fangpogaotuandian" data-mstar="" data-bp="" data-price="1" data-lat="32.042242" data-lng="118.790638">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/fang-po-nanjing.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/fang-po-nanjing/" data-row data-id="fang-po-nanjing" data-codes="bib michelin:bib cu:small-eats" data-pinyin="fangpogaotuandian" data-cny="13" data-price="1" data-lat="32.042242" data-lng="118.790638">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/fang-po-nanjing-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">芳婆糕团店</span>
     <span class="row-m">小吃<span data-dist></span></span>
-<span class="row-p">人均 ¥13</span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2026 沪苏浙）">必比登</span></span>
+<span class="row-p"><span>人均 ¥13</span><span class="row-h" data-h="0400-1830"></span></span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2026 沪苏浙）">必比登</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/fu-lin-xuan-jiqingmen-street-nanjing/" data-row data-cny="8700" data-id="fu-lin-xuan-jiqingmen-street-nanjing" data-filters="bib" data-consensus="1" data-cuisines="jiangsu-cuisine" data-pinyin="fulinxuanjiqingmendajie" data-mstar="" data-bp="" data-price="1" data-lat="32.029283" data-lng="118.744276">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/fu-lin-xuan-jiqingmen-street-nanjing.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/fu-lin-xuan-jiqingmen-street-nanjing/" data-row data-id="fu-lin-xuan-jiqingmen-street-nanjing" data-codes="bib michelin:bib cu:jiangsu-cuisine" data-pinyin="fulinxuanjiqingmendajie" data-cny="87" data-price="1" data-lat="32.029283" data-lng="118.744276">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/fu-lin-xuan-jiqingmen-street-nanjing-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">富临轩 (集庆门大街)</span>
     <span class="row-m">江苏菜<span data-dist></span></span>
-<span class="row-p">人均 ¥87</span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2026 沪苏浙）">必比登</span></span>
+<span class="row-p"><span>人均 ¥87</span><span class="row-h" data-h="1100-1330,1630-2100"></span></span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2026 沪苏浙）">必比登</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/guang-ying-ju-lao-zheng-xing-nanjing/" data-row data-cny="14100" data-id="guang-ying-ju-lao-zheng-xing-nanjing" data-filters="bib" data-consensus="1" data-cuisines="jiangsu-cuisine" data-pinyin="guangyingjulaozhengxing" data-mstar="" data-bp="" data-price="1" data-lat="32.010117" data-lng="118.811887">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/guang-ying-ju-lao-zheng-xing-nanjing.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/guang-ying-ju-lao-zheng-xing-nanjing/" data-row data-id="guang-ying-ju-lao-zheng-xing-nanjing" data-codes="bib michelin:bib cu:jiangsu-cuisine" data-pinyin="guangyingjulaozhengxing" data-cny="141" data-price="1" data-lat="32.010117" data-lng="118.811887">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/guang-ying-ju-lao-zheng-xing-nanjing-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">广迎居 · 老正兴</span>
     <span class="row-m">江苏菜<span data-dist></span></span>
-<span class="row-p">人均 ¥141</span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2026 沪苏浙）">必比登</span></span>
+<span class="row-p"><span>人均 ¥141</span><span class="row-h" data-h="1100-1430,1700-2130"></span></span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2026 沪苏浙）">必比登</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/gu-jia-bao-zi-nanjing/" data-row data-cny="3400" data-id="gu-jia-bao-zi-nanjing" data-filters="bib" data-consensus="1" data-cuisines="dim-sum" data-pinyin="gujiabaozi" data-mstar="" data-bp="" data-price="1" data-lat="32.021660" data-lng="118.772118">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/gu-jia-bao-zi-nanjing.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/gu-jia-bao-zi-nanjing/" data-row data-id="gu-jia-bao-zi-nanjing" data-codes="bib michelin:bib cu:dim-sum" data-pinyin="gujiabaozi" data-cny="34" data-price="1" data-lat="32.021660" data-lng="118.772118">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/gu-jia-bao-zi-nanjing-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">顾家包子</span>
     <span class="row-m">点心<span data-dist></span></span>
-<span class="row-p">人均 ¥34</span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2026 沪苏浙）">必比登</span></span>
+<span class="row-p"><span>人均 ¥34</span><span class="row-h" data-h="0600-2000"></span></span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2026 沪苏浙）">必比登</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/hao-po-tang-bao-nanjing/" data-row data-cny="3400" data-id="hao-po-tang-bao-nanjing" data-filters="bib" data-consensus="1" data-cuisines="dim-sum" data-pinyin="haopotangbao" data-mstar="" data-bp="" data-price="1" data-lat="32.047865" data-lng="118.806297">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/hao-po-tang-bao-nanjing.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/hao-po-tang-bao-nanjing/" data-row data-id="hao-po-tang-bao-nanjing" data-codes="bib michelin:bib cu:dim-sum" data-pinyin="haopotangbao" data-cny="34" data-price="1" data-lat="32.047865" data-lng="118.806297">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/hao-po-tang-bao-nanjing-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">好婆汤包</span>
     <span class="row-m">点心<span data-dist></span></span>
-<span class="row-p">人均 ¥34</span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2026 沪苏浙）">必比登</span></span>
+<span class="row-p"><span>人均 ¥34</span><span class="row-h" data-h="0800-1400|0800-1830|0800-1830|0800-1830|0800-1830|0800-1830|0800-1830"></span></span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2026 沪苏浙）">必比登</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/hou-pin-xiao-yuan-nanjing/" data-row data-cny="18700" data-id="hou-pin-xiao-yuan-nanjing" data-filters="bib" data-consensus="1" data-cuisines="huaiyang" data-pinyin="houpinxiaoyuan" data-mstar="" data-bp="" data-price="1" data-lat="32.014276" data-lng="118.753446">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/hou-pin-xiao-yuan-nanjing.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/hou-pin-xiao-yuan-nanjing/" data-row data-id="hou-pin-xiao-yuan-nanjing" data-codes="bib michelin:bib cu:huaiyang" data-pinyin="houpinxiaoyuan" data-cny="187" data-price="1" data-lat="32.014276" data-lng="118.753446">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/hou-pin-xiao-yuan-nanjing-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">侯品小苑</span>
     <span class="row-m">淮扬菜<span data-dist></span></span>
-<span class="row-p">人均 ¥187</span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2026 沪苏浙）">必比登</span></span>
+<span class="row-p"><span>人均 ¥187</span><span class="row-h" data-h="1100-1400,1700-2100"></span></span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2026 沪苏浙）">必比登</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/jin-ling-wang-jia-hun-tun-jiqing-road-nanjing/" data-row data-cny="1300" data-id="jin-ling-wang-jia-hun-tun-jiqing-road-nanjing" data-filters="bib" data-consensus="1" data-cuisines="dim-sum" data-pinyin="jinlingwangjiahuntunjiqinglu" data-mstar="" data-bp="" data-price="1" data-lat="32.018826" data-lng="118.775199">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/jin-ling-wang-jia-hun-tun-jiqing-road-nanjing.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/jin-ling-wang-jia-hun-tun-jiqing-road-nanjing/" data-row data-id="jin-ling-wang-jia-hun-tun-jiqing-road-nanjing" data-codes="bib michelin:bib cu:dim-sum" data-pinyin="jinlingwangjiahuntunjiqinglu" data-cny="13" data-price="1" data-lat="32.018826" data-lng="118.775199">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/jin-ling-wang-jia-hun-tun-jiqing-road-nanjing-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">金陵汪家馄饨 (集庆路)</span>
     <span class="row-m">点心<span data-dist></span></span>
-<span class="row-p">人均 ¥13</span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2026 沪苏浙）">必比登</span></span>
+<span class="row-p"><span>人均 ¥13</span><span class="row-h" data-h="0600-1300"></span></span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2026 沪苏浙）">必比登</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/jin-ling-yang-jia-hun-tun-dian-caodu-alley-nanjing/" data-row data-cny="1600" data-id="jin-ling-yang-jia-hun-tun-dian-caodu-alley-nanjing" data-filters="bib" data-consensus="1" data-cuisines="dim-sum" data-pinyin="jinlingyangjiahuntundiancaodouxiang" data-mstar="" data-bp="" data-price="1" data-lat="32.033831" data-lng="118.781125">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/jin-ling-yang-jia-hun-tun-dian-caodu-alley-nanjing.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/jin-ling-yang-jia-hun-tun-dian-caodu-alley-nanjing/" data-row data-id="jin-ling-yang-jia-hun-tun-dian-caodu-alley-nanjing" data-codes="bib michelin:bib cu:dim-sum" data-pinyin="jinlingyangjiahuntundiancaodouxiang" data-cny="16" data-price="1" data-lat="32.033831" data-lng="118.781125">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/jin-ling-yang-jia-hun-tun-dian-caodu-alley-nanjing-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">金陵杨家馄饨店 (曹都巷)</span>
     <span class="row-m">点心<span data-dist></span></span>
-<span class="row-p">人均 ¥16</span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2026 沪苏浙）">必比登</span></span>
+<span class="row-p"><span>人均 ¥16</span><span class="row-h" data-h="0700-2000"></span></span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2026 沪苏浙）">必比登</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/li-ji-qing-zhen-guan-nanjing/" data-row data-cny="2800" data-id="li-ji-qing-zhen-guan-nanjing" data-filters="bib" data-consensus="1" data-cuisines="dim-sum" data-pinyin="lijiqingzhenguan" data-mstar="" data-bp="" data-price="1" data-lat="32.029196" data-lng="118.779768">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/li-ji-qing-zhen-guan-nanjing.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/li-ji-qing-zhen-guan-nanjing/" data-row data-id="li-ji-qing-zhen-guan-nanjing" data-codes="bib michelin:bib cu:dim-sum" data-pinyin="lijiqingzhenguan" data-cny="28" data-price="1" data-lat="32.029196" data-lng="118.779768">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/li-ji-qing-zhen-guan-nanjing-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">李记清真馆</span>
     <span class="row-m">点心<span data-dist></span></span>
-<span class="row-p">人均 ¥28</span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2026 沪苏浙）">必比登</span></span>
+<span class="row-p"><span>人均 ¥28</span><span class="row-h" data-h="0530-1930"></span></span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2026 沪苏浙）">必比登</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/qiang-ye-fan-dian-changbai-street-nanjing/" data-row data-cny="13400" data-id="qiang-ye-fan-dian-changbai-street-nanjing" data-filters="bib" data-consensus="1" data-cuisines="cantonese" data-pinyin="qiangyefandian" data-mstar="" data-bp="" data-price="1" data-lat="32.039040" data-lng="118.798720">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/qiang-ye-fan-dian-changbai-street-nanjing.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/qiang-ye-fan-dian-changbai-street-nanjing/" data-row data-id="qiang-ye-fan-dian-changbai-street-nanjing" data-codes="bib michelin:bib cu:cantonese" data-pinyin="qiangyefandian" data-cny="134" data-price="1" data-lat="32.039040" data-lng="118.798720">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/qiang-ye-fan-dian-changbai-street-nanjing-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">强烨饭店</span>
     <span class="row-m">粤菜<span data-dist></span></span>
-<span class="row-p">人均 ¥134</span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2026 沪苏浙）">必比登</span></span>
+<span class="row-p"><span>人均 ¥134</span><span class="row-h" data-h="1100-1400,1700-2100"></span></span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2026 沪苏浙）">必比登</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/wu-ming-lao-lu-mian-nanjing/" data-row data-cny="2600" data-id="wu-ming-lao-lu-mian-nanjing" data-filters="bib" data-consensus="1" data-cuisines="noodles" data-pinyin="wuminglaolumian" data-mstar="" data-bp="" data-price="1" data-lat="32.013993" data-lng="118.782544">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/wu-ming-lao-lu-mian-nanjing.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/wu-ming-lao-lu-mian-nanjing/" data-row data-id="wu-ming-lao-lu-mian-nanjing" data-codes="bib michelin:bib cu:noodles" data-pinyin="wuminglaolumian" data-cny="26" data-price="1" data-lat="32.013993" data-lng="118.782544">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/wu-ming-lao-lu-mian-nanjing-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">无名老卤面</span>
     <span class="row-m">面食<span data-dist></span></span>
-<span class="row-p">人均 ¥26</span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2026 沪苏浙）">必比登</span></span>
+<span class="row-p"><span>人均 ¥26</span><span class="row-h" data-h="0600-1930"></span></span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2026 沪苏浙）">必比登</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/xiao-pan-ji-ya-xie-fen-si-tang-nanjing/" data-row data-cny="3400" data-id="xiao-pan-ji-ya-xie-fen-si-tang-nanjing" data-filters="bib" data-consensus="1" data-cuisines="noodles" data-pinyin="xiaopanjiyaxuefensitang" data-mstar="" data-bp="" data-price="1" data-lat="32.044995" data-lng="118.804853">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/xiao-pan-ji-ya-xie-fen-si-tang-nanjing.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/xiao-pan-ji-ya-xie-fen-si-tang-nanjing/" data-row data-id="xiao-pan-ji-ya-xie-fen-si-tang-nanjing" data-codes="bib michelin:bib cu:noodles" data-pinyin="xiaopanjiyaxuefensitang" data-cny="34" data-price="1" data-lat="32.044995" data-lng="118.804853">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/xiao-pan-ji-ya-xie-fen-si-tang-nanjing-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">小潘记鸭血粉丝汤</span>
     <span class="row-m">面食<span data-dist></span></span>
-<span class="row-p">人均 ¥34</span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2026 沪苏浙）">必比登</span></span>
+<span class="row-p"><span>人均 ¥34</span><span class="row-h" data-h="0800-2000"></span></span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2026 沪苏浙）">必比登</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/xin-fang-yuan-nanjing/" data-row data-cny="7900" data-id="xin-fang-yuan-nanjing" data-filters="bib" data-consensus="1" data-cuisines="jiangzhe" data-pinyin="xinfangyuanshifu" data-mstar="" data-bp="" data-price="1" data-lat="32.041581" data-lng="118.781378">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/xin-fang-yuan-nanjing.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/xin-fang-yuan-nanjing/" data-row data-id="xin-fang-yuan-nanjing" data-codes="bib michelin:bib cu:jiangzhe" data-pinyin="xinfangyuanshifu" data-cny="79" data-price="1" data-lat="32.041581" data-lng="118.781378">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/xin-fang-yuan-nanjing-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">馨方园食府</span>
     <span class="row-m">江浙菜<span data-dist></span></span>
-<span class="row-p">人均 ¥79</span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2026 沪苏浙）">必比登</span></span>
+<span class="row-p"><span>人均 ¥79</span><span class="row-h" data-h="0900-2100"></span></span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2026 沪苏浙）">必比登</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/xu-jian-ping-tang-bao-rehe-south-road-nanjing/" data-row data-cny="2200" data-id="xu-jian-ping-tang-bao-rehe-south-road-nanjing" data-filters="bib" data-consensus="1" data-cuisines="dim-sum" data-pinyin="xujianpingtangbaorehenanlu" data-mstar="" data-bp="" data-price="1" data-lat="32.080897" data-lng="118.742092">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/xu-jian-ping-tang-bao-rehe-south-road-nanjing.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/xu-jian-ping-tang-bao-rehe-south-road-nanjing/" data-row data-id="xu-jian-ping-tang-bao-rehe-south-road-nanjing" data-codes="bib michelin:bib cu:dim-sum" data-pinyin="xujianpingtangbaorehenanlu" data-cny="22" data-price="1" data-lat="32.080897" data-lng="118.742092">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/xu-jian-ping-tang-bao-rehe-south-road-nanjing-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">徐建萍汤包 (热河南路)</span>
     <span class="row-m">点心<span data-dist></span></span>
-<span class="row-p">人均 ¥22</span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2026 沪苏浙）">必比登</span></span>
+<span class="row-p"><span>人均 ¥22</span><span class="row-h" data-h="0600-1400"></span></span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2026 沪苏浙）">必比登</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/san-bai-wan-bao-ying-chang-yu-mian-nanjing/" data-row data-cny="4000" data-id="san-bai-wan-bao-ying-chang-yu-mian-nanjing" data-filters="bib" data-consensus="1" data-cuisines="noodles" data-pinyin="xupangzisanbaiwanbaoyingzhangyumian" data-mstar="" data-bp="" data-price="1" data-lat="32.076813" data-lng="118.836458">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/san-bai-wan-bao-ying-chang-yu-mian-nanjing.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/san-bai-wan-bao-ying-chang-yu-mian-nanjing/" data-row data-id="san-bai-wan-bao-ying-chang-yu-mian-nanjing" data-codes="bib michelin:bib cu:noodles" data-pinyin="xupangzisanbaiwanbaoyingzhangyumian" data-cny="40" data-price="1" data-lat="32.076813" data-lng="118.836458">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/san-bai-wan-bao-ying-chang-yu-mian-nanjing-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">徐胖子三百碗宝应长鱼面</span>
     <span class="row-m">面食<span data-dist></span></span>
-<span class="row-p">人均 ¥40</span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2026 沪苏浙）">必比登</span></span>
+<span class="row-p"><span>人均 ¥40</span><span class="row-h" data-h="0830-2100"></span></span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2026 沪苏浙）">必比登</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/you-mian-nanjing/" data-row data-cny="3000" data-id="you-mian-nanjing" data-filters="bib" data-consensus="1" data-cuisines="noodles" data-pinyin="youmian" data-mstar="" data-bp="" data-price="1" data-lat="32.067946" data-lng="118.783846">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/you-mian-nanjing.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/you-mian-nanjing/" data-row data-id="you-mian-nanjing" data-codes="bib michelin:bib cu:noodles" data-pinyin="youmian" data-cny="30" data-price="1" data-lat="32.067946" data-lng="118.783846">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/you-mian-nanjing-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">囿面</span>
     <span class="row-m">面食<span data-dist></span></span>
-<span class="row-p">人均 ¥30</span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2026 沪苏浙）">必比登</span></span>
+<span class="row-p"><span>人均 ¥30</span><span class="row-h" data-h="0930-2000"></span></span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2026 沪苏浙）">必比登</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/zheng-qing-niu-rou-guo-tie-dian-nanjing/" data-row data-cny="2100" data-id="zheng-qing-niu-rou-guo-tie-dian-nanjing" data-filters="bib" data-consensus="1" data-cuisines="dim-sum" data-pinyin="zhengqingniurouguotiedian" data-mstar="" data-bp="" data-price="1" data-lat="32.081442" data-lng="118.782404">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/zheng-qing-niu-rou-guo-tie-dian-nanjing.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/zheng-qing-niu-rou-guo-tie-dian-nanjing/" data-row data-id="zheng-qing-niu-rou-guo-tie-dian-nanjing" data-codes="bib michelin:bib cu:dim-sum" data-pinyin="zhengqingniurouguotiedian" data-cny="21" data-price="1" data-lat="32.081442" data-lng="118.782404">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/zheng-qing-niu-rou-guo-tie-dian-nanjing-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">正清牛肉锅贴店</span>
     <span class="row-m">点心<span data-dist></span></span>
-<span class="row-p">人均 ¥21</span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2026 沪苏浙）">必比登</span></span>
+<span class="row-p"><span>人均 ¥21</span><span class="row-h" data-h="0630-1900"></span></span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2026 沪苏浙）">必比登</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/zhi-he-lao-ya-fen-si-tang-nanjing/" data-row data-cny="2000" data-id="zhi-he-lao-ya-fen-si-tang-nanjing" data-filters="bib" data-consensus="1" data-cuisines="noodles" data-pinyin="zhihelaoyafensitang" data-mstar="" data-bp="" data-price="1" data-lat="32.024784" data-lng="118.794066">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/zhi-he-lao-ya-fen-si-tang-nanjing.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/zhi-he-lao-ya-fen-si-tang-nanjing/" data-row data-id="zhi-he-lao-ya-fen-si-tang-nanjing" data-codes="bib michelin:bib cu:noodles" data-pinyin="zhihelaoyafensitang" data-cny="20" data-price="1" data-lat="32.024784" data-lng="118.794066">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/zhi-he-lao-ya-fen-si-tang-nanjing-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">致和老鸭粉丝汤</span>
     <span class="row-m">面食<span data-dist></span></span>
-<span class="row-p">人均 ¥20</span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2026 沪苏浙）">必比登</span></span>
+<span class="row-p"><span>人均 ¥20</span><span class="row-h" data-h="0700-2100"></span></span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2026 沪苏浙）">必比登</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/le-siecle-nanjing/" data-row data-cny="47900" data-id="le-siecle-nanjing" data-filters="selected" data-consensus="1" data-cuisines="european-contemporary" data-pinyin="bainian" data-mstar="" data-bp="" data-price="2" data-lat="32.064154" data-lng="118.769988">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/le-siecle-nanjing.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/le-siecle-nanjing/" data-row data-id="le-siecle-nanjing" data-codes="selected michelin:selected cu:european-contemporary" data-pinyin="bainian" data-cny="479" data-price="2" data-lat="32.064154" data-lng="118.769988">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/le-siecle-nanjing-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">百年</span>
     <span class="row-m">时尚欧陆菜<span data-dist></span></span>
-<span class="row-p">人均 ¥479</span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 沪苏浙）">米其林入选</span></span>
+<span class="row-p"><span>人均 ¥479</span><span class="row-h" data-h="1200-2400"></span></span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 沪苏浙）">米其林入选</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/suxiangyuan-nanjing/" data-row data-cny="15500" data-id="suxiangyuan-nanjing" data-filters="selected" data-consensus="1" data-cuisines="huaiyang" data-pinyin="dinglaoyezisuxiangyuan" data-mstar="" data-bp="" data-price="1" data-lat="32.063733" data-lng="118.813565">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/suxiangyuan-nanjing.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/suxiangyuan-nanjing/" data-row data-id="suxiangyuan-nanjing" data-codes="selected michelin:selected cu:huaiyang" data-pinyin="dinglaoyezisuxiangyuan" data-cny="155" data-price="1" data-lat="32.063733" data-lng="118.813565">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/suxiangyuan-nanjing-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">丁老爷子苏香圆</span>
     <span class="row-m">淮扬菜<span data-dist></span></span>
-<span class="row-p">人均 ¥155</span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 沪苏浙）">米其林入选</span></span>
+<span class="row-p"><span>人均 ¥155</span><span class="row-h" data-h="1100-1330,1630-2100"></span></span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 沪苏浙）">米其林入选</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/l-arome-in-the-sky-nanjing/" data-row data-cny="49100" data-id="l-arome-in-the-sky-nanjing" data-filters="selected" data-consensus="1" data-cuisines="french-contemporary" data-pinyin="fangfangfacantingjianye" data-mstar="" data-bp="" data-price="2" data-lat="32.027766" data-lng="118.752081">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/l-arome-in-the-sky-nanjing.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/l-arome-in-the-sky-nanjing/" data-row data-id="l-arome-in-the-sky-nanjing" data-codes="selected michelin:selected cu:french-contemporary" data-pinyin="fangfangfacantingjianye" data-cny="491" data-price="2" data-lat="32.027766" data-lng="118.752081">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/l-arome-in-the-sky-nanjing-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">芳芳法餐厅 (建邺)</span>
     <span class="row-m">时尚法国菜<span data-dist></span></span>
-<span class="row-p">人均 ¥491</span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 沪苏浙）">米其林入选</span></span>
+<span class="row-p"><span>人均 ¥491</span><span class="row-h" data-h="1130-2130"></span></span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 沪苏浙）">米其林入选</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/la-mome-nanjing/" data-row data-cny="15500" data-id="la-mome-nanjing" data-filters="selected" data-consensus="1" data-cuisines="french-contemporary" data-pinyin="la môme" data-mstar="" data-bp="" data-price="1" data-lat="32.040321" data-lng="118.781577">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/la-mome-nanjing.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/la-mome-nanjing/" data-row data-id="la-mome-nanjing" data-codes="selected michelin:selected cu:french-contemporary" data-pinyin="la môme" data-cny="155" data-price="1" data-lat="32.040321" data-lng="118.781577">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/la-mome-nanjing-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">La Môme</span>
     <span class="row-m">时尚法国菜<span data-dist></span></span>
-<span class="row-p">人均 ¥155</span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 沪苏浙）">米其林入选</span></span>
+<span class="row-p"><span>人均 ¥155</span><span class="row-h" data-h=""></span></span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 沪苏浙）">米其林入选</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/pin-wei-jiang-nan-nanjing/" data-row data-cny="40200" data-id="pin-wei-jiang-nan-nanjing" data-filters="selected" data-consensus="1" data-cuisines="huaiyang" data-pinyin="pinweijiangnan" data-mstar="" data-bp="" data-price="2" data-lat="32.027818" data-lng="118.752209">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/pin-wei-jiang-nan-nanjing.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/pin-wei-jiang-nan-nanjing/" data-row data-id="pin-wei-jiang-nan-nanjing" data-codes="selected michelin:selected cu:huaiyang" data-pinyin="pinweijiangnan" data-cny="402" data-price="2" data-lat="32.027818" data-lng="118.752209">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/pin-wei-jiang-nan-nanjing-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">品煨江南</span>
     <span class="row-m">淮扬菜<span data-dist></span></span>
-<span class="row-p">人均 ¥402</span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 沪苏浙）">米其林入选</span></span>
+<span class="row-p"><span>人均 ¥402</span><span class="row-h" data-h="1130-1400,1730-2130"></span></span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 沪苏浙）">米其林入选</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/qing-ya-nanjing/" data-row data-cny="40000" data-id="qing-ya-nanjing" data-filters="selected" data-consensus="1" data-cuisines="huaiyang" data-pinyin="qingya" data-mstar="" data-bp="" data-price="2" data-lat="32.344613" data-lng="118.838171">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/qing-ya-nanjing.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/qing-ya-nanjing/" data-row data-id="qing-ya-nanjing" data-codes="selected michelin:selected cu:huaiyang" data-pinyin="qingya" data-cny="400" data-price="2" data-lat="32.344613" data-lng="118.838171">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/qing-ya-nanjing-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">青雅</span>
     <span class="row-m">淮扬菜<span data-dist></span></span>
-<span class="row-p">人均 ¥400</span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 沪苏浙）">米其林入选</span></span>
+<span class="row-p"><span>人均 ¥400</span><span class="row-h" data-h="1130-1400,1730-2100"></span></span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 沪苏浙）">米其林入选</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/wan-guo-chun-garden-restaurant-nanjing/" data-row data-cny="16500" data-id="wan-guo-chun-garden-restaurant-nanjing" data-filters="selected" data-consensus="1" data-cuisines="huaiyang" data-pinyin="wanguochunhuayuancanting" data-mstar="" data-bp="" data-price="1" data-lat="32.064106" data-lng="118.770244">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/wan-guo-chun-garden-restaurant-nanjing.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/wan-guo-chun-garden-restaurant-nanjing/" data-row data-id="wan-guo-chun-garden-restaurant-nanjing" data-codes="selected michelin:selected cu:huaiyang" data-pinyin="wanguochunhuayuancanting" data-cny="165" data-price="1" data-lat="32.064106" data-lng="118.770244">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/wan-guo-chun-garden-restaurant-nanjing-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">万国春花园餐厅</span>
     <span class="row-m">淮扬菜<span data-dist></span></span>
-<span class="row-p">人均 ¥165</span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 沪苏浙）">米其林入选</span></span>
+<span class="row-p"><span>人均 ¥165</span><span class="row-h" data-h="0730-1000,1100-1400,1700-2200"></span></span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 沪苏浙）">米其林入选</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/man-ho-nanjing/" data-row data-cny="39200" data-id="man-ho-nanjing" data-filters="selected" data-consensus="1" data-cuisines="huaiyang" data-pinyin="wanhaojingge" data-mstar="" data-bp="" data-price="2" data-lat="31.936461" data-lng="118.822129">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/man-ho-nanjing.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/man-ho-nanjing/" data-row data-id="man-ho-nanjing" data-codes="selected michelin:selected cu:huaiyang" data-pinyin="wanhaojingge" data-cny="392" data-price="2" data-lat="31.936461" data-lng="118.822129">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/man-ho-nanjing-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">万豪 · 景阁</span>
     <span class="row-m">淮扬菜<span data-dist></span></span>
-<span class="row-p">人均 ¥392</span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 沪苏浙）">米其林入选</span></span>
+<span class="row-p"><span>人均 ¥392</span><span class="row-h" data-h="1130-1330,1730-2130"></span></span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 沪苏浙）">米其林入选</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/xi-bei-qiao-tou-la-mian-da-wang-nanjing/" data-row data-cny="3000" data-id="xi-bei-qiao-tou-la-mian-da-wang-nanjing" data-filters="selected" data-consensus="1" data-cuisines="noodles" data-pinyin="xibeiqiaotoulamiandawanggulou" data-mstar="" data-bp="" data-price="1" data-lat="32.075024" data-lng="118.789262">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/xi-bei-qiao-tou-la-mian-da-wang-nanjing.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/xi-bei-qiao-tou-la-mian-da-wang-nanjing/" data-row data-id="xi-bei-qiao-tou-la-mian-da-wang-nanjing" data-codes="selected michelin:selected cu:noodles" data-pinyin="xibeiqiaotoulamiandawanggulou" data-cny="30" data-price="1" data-lat="32.075024" data-lng="118.789262">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/xi-bei-qiao-tou-la-mian-da-wang-nanjing-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">西北桥头拉面大王 (鼓楼)</span>
     <span class="row-m">面食<span data-dist></span></span>
-<span class="row-p">人均 ¥30</span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 沪苏浙）">米其林入选</span></span>
+<span class="row-p"><span>人均 ¥30</span><span class="row-h" data-h="0000-2400"></span></span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 沪苏浙）">米其林入选</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/xing-gong-kai-xiao-zao-nanjing/" data-row data-cny="7400" data-id="xing-gong-kai-xiao-zao-nanjing" data-filters="selected" data-consensus="1" data-cuisines="jiangzhe" data-pinyin="xinggongkaixiaozao" data-mstar="" data-bp="" data-price="1" data-lat="32.033768" data-lng="118.791841">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/xing-gong-kai-xiao-zao-nanjing.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/xing-gong-kai-xiao-zao-nanjing/" data-row data-id="xing-gong-kai-xiao-zao-nanjing" data-codes="selected michelin:selected cu:jiangzhe" data-pinyin="xinggongkaixiaozao" data-cny="74" data-price="1" data-lat="32.033768" data-lng="118.791841">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/xing-gong-kai-xiao-zao-nanjing-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">行宫 · 开小灶</span>
     <span class="row-m">江浙菜<span data-dist></span></span>
-<span class="row-p">人均 ¥74</span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 沪苏浙）">米其林入选</span></span>
+<span class="row-p"><span>人均 ¥74</span><span class="row-h" data-h="1100-1400,1700-2000"></span></span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 沪苏浙）">米其林入选</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/yu-chuan-nanjing/" data-row data-cny="18600" data-id="yu-chuan-nanjing" data-filters="selected" data-consensus="1" data-cuisines="sichuan" data-pinyin="yuchuanxuanwu" data-mstar="" data-bp="" data-price="1" data-lat="32.046572" data-lng="118.788509">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/yu-chuan-nanjing.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/yu-chuan-nanjing/" data-row data-id="yu-chuan-nanjing" data-codes="selected michelin:selected cu:sichuan" data-pinyin="yuchuanxuanwu" data-cny="186" data-price="1" data-lat="32.046572" data-lng="118.788509">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/yu-chuan-nanjing-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">余川 (玄武)</span>
     <span class="row-m">川菜<span data-dist></span></span>
-<span class="row-p">人均 ¥186</span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 沪苏浙）">米其林入选</span></span>
+<span class="row-p"><span>人均 ¥186</span><span class="row-h" data-h="1100-1400,1700-2130"></span></span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2026 沪苏浙）">米其林入选</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
 </a>  </div>

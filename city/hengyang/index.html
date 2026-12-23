@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" data-base="/" data-aliases='{"fu-1088": "fu-1088-shanghai", "xin-rong-ji-nanyang-road-shanghai": "the-house-of-rong-shanghai"}'>
+<html lang="zh-CN" data-base="/" data-v="53ecdc00" data-aliases='{"fu-1088": "fu-1088-shanghai", "xin-rong-ji-nanyang-road-shanghai": "the-house-of-rong-shanghai"}'>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -8,10 +8,23 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta name="format-detection" content="telephone=no">
-<link rel="canonical" href="https://tommyren0630.github.io/city/hengyang/"><link rel="stylesheet" href="/assets/style.css?v=664f59e4">
-<script src="/assets/visits.js?v=664f59e4" defer></script>
-<script src="/assets/app.js?v=664f59e4" defer></script>
-</head>
+<link rel="canonical" href="https://tommyren0630.github.io/city/hengyang/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="食单">
+<meta property="og:url" content="https://tommyren0630.github.io/city/hengyang/">
+<meta property="og:title" content="衡阳的米其林、黑珍珠与50佳餐厅 · 食单">
+<meta property="og:description" content="衡阳共 16 家餐厅获得 米其林 认可，按荣誉层级排列，每条荣誉都可追溯到官方出处。">
+<meta property="og:image" content="https://tommyren0630.github.io/assets/cities/hengyang.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icon.png">
+<link rel="stylesheet" href="/assets/style.css?v=53ecdc00">
+<script src="/assets/visits.js?v=53ecdc00" defer></script>
+<script src="/assets/hours.js?v=53ecdc00" defer></script>
+<script src="/assets/app.js?v=53ecdc00" defer></script>
+<script src="/assets/search.js?v=53ecdc00" defer></script>
+<script src="/assets/map.js?v=53ecdc00" defer></script>
+<script src="/assets/lists.js?v=53ecdc00" defer></script></head>
 <body class="">
 <header class="top">
   <div class="top-in">
@@ -59,19 +72,21 @@
       <label class="sr" for="cuisine">菜系</label>
       <select id="cuisine" data-cuisine>
         <option value="">全部菜系</option>
-<option value="noodles">面食</option><option value="hunan">湘菜</option>      </select>
+<option value="cu:noodles">面食</option><option value="cu:hunan">湘菜</option>      </select>
       <label class="sr" for="level-m">米其林星级</label>
       <select id="level-m" data-level="michelin-star" hidden>
-        <option value="">全部星级</option><option value="1">一星</option><option value="2">二星</option><option value="3">三星</option>
+        <option value="">全部星级</option><option value="michelin:1star">一星</option><option value="michelin:2star">二星</option><option value="michelin:3star">三星</option>
       </select>
       <label class="sr" for="level-b">黑珍珠钻级</label>
       <select id="level-b" data-level="blackpearl" hidden>
-        <option value="">全部钻级</option><option value="1">一钻</option><option value="2">二钻</option><option value="3">三钻</option>
+        <option value="">全部钻级</option><option value="blackpearl:1">一钻</option><option value="blackpearl:2">二钻</option><option value="blackpearl:3">三钻</option>
       </select>
       <label class="sr" for="price">人均价格</label>
       <select id="price" data-price-sel>
         <option value="">人均不限</option>
 <option value="1">200 元及以下</option><option value="2">超过 200 至 500 元</option><option value="3">超过 500 至 1,000 元</option><option value="4">超过 1,000 元</option>      </select>
+      <label class="sr" for="time">营业时间</label>
+      <select id="time" data-time><option value="">时间不限</option><option value="now">现在营业</option><option value="lunch">今天午市</option><option value="dinner">今天晚市</option></select>
     </div>
     <span class="count" data-count>16 家餐厅</span>
   </div>
@@ -87,132 +102,132 @@
   </div>
 
   <div class="list" data-rows>
-<a class="row" href="/r/jiang-chu-tu-cai-hengyang/" data-row data-cny="8700" data-id="jiang-chu-tu-cai-hengyang" data-filters="bib" data-consensus="1" data-cuisines="hunan" data-pinyin="jiangchutucai" data-mstar="" data-bp="" data-price="1" data-lat="26.845463" data-lng="112.615625">
+<a class="row" href="/r/jiang-chu-tu-cai-hengyang/" data-row data-id="jiang-chu-tu-cai-hengyang" data-codes="bib michelin:bib cu:hunan" data-pinyin="jiangchutucai" data-cny="87" data-price="1" data-lat="26.845463" data-lng="112.615625">
   <span class="thumb none" aria-hidden="true"><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">蒋厨土菜</span>
     <span class="row-m">湘菜<span data-dist></span></span>
-<span class="row-p">人均 ¥87</span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 湖南）">必比登</span></span>
+<span class="row-p"><span>人均 ¥87</span><span class="row-h" data-h="0900-1400,1600-2100"></span></span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 湖南）">必比登</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/li-jun-fan-dian-miaoxi-street-hengyang/" data-row data-cny="4900" data-id="li-jun-fan-dian-miaoxi-street-hengyang" data-filters="bib" data-consensus="1" data-cuisines="hunan" data-pinyin="lijunfandianmiaoxijie" data-mstar="" data-bp="" data-price="1" data-lat="27.245622" data-lng="112.732918">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/li-jun-fan-dian-miaoxi-street-hengyang.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/li-jun-fan-dian-miaoxi-street-hengyang/" data-row data-id="li-jun-fan-dian-miaoxi-street-hengyang" data-codes="bib michelin:bib cu:hunan" data-pinyin="lijunfandianmiaoxijie" data-cny="49" data-price="1" data-lat="27.245622" data-lng="112.732918">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/li-jun-fan-dian-miaoxi-street-hengyang-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">丽君饭店 (庙西街)</span>
     <span class="row-m">湘菜<span data-dist></span></span>
-<span class="row-p">人均 ¥49</span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 湖南）">必比登</span></span>
+<span class="row-p"><span>人均 ¥49</span><span class="row-h" data-h="1030-1600,1700-2000"></span></span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 湖南）">必比登</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/luo-ji-si-fang-cai-guan-hengyang/" data-row data-cny="6100" data-id="luo-ji-si-fang-cai-guan-hengyang" data-filters="bib" data-consensus="1" data-cuisines="hunan" data-pinyin="luojisifangcaiguan" data-mstar="" data-bp="" data-price="1" data-lat="27.251142" data-lng="112.737291">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/luo-ji-si-fang-cai-guan-hengyang.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/luo-ji-si-fang-cai-guan-hengyang/" data-row data-id="luo-ji-si-fang-cai-guan-hengyang" data-codes="bib michelin:bib cu:hunan" data-pinyin="luojisifangcaiguan" data-cny="61" data-price="1" data-lat="27.251142" data-lng="112.737291">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/luo-ji-si-fang-cai-guan-hengyang-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">罗记私房菜馆</span>
     <span class="row-m">湘菜<span data-dist></span></span>
-<span class="row-p">人均 ¥61</span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 湖南）">必比登</span></span>
+<span class="row-p"><span>人均 ¥61</span><span class="row-h" data-h="1100-2030"></span></span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 湖南）">必比登</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/mu-ji-zha-jiang-mi-fen-hengyang/" data-row data-cny="1500" data-id="mu-ji-zha-jiang-mi-fen-hengyang" data-filters="bib" data-consensus="1" data-cuisines="noodles" data-pinyin="mujizhajiangmifen" data-mstar="" data-bp="" data-price="1" data-lat="26.898900" data-lng="112.571527">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/mu-ji-zha-jiang-mi-fen-hengyang.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/mu-ji-zha-jiang-mi-fen-hengyang/" data-row data-id="mu-ji-zha-jiang-mi-fen-hengyang" data-codes="bib michelin:bib cu:noodles" data-pinyin="mujizhajiangmifen" data-cny="15" data-price="1" data-lat="26.898900" data-lng="112.571527">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/mu-ji-zha-jiang-mi-fen-hengyang-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">母记渣江米粉</span>
     <span class="row-m">面食<span data-dist></span></span>
-<span class="row-p">人均 ¥15</span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 湖南）">必比登</span></span>
+<span class="row-p"><span>人均 ¥15</span><span class="row-h" data-h="0600-2000"></span></span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 湖南）">必比登</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/nong-geng-ji-hengzhou-avenue-hengyang/" data-row data-cny="7200" data-id="nong-geng-ji-hengzhou-avenue-hengyang" data-filters="bib" data-consensus="1" data-cuisines="hunan" data-pinyin="nonggengjihengzhoudadao" data-mstar="" data-bp="" data-price="1" data-lat="26.873282" data-lng="112.545724">
+</a><a class="row" href="/r/nong-geng-ji-hengzhou-avenue-hengyang/" data-row data-id="nong-geng-ji-hengzhou-avenue-hengyang" data-codes="bib michelin:bib cu:hunan" data-pinyin="nonggengjihengzhoudadao" data-cny="72" data-price="1" data-lat="26.873282" data-lng="112.545724">
   <span class="thumb none" aria-hidden="true"><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">农耕季 (衡州大道)</span>
     <span class="row-m">湘菜<span data-dist></span></span>
-<span class="row-p">人均 ¥72</span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 湖南）">必比登</span></span>
+<span class="row-p"><span>人均 ¥72</span><span class="row-h" data-h="0900-2100"></span></span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 湖南）">必比登</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/pang-zi-yu-fen-baiyun-road-hengyang/" data-row data-cny="2100" data-id="pang-zi-yu-fen-baiyun-road-hengyang" data-filters="bib" data-consensus="1" data-cuisines="noodles" data-pinyin="pangziyufenbaiyunlu" data-mstar="" data-bp="" data-price="1" data-lat="26.899421" data-lng="112.571263">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/pang-zi-yu-fen-baiyun-road-hengyang.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/pang-zi-yu-fen-baiyun-road-hengyang/" data-row data-id="pang-zi-yu-fen-baiyun-road-hengyang" data-codes="bib michelin:bib cu:noodles" data-pinyin="pangziyufenbaiyunlu" data-cny="21" data-price="1" data-lat="26.899421" data-lng="112.571263">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/pang-zi-yu-fen-baiyun-road-hengyang-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">胖子鱼粉 (白云路)</span>
     <span class="row-m">面食<span data-dist></span></span>
-<span class="row-p">人均 ¥21</span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 湖南）">必比登</span></span>
+<span class="row-p"><span>人均 ¥21</span><span class="row-h" data-h="0500-0300"></span></span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 湖南）">必比登</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/peng-ji-si-fang-cai-hengyang/" data-row data-cny="5400" data-id="peng-ji-si-fang-cai-hengyang" data-filters="bib" data-consensus="1" data-cuisines="hunan" data-pinyin="pengjisifangcai" data-mstar="" data-bp="" data-price="1" data-lat="26.876336" data-lng="112.637680">
+</a><a class="row" href="/r/peng-ji-si-fang-cai-hengyang/" data-row data-id="peng-ji-si-fang-cai-hengyang" data-codes="bib michelin:bib cu:hunan" data-pinyin="pengjisifangcai" data-cny="54" data-price="1" data-lat="26.876336" data-lng="112.637680">
   <span class="thumb none" aria-hidden="true"><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">彭记私房菜</span>
     <span class="row-m">湘菜<span data-dist></span></span>
-<span class="row-p">人均 ¥54</span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 湖南）">必比登</span></span>
+<span class="row-p"><span>人均 ¥54</span><span class="row-h" data-h="1030-1400,1630-2100"></span></span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 湖南）">必比登</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/tu-cai-yan-jiu-yuan-hengyang/" data-row data-cny="5500" data-id="tu-cai-yan-jiu-yuan-hengyang" data-filters="bib" data-consensus="1" data-cuisines="hunan" data-pinyin="tucaiyanjiuyuan" data-mstar="" data-bp="" data-price="1" data-lat="26.868381" data-lng="112.682342">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/tu-cai-yan-jiu-yuan-hengyang.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/tu-cai-yan-jiu-yuan-hengyang/" data-row data-id="tu-cai-yan-jiu-yuan-hengyang" data-codes="bib michelin:bib cu:hunan" data-pinyin="tucaiyanjiuyuan" data-cny="55" data-price="1" data-lat="26.868381" data-lng="112.682342">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/tu-cai-yan-jiu-yuan-hengyang-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">土菜研究院</span>
     <span class="row-m">湘菜<span data-dist></span></span>
-<span class="row-p">人均 ¥55</span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 湖南）">必比登</span></span>
+<span class="row-p"><span>人均 ¥55</span><span class="row-h" data-h="0900-1430,1630-2130"></span></span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 湖南）">必比登</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/weigetucaiguan-hengyang/" data-row data-cny="6100" data-id="weigetucaiguan-hengyang" data-filters="bib" data-consensus="1" data-cuisines="hunan" data-pinyin="weigetucaiguan" data-mstar="" data-bp="" data-price="1" data-lat="26.895071" data-lng="112.612420">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/weigetucaiguan-hengyang.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/weigetucaiguan-hengyang/" data-row data-id="weigetucaiguan-hengyang" data-codes="bib michelin:bib cu:hunan" data-pinyin="weigetucaiguan" data-cny="61" data-price="1" data-lat="26.895071" data-lng="112.612420">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/weigetucaiguan-hengyang-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">伟哥土菜馆</span>
     <span class="row-m">湘菜<span data-dist></span></span>
-<span class="row-p">人均 ¥61</span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 湖南）">必比登</span></span>
+<span class="row-p"><span>人均 ¥61</span><span class="row-h" data-h="1100-1400,1630-2100"></span></span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 湖南）">必比登</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/wen-xiang-guan-hengyang/" data-row data-cny="8700" data-id="wen-xiang-guan-hengyang" data-filters="bib" data-consensus="1" data-cuisines="hunan" data-pinyin="wenxiangguan" data-mstar="" data-bp="" data-price="1" data-lat="26.900414" data-lng="112.577477">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/wen-xiang-guan-hengyang.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/wen-xiang-guan-hengyang/" data-row data-id="wen-xiang-guan-hengyang" data-codes="bib michelin:bib cu:hunan" data-pinyin="wenxiangguan" data-cny="87" data-price="1" data-lat="26.900414" data-lng="112.577477">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/wen-xiang-guan-hengyang-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">闻香馆</span>
     <span class="row-m">湘菜<span data-dist></span></span>
-<span class="row-p">人均 ¥87</span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 湖南）">必比登</span></span>
+<span class="row-p"><span>人均 ¥87</span><span class="row-h" data-h="1000-1430,1630-2100"></span></span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 湖南）">必比登</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/yang-fu-qiao-yu-fen-hengyang/" data-row data-cny="1700" data-id="yang-fu-qiao-yu-fen-hengyang" data-filters="bib" data-consensus="1" data-cuisines="hunan" data-pinyin="yangfuqiaoyufen" data-mstar="" data-bp="" data-price="1" data-lat="26.880623" data-lng="112.646848">
+</a><a class="row" href="/r/yang-fu-qiao-yu-fen-hengyang/" data-row data-id="yang-fu-qiao-yu-fen-hengyang" data-codes="bib michelin:bib cu:hunan" data-pinyin="yangfuqiaoyufen" data-cny="17" data-price="1" data-lat="26.880623" data-lng="112.646848">
   <span class="thumb none" aria-hidden="true"><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">杨福桥鱼粉</span>
     <span class="row-m">湘菜<span data-dist></span></span>
-<span class="row-p">人均 ¥17</span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 湖南）">必比登</span></span>
+<span class="row-p"><span>人均 ¥17</span><span class="row-h" data-h="0530-1400"></span></span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 湖南）">必比登</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/yun-hu-lou-zhurong-road-hengyang/" data-row data-cny="4800" data-id="yun-hu-lou-zhurong-road-hengyang" data-filters="bib" data-consensus="1" data-cuisines="hunan" data-pinyin="yunhulouzhuronglu" data-mstar="" data-bp="" data-price="1" data-lat="27.242347" data-lng="112.730563">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/yun-hu-lou-zhurong-road-hengyang.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/yun-hu-lou-zhurong-road-hengyang/" data-row data-id="yun-hu-lou-zhurong-road-hengyang" data-codes="bib michelin:bib cu:hunan" data-pinyin="yunhulouzhuronglu" data-cny="48" data-price="1" data-lat="27.242347" data-lng="112.730563">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/yun-hu-lou-zhurong-road-hengyang-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">云湖楼 (祝融路)</span>
     <span class="row-m">湘菜<span data-dist></span></span>
-<span class="row-p">人均 ¥48</span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 湖南）">必比登</span></span>
+<span class="row-p"><span>人均 ¥48</span><span class="row-h" data-h="1000-2100"></span></span>    <span class="tags"><span class="tag bib" title="米其林必比登推介（米其林指南 2027 湖南）">必比登</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/heng-nian-tu-cai-guan-hengyang/" data-row data-cny="4200" data-id="heng-nian-tu-cai-guan-hengyang" data-filters="selected" data-consensus="1" data-cuisines="hunan" data-pinyin="hengniantucaiguan" data-mstar="" data-bp="" data-price="1" data-lat="27.247920" data-lng="112.736351">
+</a><a class="row" href="/r/heng-nian-tu-cai-guan-hengyang/" data-row data-id="heng-nian-tu-cai-guan-hengyang" data-codes="selected michelin:selected cu:hunan" data-pinyin="hengniantucaiguan" data-cny="42" data-price="1" data-lat="27.247920" data-lng="112.736351">
   <span class="thumb none" aria-hidden="true"><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">衡念土菜馆</span>
     <span class="row-m">湘菜<span data-dist></span></span>
-<span class="row-p">人均 ¥42</span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2027 湖南）">米其林入选</span></span>
+<span class="row-p"><span>人均 ¥42</span><span class="row-h" data-h="1000-2200"></span></span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2027 湖南）">米其林入选</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/ren-he-fan-zhuang-hengyang/" data-row data-cny="6200" data-id="ren-he-fan-zhuang-hengyang" data-filters="selected" data-consensus="1" data-cuisines="hunan" data-pinyin="renhefanzhuang" data-mstar="" data-bp="" data-price="1" data-lat="27.245559" data-lng="112.732938">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/ren-he-fan-zhuang-hengyang.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/ren-he-fan-zhuang-hengyang/" data-row data-id="ren-he-fan-zhuang-hengyang" data-codes="selected michelin:selected cu:hunan" data-pinyin="renhefanzhuang" data-cny="62" data-price="1" data-lat="27.245559" data-lng="112.732938">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/ren-he-fan-zhuang-hengyang-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">仁和饭庄</span>
     <span class="row-m">湘菜<span data-dist></span></span>
-<span class="row-p">人均 ¥62</span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2027 湖南）">米其林入选</span></span>
+<span class="row-p"><span>人均 ¥62</span><span class="row-h" data-h="1030-1500,1700-2000|1030-1500,1700-2000|1030-1500,1700-2000|1030-1500,1700-2000|1030-1500,1700-2000|1100-1500,1700-2000|1100-1500,1700-2000"></span></span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2027 湖南）">米其林入选</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/you-zi-you-wei-hengyang/" data-row data-cny="5000" data-id="you-zi-you-wei-hengyang" data-filters="selected" data-consensus="1" data-cuisines="hunan" data-pinyin="youziyouweisifangcai" data-mstar="" data-bp="" data-price="1" data-lat="26.891865" data-lng="112.614715">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/you-zi-you-wei-hengyang.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/you-zi-you-wei-hengyang/" data-row data-id="you-zi-you-wei-hengyang" data-codes="selected michelin:selected cu:hunan" data-pinyin="youziyouweisifangcai" data-cny="50" data-price="1" data-lat="26.891865" data-lng="112.614715">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/you-zi-you-wei-hengyang-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">有滋有味私房菜</span>
     <span class="row-m">湘菜<span data-dist></span></span>
-<span class="row-p">人均 ¥50</span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2027 湖南）">米其林入选</span></span>
+<span class="row-p"><span>人均 ¥50</span><span class="row-h" data-h="0900-1400,1630-2100"></span></span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2027 湖南）">米其林入选</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</a><a class="row" href="/r/zi-jin-mi-fen-nanyue-hengyang/" data-row data-cny="1000" data-id="zi-jin-mi-fen-nanyue-hengyang" data-filters="selected" data-consensus="1" data-cuisines="noodles" data-pinyin="zijinmifennanyue" data-mstar="" data-bp="" data-price="1" data-lat="27.238163" data-lng="112.736449">
-  <span class="thumb" aria-hidden="true"><img src="/assets/private/zi-jin-mi-fen-nanyue-hengyang.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
+</a><a class="row" href="/r/zi-jin-mi-fen-nanyue-hengyang/" data-row data-id="zi-jin-mi-fen-nanyue-hengyang" data-codes="selected michelin:selected cu:noodles" data-pinyin="zijinmifennanyue" data-cny="10" data-price="1" data-lat="27.238163" data-lng="112.736449">
+  <span class="thumb" aria-hidden="true"><img src="/assets/private/zi-jin-mi-fen-nanyue-hengyang-s.jpg" alt="" loading="lazy" decoding="async" data-photo><i>暂无<br>照片</i></span>
   <span class="row-b">
     <span class="row-n">紫巾米粉 (南岳)</span>
     <span class="row-m">面食<span data-dist></span></span>
-<span class="row-p">人均 ¥10</span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2027 湖南）">米其林入选</span></span>
+<span class="row-p"><span>人均 ¥10</span><span class="row-h" data-h="0600-1400"></span></span>    <span class="tags"><span class="tag selected" title="米其林入选餐厅（米其林指南 2027 湖南）">米其林入选</span></span>
   </span>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
 </a>  </div>

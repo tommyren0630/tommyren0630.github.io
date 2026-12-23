@@ -66,7 +66,7 @@ var ShidanVisits = (function () {
     });
     return order.map(function (k, i) { return { k: k, n: n[k], i: i }; }).sort(function (a, b) { return b.n - a.n || a.i - b.i; });
   }
-  function isCurrent(r) { return !!(r.t && r.t.length); }
+  function isCurrent(r) { return !!r.on; }
 
   /* 菜系偏好：最多四种加“其他”，各项相加正好是打卡总数。没标菜系的店也算进“其他” */
   function cuisines(rows) {
@@ -86,7 +86,7 @@ var ShidanVisits = (function () {
     var cities = {};
     rows.forEach(function (r) {
       var c = cities[r.ci] || (cities[r.ci] = { id: r.ci, n: r.c, now: 0, old: 0 });
-      if (isCurrent(r)) c.now++; else c.old++; // 进度只算现在还在榜的，才能和城市总数相除
+      if (isCurrent(r)) c.now++; else c.old++; // 进度只算现在在榜、也还开着的，才能和城市总数相除
     });
     return {
       visits: known,
@@ -120,7 +120,7 @@ var ShidanVisits = (function () {
     var rows = s.visits.map(function (v) { return { v: v, r: byId[v.id] }; });
     var rated = rows.filter(function (x) { return x.v.r; });
     var best = rated.reduce(function (m, x) { return Math.max(m, x.v.r); }, 0);
-    var dear = rows.filter(function (x) { return x.r.cents; }).sort(function (a, b) { return b.r.cents - a.r.cents; })[0];
+    var dear = rows.filter(function (x) { return x.r.p; }).sort(function (a, b) { return b.r.p - a.r.p; })[0];
     return {
       year: String(year), total: s.total, cities: s.cities, guides: s.guides, months: months,
       kinds: tally(rows, function (x) { return x.r.cu; }).length,
@@ -166,7 +166,7 @@ var ShidanVisits = (function () {
       var x = byId[id];
       if (!x) return;
       lines.push([kind, x.n, x.c, x.cu || '', d, r || '', (x.t || []).map(function (t) { return t.x; }).join('；'),
-        x.cents ? (x.cents / 100).toFixed(0) : '', urlOf(x)]);
+        x.p || '', urlOf(x)]);
     }
     recent(visits).forEach(function (v) { add('已打卡', v.id, v.d, v.r); });
     saved.forEach(function (id) { add('想去', id, '', ''); });
