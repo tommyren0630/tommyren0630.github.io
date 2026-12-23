@@ -73,6 +73,7 @@
     btn.setAttribute('aria-pressed', on ? 'true' : 'false');
     var label = $('span', btn);
     if (label) label.textContent = SAVE_TEXT[kind][on ? 'on' : 'off'];
+    else btn.setAttribute('aria-label', SAVE_TEXT[kind][on ? 'on' : 'off']);
   }
 
   function initSaveButtons(root) {
@@ -82,7 +83,7 @@
         var kind = btn.getAttribute('data-kind');
         var added = store.toggle(kind, btn.getAttribute('data-save'));
         if (added === null) { toast('浏览器不允许保存，可能开启了无痕模式'); return; }
-        paintSaveButton(btn);
+        $$('[data-save]').forEach(paintSaveButton);  // 餐厅页右上角和下面各有一个收藏按钮，一起更新
         toast(SAVE_TEXT[kind][added ? 'added' : 'removed']);
       });
     });
