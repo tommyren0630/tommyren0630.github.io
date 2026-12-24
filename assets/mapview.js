@@ -18,7 +18,7 @@ window.ShidanMapView = function (el, o) {
   var mapEl = $('.mv-map', el), empty = $('.mv-empty', el), loc = $('.mv-loc', el), cards = $('.mv-cards', el);
   var sheet = $('.mv-sheet', el), head = $('.mv-head', el), grab = $('.mv-grab', el), all = $('.mv-all', el), listEl = $('.mv-list', el);
   var map = null, todo = [], on = false, first = true, pts = [], byId = {}, inside = [], here = null;
-  var chain = [], cur = -1, picked = null, open = false, y = 0, drawn = 0;
+  var chain = [], dealing = 0, cur = -1, picked = null, open = false, y = 0, drawn = 0;
 
   function withMap(fn) { if (map) fn(map); else todo.push(fn); }
   function start() {
@@ -33,6 +33,7 @@ window.ShidanMapView = function (el, o) {
   function pads() {
     if (!map || !on) return;
     var box = el.getBoundingClientRect(), top = o.top ? o.top.getBoundingClientRect().bottom - box.top : 0;
+    if (picked) el.style.setProperty('--cards', cards.offsetHeight + 'px');
     map.setPad({ top: Math.max(0, top), left: 0, right: 0, bottom: picked ? cards.offsetHeight + 20 : PEEK });
   }
 
@@ -73,14 +74,10 @@ window.ShidanMapView = function (el, o) {
     chain = near(byId[id]);
     cur = 0;
     picked = id;
-    cards.innerHTML = chain.map(function (p, i) {
-      return '<article class="mv-card">' + p.card() + '<div class="mv-acts">' +
-        (p.off ? '' : '<button type="button" data-nav="' + i + '">' + ICON.nav + '导航</button>') +
-        '<button type="button" data-save="' + esc(p.id) + '" data-kind="saved" aria-pressed="false">' + ICON.save + '<span>收藏</span></button>' +
-        '<a href="' + esc(p.u) + '">详情</a></div></article>';
-    }).join('');
-    S.paintHours(cards);
-    S.paintSaveButtons();
+    cards.innerHTML = '';
+    deal(2);
+    clearTimeout(dealing);
+    dealing = setTimeout(function () { deal(6); }, 340);
     cards.hidden = false;
     cards.scrollLeft = 0;
     el.classList.add('picked');
@@ -88,6 +85,19 @@ window.ShidanMapView = function (el, o) {
     map.select(id);
     map.reveal(id);
     idle();
+  }
+  function deal(n) { // 接着做 n 张卡片。一次做 40 张，点下去那一瞬间会卡住
+    var from = cards.children.length;
+    if (!picked || from >= chain.length) return;
+    cards.insertAdjacentHTML('beforeend', chain.slice(from, from + n).map(function (p, k) {
+      var i = from + k;
+      return '<article class="mv-card">' + p.card() + '<div class="mv-acts">' +
+        (p.off ? '' : '<button type="button" data-nav="' + i + '">' + ICON.nav + '导航</button>') +
+        '<button type="button" data-save="' + esc(p.id) + '" data-kind="saved" aria-pressed="false">' + ICON.save + '<span>收藏</span></button>' +
+        '<a href="' + esc(p.u) + '">详情</a></div></article>';
+    }).join(''));
+    S.paintHours(cards);
+    S.paintSaveButtons();
   }
   function unpick() {
     if (!picked) return;
@@ -104,6 +114,7 @@ window.ShidanMapView = function (el, o) {
     var c = cards.children;
     if (!picked || c.length < 2) return;
     var i = Math.max(0, Math.min(chain.length - 1, Math.round(cards.scrollLeft / (c[1].offsetLeft - c[0].offsetLeft))));
+    if (i > c.length - 4) deal(6);
     if (i === cur) return;
     cur = i;
     picked = chain[i].id;

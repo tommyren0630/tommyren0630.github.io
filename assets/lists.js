@@ -4,11 +4,22 @@
   var S = window.Shidan, M = window.ShidanMap, $ = S.$, $$ = S.$$, geo = M.geo;
   var SORTS = ['name', 'price-asc', 'price-desc'], TIMES = ['now', 'lunch', 'dinner'];
 
+  var touched = false; // 有人点过之后才用滑的；刚打开、从餐厅页返回时直接到位
+  window.addEventListener('pointerdown', function () { touched = true; }, { capture: true, once: true });
   function press(buttons, attr, value) {
     buttons.forEach(function (b) {
       var on = b.getAttribute(attr) === value, bar = b.parentNode;
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
-      if (on && (b.offsetLeft < bar.scrollLeft || b.offsetLeft + b.offsetWidth > bar.scrollLeft + bar.clientWidth)) bar.scrollLeft = b.offsetLeft - 60; // 选中的筛选滑到看得见的地方
+      if (on && (b.offsetLeft < bar.scrollLeft || b.offsetLeft + b.offsetWidth > bar.scrollLeft + bar.clientWidth)) bar.scrollTo({ left: b.offsetLeft - 60, behavior: touched ? 'smooth' : 'auto' }); // 选中的筛选滑到看得见的地方
+    });
+  }
+  /* 全屏地图顶上的下拉框只显示字：把选中的那一项写出来，选过的变黑 */
+  function picks() {
+    $$('[data-pick]').forEach(function (p) {
+      var s = $('select', p), o = s.options[s.selectedIndex];
+      p.hidden = s.hidden;
+      p.classList.toggle('on', !!s.value);
+      p.firstElementChild.textContent = o ? o.text.replace(/（\d+）$/, '').replace(/^超过 ([\d,]+) 至 ([\d,]+) 元$/, '¥$1–$2') : ''; // 胶囊里写短一点
     });
   }
   /* 没有价格的不管怎么排都在最后 */
@@ -76,6 +87,7 @@
       if (cuisineSel) cuisineSel.value = state.c;
       priceSel.value = state.p;
       timeSel.value = state.t;
+      picks();
       countEl.textContent = shown.length + ' 家餐厅';
       emptyEl.hidden = shown.length > 0;
       wrap.inert = state.v === 'map';
@@ -233,6 +245,7 @@
       sortSel.options[0].textContent = state.here ? '按距离' : '按荣誉层级';
       nearOpt.hidden = !state.here;
       citySel.value = state.here ? '' : state.city;
+      picks();
       btn.classList.toggle('ghost', !!state.here);
       $('span', btn).textContent = state.here ? '重新定位' : '使用我的位置';
     }

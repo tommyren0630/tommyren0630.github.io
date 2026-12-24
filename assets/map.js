@@ -57,6 +57,11 @@ window.ShidanMap = (function () {
     var marks = /^[★◆]+/.exec(text || '');
     return marks ? marks[0] : style === 'fifty' ? '50佳' : style === 'bib' ? '必比登' : '入选';
   }
+  // 星和钻画成图形，不当文字排：字体不同、微信放大字号，都不会让它们偏离中间
+  var SHAPE = { '★': 'M6 .57 7.5 4.51l4.21.21-3.28 2.64 1.1 4.07L6 9.12l-3.53 2.31 1.1-4.07L.29 4.72 4.5 4.51z', '◆': 'M6 .6 11.4 6 6 11.4 .6 6z' };
+  function badgeHTML(b) {
+    return /^[★◆]+$/.test(b) ? b.split('').map(function (c) { return '<svg viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="' + SHAPE[c] + '"/></svg>'; }).join('') : esc(b);
+  }
   // 荣誉层级，和 config/levels.json 一致：三星三钻 1、二星二钻 2、一星一钻 3、50佳排在它们后面、必比登 4、入选 5。同级时米其林在前
   function tier(t) {
     var marks = /^[★◆]+/.exec(t[1] || '');
@@ -66,7 +71,7 @@ window.ShidanMap = (function () {
   function dress(p, filter) {
     var want = { 'michelin-star': 'michelin', w50b: 'fifty', a50b: 'fifty', 'w50b|a50b': 'fifty' }[filter] || filter;
     var t = p.tags.filter(function (x) { return x[0] === want; })[0] || p.tags.slice().sort(function (a, b) { return tier(a) - tier(b); })[0] || ['', ''], b = badge(t[0], t[1]);
-    if (p.b !== b && p.el) p.el.firstChild.textContent = b;
+    if (p.b !== b && p.el) p.el.firstChild.innerHTML = badgeHTML(b);
     p.s = t[0]; p.b = b; p.k = tier(t); p.nw = null;
     return p;
   }
@@ -106,7 +111,7 @@ window.ShidanMap = (function () {
   /* ---------- 标记怎么摆：所有榜单、所有城市同一个标准 ----------
      每家店都是“牌子 + 店名”；地方不够就变成同样大小的圆点，放大后再变回牌子。荣誉高的先占位置，但一块牌子最多盖住两家店，再多就让出来画圆点；也不能盖住荣誉比自己高的店。
      list：[{ p, x, y }]，x、y 是屏幕上的位置，荣誉高的排在前面。结果写在 p.m：0 不画（压在牌子底下，或和别家几乎重合），1 圆点，2 牌子加店名。
-     返回占用的格子 [x0, y0, x1, y1, …]，地名要让开。 */
+     返回占用的格子 [x0, y0, x1, y1, …]，地名要让开；选中那家占的格子另放在 over 里。 */
   var CLOSE = 17, COVER = 2, SAME = 5; // 放大到 17 级，所有的店都画出来；牌子最多盖住几家；相距几个像素以内算重合
   function textWidth(s, wide, thin) {
     var w = 0;
@@ -118,32 +123,47 @@ window.ShidanMap = (function () {
     return true;
   }
   function place(list, z, selected) {
-    var boxes = [], tags = [], dots = [], j;
+    var tags = [], boxes = [], sel = null, j;
+    function measure(o, big) { // 选中的画得大一号，店名也写得更全；店名四周再多让几个像素，圆点不从字底下露出来
+      var p = o.p;
+      if (p.nw == null) { p.nw = Math.min(112, textWidth(p.n, 13, 7.6)); p.bw = textWidth(p.b, 13, 8) + 20; }
+      o.nw = big ? Math.min(180, textWidth(p.n, 14, 8.2)) + 10 : p.nw;
+      o.bw = big ? textWidth(p.b, 19, 10) + 28 : p.bw;
+      o.up = big ? 17 : 14; o.down = big ? 41 : 31;
+      var w = Math.max(o.nw, o.bw) / 2 + 3;
+      o.box = [o.x - w, o.y - o.up, o.x + w, o.y + o.down];
+    }
+    function clear(all, r) { return free(all, r[0], r[1], r[2], r[3]); }
     function under(o, q) { // q 是不是压在 o 的牌子或店名底下
       var dx = Math.abs(q.x - o.x), dy = q.y - o.y;
-      return dy > -14 && dy < 31 && dx < (dy < 14 ? o.p.bw / 2 + 2 : o.p.nw / 2 + 3);
+      return dy > -o.up && dy < o.down && dx < (dy < o.up ? o.bw / 2 + 2 : o.nw / 2 + 3);
     }
     function same(o, q) { return Math.abs(q.x - o.x) < SAME && Math.abs(q.y - o.y) < SAME; }
-    function label(o) {
-      var p = o.p, n = 0;
-      if (p.nw == null) { p.nw = Math.min(104, textWidth(p.n, 12, 7)); p.bw = textWidth(p.b, 12, 8) + 18; }
-      var w = Math.max(p.nw, p.bw) / 2 + 3;
-      if (p.id !== selected) {
-        if (!free(boxes, o.x - w, o.y - 14, o.x + w, o.y + 31)) return;
-        if (z < CLOSE) for (j = 0; j < list.length; j++) if (under(o, list[j]) && (list[j].p.k < p.k || (!same(o, list[j]) && ++n > COVER))) return;
-      }
-      boxes.push(o.x - w, o.y - 14, o.x + w, o.y + 31);
-      tags.push(o);
-      p.m = 2;
+    function rest() { // 没有牌子的都画圆点
+      var dots = [];
+      list.forEach(function (o) {
+        if (tags.indexOf(o) !== -1) { o.p.m = 2; return; }
+        o.p.m = z < CLOSE && (tags.some(function (t) { return under(t, o); }) || dots.some(function (d) { return same(d, o); })) ? 0 : 1;
+        if (o.p.m) dots.push(o);
+      });
+      return dots;
     }
-    list.forEach(function (o) { o.p.m = 0; if (o.p.id === selected) label(o); });
-    list.forEach(function (o) { if (!o.p.m) label(o); });
     list.forEach(function (o) {
-      if (o.p.m || (z < CLOSE && (tags.some(function (t) { return under(t, o); }) || dots.some(function (d) { return same(d, o); })))) return;
-      o.p.m = 1;
-      dots.push(o);
+      var n = 0;
+      measure(o);
+      if (o.p.id === selected) sel = o;
+      if (!clear(boxes, o.box)) return;
+      if (z < CLOSE) for (j = 0; j < list.length; j++) if (under(o, list[j]) && (list[j].p.k < o.p.k || (!same(o, list[j]) && ++n > COVER))) return;
+      boxes.push.apply(boxes, o.box);
+      tags.push(o);
     });
-    dots.forEach(function (d) { boxes.push(d.x - 9, d.y - 9, d.x + 9, d.y + 9); });
+    rest().forEach(function (d) { boxes.push(d.x - 9, d.y - 9, d.x + 9, d.y + 9); });
+    if (sel) { // 选中一家时，只有挨着它的让开，其他的一个都不动
+      measure(sel, true);
+      tags = [sel].concat(tags.filter(function (t) { return t !== sel && clear(sel.box, t.box); }));
+      rest();
+      boxes.over = sel.box;
+    }
     return boxes;
   }
 
@@ -183,7 +203,7 @@ window.ShidanMap = (function () {
       if (g.length > 1) g.forEach(function (p, i) { var a = 2 * Math.PI * i / g.length; p.dx = r * Math.sin(a); p.dy = -r * Math.cos(a); });
     });
   }
-  function markHTML(p) { return '<i>' + esc(p.b || '') + '</i><b>' + esc(p.n) + '</b>'; }
+  function markHTML(p) { return '<i>' + badgeHTML(p.b || '') + '</i><b>' + esc(p.n) + '</b>'; }
   function markClass(p, selected) { return 'mk ' + (p.s || 'selected') + ' m' + p.m + (selected ? ' sel' : ''); }
 
   /* ---------- 底图：交给后台线程画（basemap.js），整页共用一个；浏览器太旧就在页面里画 ---------- */
@@ -245,7 +265,7 @@ window.ShidanMap = (function () {
     var W = 0, H = 0, box = null, cx = 0.5, cy = 0.4, z = 11;       // 镜头：中心（0 到 1 的世界坐标）和缩放级别
     var pad = { top: 0, right: 0, bottom: 0, left: 0 };             // 四边被筛选条、卡片挡住的宽度
     var pts = [], byId = {}, shown = [], selected = null, me = null, meEl = null;
-    var levels = [], names = [], raf = 0, idleTimer = 0, nameTimer = 0, anim = null;
+    var levels = [], names = [], raf = 0, idleTimer = 0, nameTimer = 0, anim = null, crisp = false, calm = '', was = null, leaving = [];
     var waiting = [], home = null; // 地图还没有尺寸时先排队的动作；最近一次对准的镜头（用户碰过地图就作废）
     var DPR = window.devicePixelRatio || 1, SHARP = Math.min(2.5, Math.max(1.5, DPR)); // 画布精度；再高肉眼看不出，手机内存吃不消
     var mx = 0.5, my = 0.4, mz = -1, laid = { x: 0, y: 0, z: -1, t: 0 };
@@ -267,9 +287,10 @@ window.ShidanMap = (function () {
       if (!W && !measure()) return;
       ready();
       if (anim) step(now);
-      var moving = anim || fingers() || idleTimer;
-      drawTiles(!moving);
-      drawMarks(now, !moving);
+      var at = cx + ',' + cy + ',' + z;
+      if (!anim && !fingers() && !idleTimer) calm = at;
+      drawTiles(calm === at); // 停稳后对齐像素。镜头没动就一直算停着，不然点一下，所有标记都会挪半个像素再挪回来
+      drawMarks(now, calm === at);
       if (o.onMove) o.onMove();
       if (anim) schedule();
     }
@@ -354,25 +375,39 @@ window.ShidanMap = (function () {
 
     // ----- 标记 -----
     function drawMarks(now, settled) {
-      if (mz !== z) { // 缩放：逐个挪位置（只有画出来的几十个）
-        mx = cx; my = cy; mz = z;
+      if (mz !== z || (settled && !crisp)) { // 缩放：逐个挪位置（只有画出来的几十个）；停稳后对齐一次像素，边才清楚。平移时只挪外面那一层
+        if (mz !== z) { mx = cx; my = cy; mz = z; leaving.splice(0).forEach(function (el) { el.remove(); }); }
+        crisp = settled;
         shown.forEach(spot);
         names.forEach(spotName);
         spotMe();
       }
       var x = (mx - cx) * size(z) + W / 2, y = (my - cy) * size(z) + H / 2;
-      if (settled) { x = Math.round(x); y = Math.round(y); }
-      marksEl.style.transform = 'translate3d(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px,0)';
+      if (settled) { x = snap(x); y = snap(y); }
+      marksEl.style.transform = 'translate3d(' + x.toFixed(3) + 'px,' + y.toFixed(3) + 'px,0)';
       var s = size(z), moved = Math.abs(laid.x - cx) * s + Math.abs(laid.y - cy) * s;
       if (laid.z !== z ? now - laid.t > (Math.abs(laid.z - z) > 0.25 ? 30 : 140) : moved > 110) layout(); // 缩放得快就马上重排，不然牌子会叠成一团
     }
+    function put(x, y) { return 'translate(' + (crisp ? snap(x) : x).toFixed(3) + 'px,' + (crisp ? snap(y) : y).toFixed(3) + 'px)'; }
+    function leave(el) { // 拿掉一个标记：地图停着时留个影子淡出，和新标记的淡入接上，不会闪一下；缩放时直接拿掉
+      if (crisp && el.isConnected && !document.hidden) {
+        var ghost = el.cloneNode(true);
+        ghost.className += ' out';
+        ghost.tabIndex = -1;
+        ghost.setAttribute('aria-hidden', 'true');
+        el.parentNode.insertBefore(ghost, el);
+        leaving.push(ghost);
+        setTimeout(function () { ghost.remove(); leaving = leaving.filter(function (g) { return g !== ghost; }); }, 200);
+      }
+      el.remove();
+    }
     function spot(p) {
       var s = size(mz), far = mz >= CLOSE ? 1 : 0;
-      p.el.style.transform = 'translate(' + ((p.w[0] - mx) * s + p.dx * far).toFixed(1) + 'px,' + ((p.w[1] - my) * s + p.dy * far).toFixed(1) + 'px)';
+      p.el.style.transform = put((p.w[0] - mx) * s + p.dx * far, (p.w[1] - my) * s + p.dy * far);
     }
     function spotName(q) {
       var s = size(mz);
-      q.el.style.transform = 'translate(' + ((q.w[0] - mx) * s).toFixed(1) + 'px,' + ((q.w[1] - my) * s).toFixed(1) + 'px)';
+      q.el.style.transform = put((q.w[0] - mx) * s, (q.w[1] - my) * s);
     }
     function spotMe() {
       if (!me) return;
@@ -403,11 +438,11 @@ window.ShidanMap = (function () {
           p.el._p = p;
         }
         if (!p.up) { p.up = true; spot(p); fresh.appendChild(p.el); }
-        var c = markClass(p, p.id === selected);
+        var c = markClass(p, p.id === selected) + (p.id === was && p.id !== selected ? ' was' : ''); // was：刚取消选中，慢慢变回小号
         if (p.el.className !== c) p.el.className = c;
         p.el.style.zIndex = p.id === selected ? 9999 : p.m * 3000 - next.length; // 挨得近时荣誉高的压在上面
       });
-      shown.forEach(function (p) { if (!p.m) { p.up = false; p.el.remove(); } });
+      shown.forEach(function (p) { if (!p.m) { p.up = false; leave(p.el); } });
       shown = next;
       marksEl.appendChild(fresh);
     }
@@ -430,6 +465,7 @@ window.ShidanMap = (function () {
       }
       if (late) names.forEach(function (q) { add({ n: q.n, c: q.c, k: q.k, a: q.a, l: q.len }, q.w[0], q.w[1]); }); // 新数据还在路上：已经写出来的先留着
       var old = {}, next = pickNames(all, z, taken, W, H);
+      if (taken.over) next = next.filter(function (q) { return free(taken.over, q.x - q.hx, q.y - q.hy, q.x + q.hx, q.y + q.hy); });
       names.forEach(function (q) { old[q.kind + q.n] = q; });
       names = next.map(function (q) {
         var was = old[q.kind + q.n];
@@ -444,7 +480,7 @@ window.ShidanMap = (function () {
         spotName(q);
         return q;
       });
-      Object.keys(old).forEach(function (k) { old[k].el.remove(); });
+      Object.keys(old).forEach(function (k) { leave(old[k].el); });
     }
     function hit(x, y) { // 手指点得不准也能点中：牌子按整块算，圆点放宽到 24 像素
       var best = null, near = 24;
@@ -620,7 +656,7 @@ window.ShidanMap = (function () {
     this.setPoints = function (list) {
       var keep = {};
       list.forEach(function (p) { keep[p.id] = p; if (!p.w) p.w = norm(geo.toWgs(p.lat, p.lng)); });
-      shown = shown.filter(function (p) { if (keep[p.id] === p) return true; p.up = false; p.el.remove(); return false; });
+      shown = shown.filter(function (p) { if (keep[p.id] === p) return true; p.up = false; leave(p.el); return false; });
       pts = list; byId = keep;
       spread(pts);
       if (!byId[selected]) selected = null;
@@ -633,7 +669,7 @@ window.ShidanMap = (function () {
       if (mz >= 0) spotMe();
       touched();
     };
-    this.select = function (id) { selected = id; layout(); schedule(); };
+    this.select = function (id) { was = selected; selected = id; layout(); schedule(); };
     this.setPad = function (p) { pad = p; };
     this.view = function () { var c = unnorm(cx, cy), g = geo.toGcj(c[0], c[1]); return { lat: +g[0].toFixed(6), lng: +g[1].toFixed(6), z: +z.toFixed(2) }; };
     this.jump = function (v) { whenSized(function () { home = null; var c = norm(geo.toWgs(v.lat, v.lng)); moveTo(c[0], c[1], v.z, 0); }); };
